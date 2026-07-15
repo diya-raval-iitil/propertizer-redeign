@@ -14,17 +14,21 @@ export const site = {
 } as const;
 
 export const navLinks = [
-  { id: "home", label: "Home", href: "#home" },
-  { id: "features", label: "Features", href: "#features" },
-  { id: "solutions", label: "Solutions", href: "#solutions" },
-  { id: "how-it-works", label: "How It Works", href: "#how-it-works" },
-  { id: "faq", label: "FAQ", href: "#faq" },
-  { id: "contact", label: "Contact", href: "#contact" },
+  { id: "home", label: "Home", href: "/#home" },
+  { id: "features", label: "Features", href: "/#features" },
+  { id: "solutions", label: "Solutions", href: "/#solutions" },
+  { id: "how-it-works", label: "How It Works", href: "/#how-it-works" },
+  { id: "contact", label: "Contact", href: "/#contact" },
 ] as const;
 
 export const navCtas = {
-  login: "Log In",
   getStarted: "Get Started",
+} as const;
+
+export const comingSoonContent = {
+  title: "Coming Soon",
+  body: "Getting ready to serve you soon.",
+  confirm: "Okay",
 } as const;
 
 export const heroContent = {
@@ -334,7 +338,6 @@ export const finalCtaContent = {
   title: "Your Properties, Finally Under One Roof.",
   body: "Join property owners who've traded spreadsheets and phone calls for one simple platform.",
   primaryCta: "Try Propertizor for Free",
-  secondaryCta: "Book a Demo",
   imageAlt:
     "Hand holding a phone showing the Propertizor portfolio and listings dashboard",
 } as const;
@@ -348,36 +351,34 @@ export const footerContent = {
   product: {
     title: "Product",
     links: [
-      { label: "Features", href: "#features" },
-      { label: "How It Works", href: "#how-it-works" },
-      { label: "Solutions", href: "#solutions" },
-      { label: "Updates", href: "#" },
+      { label: "Features", href: "/#features" },
+      { label: "How It Works", href: "/#how-it-works" },
+      { label: "Solutions", href: "/#solutions" },
+      { label: "Updates", href: "/" },
     ],
   },
   company: {
     title: "Company",
     links: [
-      { label: "About Us", href: "#" },
-      { label: "Careers", href: "#" },
-      { label: "Blog", href: "#" },
-      { label: "Contact Us", href: "#contact" },
+      { label: "About Us", href: "/" },
+      { label: "Careers", href: "/" },
+      { label: "Blog", href: "/" },
+      { label: "Contact Us", href: "/#contact" },
     ],
   },
-  newsletter: {
-    title: "Newsletter",
-    description: "Subscribe to get updates and property management tips.",
-    placeholder: "Enter your email",
-  },
-  social: [
-    { id: "linkedin" as const, label: "Propertizor on LinkedIn", href: "#" },
-    { id: "instagram" as const, label: "Propertizor on Instagram", href: "#" },
-  ],
   bottom: {
     copyright: "© 2026 Propertizor. All rights reserved.",
     links: [
-      { label: "Terms & Conditions", href: "#" },
-      { label: "Privacy Policy", href: "#" },
-      { label: "FAQs", href: "#faq" },
+      {
+        label: "Privacy Policy",
+        href: "/privacy-policy",
+        external: true,
+      },
+      {
+        label: "Terms & Conditions",
+        href: "/terms-and-conditions",
+        external: true,
+      },
     ],
   },
 } as const;

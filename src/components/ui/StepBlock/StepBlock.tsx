@@ -3,9 +3,9 @@ import { motion } from "framer-motion";
 import {
   fadeLeft,
   fadeRight,
+  mediaReveal,
   scrollRevealProps,
   staggerContainer,
-  zoom,
 } from "@/animations";
 import { ChecklistItem } from "@/components/ui/ChecklistItem";
 import { StepBadge } from "@/components/ui/StepBlock/StepBadge";
@@ -60,7 +60,7 @@ function StepBlockComponent({
           loading="lazy"
           decoding="async"
           className="aspect-square w-full rounded-[var(--radius-sm)] object-cover shadow-[var(--shadow-lg)]"
-          variants={zoom}
+          variants={mediaReveal}
           {...scrollRevealProps}
         />
       </div>
@@ -77,7 +77,7 @@ function StepBlockComponent({
       <h3 className="pt-[9px] font-[family-name:var(--font-heading)] text-base font-normal leading-6 text-[var(--color-primary-navy)]">
         {title}
       </h3>
-      <p className="font-[family-name:var(--font-body)] text-lg font-normal leading-[1.6] text-[var(--color-body)]">
+      <p className="font-[family-name:var(--font-body)] text-lg font-normal leading-[28.8px] text-[var(--color-body)]">
         {description}
       </p>
       <motion.ul

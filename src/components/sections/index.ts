@@ -12,6 +12,6 @@ export { ComplianceFocus } from "./ComplianceFocus";
 export { RoleBenefits } from "./RoleBenefits";
 export { ImpactMetrics } from "./ImpactMetrics";
 export { BlogPreview } from "./BlogPreview";
-export { FaqSection } from "./FaqSection";
 export { FinalCTA } from "./FinalCTA";
 export { Footer } from "./Footer";
+export { LegalDocument } from "./LegalDocument";

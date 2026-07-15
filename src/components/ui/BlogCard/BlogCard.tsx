@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { hoverLift } from "@/animations";
+import { cardHover } from "@/animations";
 import { BlogCategory } from "@/components/ui/BlogCard/BlogCategory";
 import { blogPreviewContent } from "@/content";
 import { cn } from "@/lib/cn";
@@ -28,8 +28,9 @@ function BlogCardComponent({
   return (
     <motion.article
       className={cn("flex h-full flex-col gap-3 will-change-transform", className)}
-      variants={hoverLift}
+      variants={cardHover}
       initial="rest"
+      animate="rest"
       whileHover="hover"
     >
       <a

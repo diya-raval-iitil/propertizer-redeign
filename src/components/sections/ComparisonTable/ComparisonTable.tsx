@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { memo } from "react";
 import { Check, Minus, X } from "lucide-react";
 import { motion } from "framer-motion";
-import { fadeUp, hoverLift, scrollRevealProps } from "@/animations";
+import { cardHover, fadeUp, scrollRevealProps } from "@/animations";
 import { Container } from "@/components/ui/Container";
 import {
   ComparisonCell,
@@ -64,8 +64,9 @@ function ComparisonCards() {
         <motion.li
           key={row.feature}
           className="rounded-[var(--radius-sm)] border border-[var(--color-card-border)] bg-[var(--color-white)] p-5 shadow-[var(--shadow-xs)] will-change-transform"
-          variants={hoverLift}
+          variants={cardHover}
           initial="rest"
+          animate="rest"
           whileHover="hover"
         >
           <h3 className="mb-4 font-[family-name:var(--font-heading)] text-base font-bold leading-6 text-[var(--color-primary-navy)]">

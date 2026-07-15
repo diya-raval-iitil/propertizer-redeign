@@ -1,18 +1,21 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
 import {
+  buttonHover,
   fadeLeft,
   fadeUp,
-  hoverGlow,
   scrollRevealProps,
 } from "@/animations";
 import { Button } from "@/components/ui/Button";
+import { useComingSoonModal } from "@/components/ui/ComingSoonModal";
 import { Container } from "@/components/ui/Container";
 import { CtaPanel } from "@/components/ui/CtaPanel";
 import { finalCtaContent } from "@/content";
 import ctaImage from "@/assets/images/cta-phone.webp";
 
 function FinalCTAComponent() {
+  const { openModal } = useComingSoonModal();
+
   return (
     <section
       id="contact"
@@ -27,24 +30,24 @@ function FinalCTAComponent() {
               variants={fadeUp}
               {...scrollRevealProps}
             >
-              <h2
+              <p
                 id="final-cta-heading"
-                className="pt-2 font-[family-name:var(--font-heading)] text-4xl font-extrabold leading-[1.2] tracking-[-0.06rem] text-[var(--color-white)] tablet:text-5xl"
+                className="pt-2 font-[family-name:var(--font-heading)] text-[clamp(2rem,5vw,3rem)] font-extrabold leading-[1.2] tracking-[-0.06rem] text-[var(--color-white)]"
               >
                 {finalCtaContent.title}
-              </h2>
-              <p className="max-w-[512px] font-[family-name:var(--font-body)] text-lg font-normal leading-[1.6] text-[var(--color-soft-blue-on-navy)]">
+              </p>
+              <p className="max-w-[512px] font-[family-name:var(--font-body)] text-lg font-normal leading-[28.8px] text-[var(--color-soft-blue-on-navy)]">
                 {finalCtaContent.body}
               </p>
               <div className="flex flex-wrap gap-4 pt-4">
-                <motion.div variants={hoverGlow} initial="rest" whileHover="hover">
-                  <Button variant="inverse" href="#contact">
+                <motion.div
+                  variants={buttonHover}
+                  initial="rest"
+                  animate="rest"
+                  whileHover="hover"
+                >
+                  <Button variant="inverse" type="button" onClick={openModal}>
                     {finalCtaContent.primaryCta}
-                  </Button>
-                </motion.div>
-                <motion.div variants={hoverGlow} initial="rest" whileHover="hover">
-                  <Button variant="outlineOnDark" href="#contact" className="px-[34px]">
-                    {finalCtaContent.secondaryCta}
                   </Button>
                 </motion.div>
               </div>

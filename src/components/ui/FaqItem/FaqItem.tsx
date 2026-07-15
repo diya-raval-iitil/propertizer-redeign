@@ -1,6 +1,7 @@
 import { memo, useId } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import { accordion, accordionChevron } from "@/animations";
 import { cn } from "@/lib/cn";
 
 type FaqItemProps = {
@@ -39,17 +40,21 @@ function FaqItemComponent({
           aria-controls={panelId}
           onClick={onToggle}
         >
-          <span className="font-[family-name:var(--font-heading)] text-xl font-normal leading-[1.5] text-[var(--color-primary-navy)] tablet:text-[1.375rem]">
+          <span className="font-[family-name:var(--font-heading)] text-lg font-normal leading-[28.8px] text-[var(--color-primary-navy)]">
             {question}
           </span>
-          <ChevronDown
-            className={cn(
-              "size-3.5 shrink-0 text-[var(--color-primary-navy)] transition-transform duration-[var(--motion-fast)]",
-              open && "rotate-180",
-            )}
-            strokeWidth={2.5}
-            aria-hidden
-          />
+          <motion.span
+            className="inline-flex shrink-0"
+            variants={accordionChevron}
+            initial="collapsed"
+            animate={open ? "open" : "collapsed"}
+          >
+            <ChevronDown
+              className="size-3.5 text-[var(--color-primary-navy)]"
+              strokeWidth={2.5}
+              aria-hidden
+            />
+          </motion.span>
         </button>
       </h3>
 
@@ -59,18 +64,17 @@ function FaqItemComponent({
             id={panelId}
             role="region"
             aria-labelledby={buttonId}
-            initial={
+            initial={prefersReducedMotion ? false : "collapsed"}
+            animate="open"
+            exit={prefersReducedMotion ? undefined : "collapsed"}
+            variants={
               prefersReducedMotion
-                ? { height: "auto", opacity: 1 }
-                : { height: 0, opacity: 0 }
+                ? {
+                    open: { height: "auto", opacity: 1 },
+                    collapsed: { height: "auto", opacity: 1 },
+                  }
+                : accordion
             }
-            animate={{ height: "auto", opacity: 1 }}
-            exit={
-              prefersReducedMotion
-                ? { height: "auto", opacity: 1 }
-                : { height: 0, opacity: 0 }
-            }
-            transition={{ type: "spring", stiffness: 300, damping: 28 }}
             className="overflow-hidden"
           >
             <p className="pb-8 pr-10 font-[family-name:var(--font-body)] text-base font-normal leading-7 text-[var(--color-body)]">

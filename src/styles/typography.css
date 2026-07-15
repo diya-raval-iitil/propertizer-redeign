@@ -17,8 +17,8 @@ h6 {
   font-family: var(--font-heading);
   color: var(--color-primary-navy);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.3;
+  letter-spacing: 0;
 }
 
 .font-heading {
@@ -33,26 +33,30 @@ h6 {
   font-family: var(--font-navigation);
 }
 
+/* Figma H1 / display — Manrope ExtraBold 48 / 60 / -0.96px */
 .text-display {
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.2;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.25;
   letter-spacing: -0.06rem;
 }
 
+/* Figma H2 — Manrope Bold 32 / 41.6 / 0 */
 .text-h2 {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
   line-height: 1.3;
+  letter-spacing: 0;
 }
 
+/* Figma section eyebrow — Hanken Grotesk Bold 12 / 12 / 1.2px */
 .text-eyebrow {
   font-family: var(--font-navigation);
   font-weight: 700;
   font-size: 0.75rem;
-  line-height: 1;
+  line-height: 0.75rem;
   letter-spacing: 0.075rem;
-  text-transform: uppercase;
+  text-transform: none;
 }

@@ -23,6 +23,12 @@ function FooterBottomComponent({ className }: FooterBottomProps) {
             <li key={link.label}>
               <a
                 href={link.href}
+                {...("external" in link && link.external
+                  ? {
+                      target: "_blank" as const,
+                      rel: "noopener noreferrer",
+                    }
+                  : {})}
                 className="font-[family-name:var(--font-body)] text-xs font-normal leading-4 text-[rgba(255,255,255,0.6)] transition-colors duration-[var(--motion-fast)] hover:text-[var(--color-white)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-mint)]"
               >
                 {link.label}

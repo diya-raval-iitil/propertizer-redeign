@@ -81,7 +81,9 @@ body {
 }
 
 html.is-nav-locked,
-html.is-nav-locked body {
+html.is-nav-locked body,
+html.is-intro-locked,
+html.is-intro-locked body {
   overflow: hidden;
 }
 
@@ -94,37 +96,11 @@ svg {
   max-width: 100%;
 }
 
-img {
-  height: auto;
-}
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-  color: inherit;
-}
 
-button {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
 
-input,
-textarea,
-select {
-  background: transparent;
-  border: none;
-  outline: none;
-}
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+
 
 ul,
 ol {

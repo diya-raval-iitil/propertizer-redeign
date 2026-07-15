@@ -1,21 +1,8 @@
-@keyframes float-y {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
+/**
+ * CSS motion helpers — Framer Motion (`src/animations/motion.ts`) is the
+ * single source of truth for UI animation. These utilities are reserved for
+ * non-React surfaces only. Prefer Framer variants in components.
+ */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -31,16 +18,4 @@
   html.lenis body {
     height: auto !important;
   }
-
-  .animate-float {
-    animation: none !important;
-  }
-}
-
-.animate-float {
-  animation: float-y 4s ease-in-out infinite;
-}
-
-.animate-fade-in {
-  animation: fade-in var(--motion-normal) ease both;
 }

@@ -1,15 +1,15 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
 import {
-  fadeRight,
   fadeUp,
+  glowFade,
+  mediaReveal,
   scrollRevealProps,
   staggerContainer,
 } from "@/animations";
 import { ChecklistItem } from "@/components/ui/ChecklistItem";
 import { Container } from "@/components/ui/Container";
 import { DarkSection } from "@/components/ui/DarkSection";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { dashboardShowcaseContent } from "@/content";
 import dashboardImage from "@/assets/images/dashboard.webp";
 
@@ -27,13 +27,17 @@ function DashboardShowcaseComponent() {
             variants={fadeUp}
             {...scrollRevealProps}
           >
-            <SectionHeading
-              titleId="dashboard-showcase-heading"
-              tone="dark"
-              title={dashboardShowcaseContent.title}
-              description={dashboardShowcaseContent.description}
-              className="gap-[14.8px]"
-            />
+            <p
+                id="final-cta-heading"
+                className="pt-2 font-[family-name:var(--font-heading)] text-[clamp(2rem,5vw,3rem)] font-extrabold leading-[1.2] tracking-[-0.06rem] text-[var(--color-white)]"
+              >
+                {dashboardShowcaseContent.title}
+              </p>
+
+              <p className="max-w-[512px] font-[family-name:var(--font-body)] text-md font-normal leading-[28.8px] text-[var(--color-soft-blue-on-navy)]">
+                {dashboardShowcaseContent.description}
+              </p>
+            
 
             <motion.ul
               className="flex list-none flex-col gap-4 pt-[17px]"
@@ -48,16 +52,20 @@ function DashboardShowcaseComponent() {
 
           <motion.div
             className="relative w-full max-w-[571px] shrink-0"
-            variants={fadeRight}
+            variants={mediaReveal}
             {...scrollRevealProps}
           >
-            <div
+            <motion.div
               className="pointer-events-none absolute bottom-[-27px] right-[-32px] size-32 rounded-full bg-[var(--color-primary-blue)] opacity-50 blur-[32px]"
               aria-hidden
+              variants={glowFade}
+              {...scrollRevealProps}
             />
-            <div
+            <motion.div
               className="pointer-events-none absolute left-[-29px] top-[-27px] size-32 rounded-full bg-[var(--color-mint-soft)] opacity-30 blur-[32px]"
               aria-hidden
+              variants={glowFade}
+              {...scrollRevealProps}
             />
 
             <div className="flex items-center justify-center">

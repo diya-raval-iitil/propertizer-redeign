@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
-import { fadeUp, scrollRevealProps } from "@/animations";
+import { connectorFade, fadeUp, scrollRevealProps } from "@/animations";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StepBlock } from "@/components/ui/StepBlock";
@@ -63,16 +63,18 @@ function StepConnectors() {
   };
 
   return (
-    <svg
+    <motion.svg
       className="pointer-events-none absolute inset-x-0 top-0 hidden h-full w-full desktop:block"
       viewBox="0 0 1200 1960"
       preserveAspectRatio="none"
       fill="none"
       aria-hidden
+      variants={connectorFade}
+      {...scrollRevealProps}
     >
       <path d="M298 223 L1014 927 M902 900 L380 1550" {...common} />
       <path d="M295 249 L1011 953 M878 890 L356 1540" {...common} />
-    </svg>
+    </motion.svg>
   );
 }
 

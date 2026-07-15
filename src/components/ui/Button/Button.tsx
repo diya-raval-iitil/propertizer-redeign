@@ -25,7 +25,7 @@ type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-[var(--color-primary-navy)] text-[var(--color-white)] shadow-[var(--shadow-sm)] hover:bg-[color-mix(in_srgb,var(--color-primary-navy)_92%,white)]",
+    "bg-[var(--color-primary-navy)] text-white shadow-[var(--shadow-sm)] hover:bg-[color-mix(in_srgb,var(--color-primary-navy)_92%,white)]",
   secondary:
     "border-2 border-[var(--color-outline)] text-[var(--color-primary-navy)] bg-transparent hover:bg-[var(--color-primary-navy)]/5",
   ghost: "bg-transparent text-[var(--color-body)] hover:text-[var(--color-primary-navy)]",
@@ -36,9 +36,9 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "px-6 py-2 text-base",
-  md: "px-8 py-[1.125rem] text-lg",
-  lg: "px-8 py-[1.125rem] text-lg",
+  sm: "px-4 py-1.5 text-sm",
+  md: "px-6 py-3 text-base",
+  lg: "px-6 py-3.5 text-base",
 };
 
 const baseClasses =

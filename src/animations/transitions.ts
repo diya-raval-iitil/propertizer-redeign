@@ -1,30 +1,24 @@
 import type { Transition } from "framer-motion";
-import { animation } from "@/constants/animation";
-
-type EaseTuple = [number, number, number, number];
+import {
+  buttonHoverTransition,
+  durations,
+  easePremium,
+  hoverTransition,
+  modalTransition,
+  revealTransition,
+  springs,
+} from "./motion";
 
 export const transitions = {
-  fast: {
-    duration: animation.duration.fast,
-    ease: [...animation.ease.standard] as EaseTuple,
-  } satisfies Transition,
-  normal: {
-    duration: animation.duration.normal,
-    ease: [...animation.ease.standard] as EaseTuple,
-  } satisfies Transition,
+  fast: modalTransition,
+  hover: hoverTransition,
+  buttonHover: buttonHoverTransition,
+  modal: modalTransition,
+  normal: revealTransition,
   slow: {
-    duration: animation.duration.slow,
-    ease: [...animation.ease.emphasized] as EaseTuple,
+    duration: durations.slow,
+    ease: easePremium,
   } satisfies Transition,
-  springSoft: {
-    type: "spring",
-    stiffness: 180,
-    damping: 22,
-    mass: 0.8,
-  } satisfies Transition,
-  springSnappy: {
-    type: "spring",
-    stiffness: 320,
-    damping: 28,
-  } satisfies Transition,
+  springSoft: springs.soft,
+  springInteractive: springs.interactive,
 } as const;

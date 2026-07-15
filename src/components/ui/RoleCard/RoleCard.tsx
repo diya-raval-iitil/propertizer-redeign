@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { memo } from "react";
 import { motion } from "framer-motion";
-import { hoverLift } from "@/animations";
+import { cardHover } from "@/animations";
 import { IconContainer } from "@/components/ui/IconContainer";
 import { roleBenefitsContent } from "@/content";
 import { cn } from "@/lib/cn";
@@ -34,8 +34,9 @@ function RoleCardComponent({
           : "border-[var(--color-header-border)] px-[41px] pb-[45px] pt-[41px] shadow-[3px_3px_1px_rgba(0,0,0,0.1)]",
         className,
       )}
-      variants={hoverLift}
+      variants={cardHover}
       initial="rest"
+      animate="rest"
       whileHover="hover"
     >
       <IconContainer

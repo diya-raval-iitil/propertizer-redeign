@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
-import { hoverGlow } from "@/animations";
+import { buttonHover } from "@/animations";
 import sendIcon from "@/assets/icons/icon-send.svg";
 import { cn } from "@/lib/cn";
 
@@ -70,8 +70,9 @@ function NewsletterFormComponent({
           disabled={isSubmitting}
           aria-label="Subscribe to newsletter"
           className="inline-flex min-h-[46px] w-[50px] shrink-0 items-center justify-center self-stretch rounded-[var(--radius-sm)] bg-[var(--color-primary-blue)] p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-mint)] disabled:opacity-70"
-          variants={hoverGlow}
+          variants={buttonHover}
           initial="rest"
+          animate="rest"
           whileHover="hover"
         >
           <img

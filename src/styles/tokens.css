@@ -66,9 +66,11 @@
   --z-sticky: 20;
   --z-overlay: 30;
   --z-modal: 40;
+  --z-toast: 50;
+  --z-max: 9999;
 
-  /* Motion */
-  --motion-fast: 200ms;
-  --motion-normal: 400ms;
+  /* Motion — hover 300ms, reveals ~500–600ms (Framer Motion SoT) */
+  --motion-fast: 300ms;
+  --motion-normal: 500ms;
   --motion-slow: 600ms;
 }

@@ -1,18 +1,17 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
+import { Home, Briefcase, Handshake } from "lucide-react";
 import { fadeUp, scrollRevealProps, staggerContainer, staggerItem } from "@/animations";
 import { Container } from "@/components/ui/Container";
 import { RoleCard } from "@/components/ui/RoleCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { roleBenefitsContent } from "@/content";
-import agentsIcon from "@/assets/icons/role-agents.svg";
-import managersIcon from "@/assets/icons/role-managers.svg";
-import ownersIcon from "@/assets/icons/role-owners.svg";
 
+// Map Lucide components directly to your role IDs
 const roleIcons = {
-  owners: ownersIcon,
-  managers: managersIcon,
-  agents: agentsIcon,
+  owners: Home,
+  managers: Briefcase,
+  agents: Handshake,
 } as const;
 
 function RoleBenefitsComponent() {
@@ -38,29 +37,33 @@ function RoleBenefitsComponent() {
           variants={staggerContainer}
           {...scrollRevealProps}
         >
-          {roleBenefitsContent.roles.map((role) => (
-            <motion.li
-              key={role.id}
-              className="min-h-0 h-full"
-              variants={staggerItem}
-            >
-              <RoleCard
-                featured={role.featured}
-                iconTone={role.iconTone}
-                title={role.title}
-                description={role.description}
-                href={role.href}
-                icon={
-                  <img
-                    src={roleIcons[role.id]}
-                    alt=""
-                    className="h-auto max-h-[25px] w-auto max-w-[30px]"
-                    aria-hidden
-                  />
-                }
-              />
-            </motion.li>
-          ))}
+          {roleBenefitsContent.roles.map((role) => {
+            // Grab the corresponding Lucide React Component
+            const IconComponent = roleIcons[role.id as keyof typeof roleIcons];
+
+            return (
+              <motion.li
+                key={role.id}
+                className="min-h-0 h-full"
+                variants={staggerItem}
+              >
+                <RoleCard
+                  featured={role.featured}
+                  iconTone={role.iconTone}
+                  title={role.title}
+                  description={role.description}
+                  href={role.href}
+                  icon={
+                    <IconComponent 
+                      className="h-6 w-6 shrink-0" 
+                      strokeWidth={1.75}
+                      aria-hidden 
+                    />
+                  }
+                />
+              </motion.li>
+            );
+          })}
         </motion.ul>
       </Container>
     </section>

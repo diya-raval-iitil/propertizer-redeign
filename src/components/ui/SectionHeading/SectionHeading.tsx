@@ -9,6 +9,7 @@ type SectionHeadingProps = HTMLAttributes<HTMLDivElement> & {
   /** Light surfaces use blue eyebrow; dark sections use mint. */
   tone?: "light" | "dark";
   titleId?: string;
+  titleClassName?: string;
   descriptionClassName?: string;
   children?: ReactNode;
 };
@@ -21,6 +22,7 @@ export function SectionHeading({
   align = "left",
   tone = "light",
   titleId,
+  titleClassName,
   descriptionClassName,
   className,
   children,
@@ -54,6 +56,7 @@ export function SectionHeading({
         className={cn(
           "text-h2",
           isDark && "text-[var(--color-white)]",
+          titleClassName,
         )}
       >
         {title}
@@ -63,7 +66,7 @@ export function SectionHeading({
           className={cn(
             "max-w-2xl font-normal",
             isDark
-              ? "pt-[8.6px] text-lg leading-[1.6] text-[var(--color-soft-body-on-navy)]"
+              ? "pt-[8.6px] text-lg leading-[28.8px] text-[var(--color-soft-body-on-navy)]"
               : cn(
                   "text-base leading-6 text-[var(--color-body)]",
                   eyebrow && "pt-[9px]",
