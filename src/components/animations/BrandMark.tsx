@@ -1,5 +1,6 @@
 import { cn } from "@/lib/cn";
 import yakaLogo from "@/assets/logos/yaka_light.png";
+import { YAKA_BRAND_BLUE } from "@/components/animations/yakaLogo";
 
 type BrandMarkProps = {
   /** Icon box size in pixels */
@@ -57,15 +58,15 @@ export function BrandMark({
         <p
           className={cn(
             "shrink-0 font-[family-name:var(--font-heading)] text-center font-medium tracking-wide",
-            compact ? "text-[10px] leading-3" : "text-base leading-6",
-            isDark ? "text-[var(--color-white)]" : "text-[var(--color-primary-navy)]",
+            compact ? "text-xs leading-4" : "text-base leading-6",
             captionClassName,
           )}
+          style={{ color: isDark ? "var(--color-white)" : YAKA_BRAND_BLUE }}
         >
-          A <span className="font-extrabold tracking-[0.04em]">YAKA</span> Brand
+          A <span className="font-bold tracking-[0.04em]">YAKA</span> Brand
         </p>
       ) : null}
-      <span className="sr-only text-[var(--color-primary-navy)]">A YAKA Brand</span>
+      <span className="sr-only">A YAKA Brand</span>
     </div>
   );
 }

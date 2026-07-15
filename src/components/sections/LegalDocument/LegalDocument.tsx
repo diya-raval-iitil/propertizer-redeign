@@ -7,7 +7,7 @@ import {
   staggerItem,
 } from "@/animations";
 import { BrandMark, useIntroPhase } from "@/components/animations";
-import { YAKA_LOGO_SIZE } from "@/components/animations/yakaLogo";
+import { YAKA_HERO_LOGO_SIZE } from "@/components/animations/yakaLogo";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 import type { LegalPageContent, LegalSection } from "@/content/legal";
@@ -115,8 +115,8 @@ export function LegalDocument({ content }: LegalDocumentProps) {
         {/* YAKA mark landing spot (same dock behavior as homepage) */}
         <div
           id="yaka-logo-anchor"
-          className="pointer-events-none absolute right-4 top-4 z-[5] flex w-[110px] flex-col items-center tablet:right-6 tablet:top-6 laptop:right-8"
-          style={{ minHeight: YAKA_LOGO_SIZE + 28 }}
+          className="pointer-events-none absolute right-4 top-4 z-[5] flex w-[96px] flex-col items-center tablet:right-6 tablet:top-6 laptop:right-8"
+          style={{ minHeight: YAKA_HERO_LOGO_SIZE + 28 }}
           aria-hidden={!showHeroLogo}
         >
           {showHeroLogo ? (
@@ -127,10 +127,10 @@ export function LegalDocument({ content }: LegalDocumentProps) {
               className="flex w-full flex-col items-center"
             >
               <BrandMark
-                size={YAKA_LOGO_SIZE}
+                size={YAKA_HERO_LOGO_SIZE}
                 showCaption
                 compact
-                captionClassName="text-sm leading-5"
+                captionClassName="text-xs leading-4"
               />
             </motion.div>
           ) : null}

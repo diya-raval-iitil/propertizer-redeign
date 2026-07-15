@@ -5,6 +5,7 @@ import { useIntroPhase } from "@/components/animations/introContext";
 import {
   YAKA_DOCK_SCROLL_PX,
   YAKA_HERO_ANCHOR_ID,
+  YAKA_HERO_LOGO_SIZE,
   YAKA_LOGO_SIZE,
   YAKA_NAV_ANCHOR_ID,
   YAKA_NAV_LOGO_SIZE,
@@ -215,11 +216,11 @@ export function FloatingLogo({ phase, onIntroComplete }: FloatingLogoProps) {
     >
       <div className="flex h-full w-full flex-col items-center justify-start">
         <BrandMark
-          size={YAKA_LOGO_SIZE}
+          size={isDockTransfer ? YAKA_HERO_LOGO_SIZE : YAKA_LOGO_SIZE}
           showCaption={showCaption}
           compact
           fillContainer={isDockTransfer}
-          captionClassName="text-sm leading-5"
+          captionClassName="text-xs leading-4"
         />
       </div>
     </motion.div>
