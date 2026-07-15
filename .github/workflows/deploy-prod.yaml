@@ -64,11 +64,11 @@ jobs:
       - name: Verify dist folder
         run: |
           ls -la
-          ls -la out
+          ls -la dist
 
       - name: Deploy to S3
         run: |
-          aws s3 sync out/ s3://${{ vars.AWS_S3_BUCKET }}/ --delete
+          aws s3 sync dist/ s3://${{ vars.AWS_S3_BUCKET }}/ --delete
 
       - name: Invalidate CloudFront cache
         run: |
