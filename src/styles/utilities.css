@@ -1,0 +1,86 @@
+/* Premium brand scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary-blue) #eef1f5;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #eef1f5;
+  border-radius: var(--radius-pill);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--color-primary-blue);
+  border-radius: var(--radius-pill);
+  border: 2px solid #eef1f5;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-navy);
+}
+
+.container-propertizor {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  z-index: calc(var(--z-modal) + 1);
+  transform: translateY(-160%);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-navy);
+  color: var(--color-white);
+  padding: var(--space-3) var(--space-5);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: transform var(--motion-fast) ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--color-mint);
+  outline-offset: 3px;
+}
+
+.img-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.img-contain {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lazy-media {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 320px;
+}

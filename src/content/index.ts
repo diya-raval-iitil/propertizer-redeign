@@ -1,0 +1,24 @@
+export {
+  site,
+  navLinks,
+  navCtas,
+  heroContent,
+  trustContent,
+  featureOverviewContent,
+  industrySolutionsContent,
+  dashboardShowcaseContent,
+  howItWorksContent,
+  comparisonContent,
+  complianceContent,
+  roleBenefitsContent,
+  impactMetricsContent,
+  blogPreviewContent,
+  faqContent,
+  finalCtaContent,
+  footerContent,
+} from "./propertizor";
+
+export type { ComparisonValue } from "./propertizor";
+
+/** @deprecated Prefer named exports from `@/content` / `propertizor.ts` */
+export { site as brand } from "./propertizor";
