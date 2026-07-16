@@ -10,8 +10,7 @@ import {
   heroReveal,
   imageFloat,
 } from "@/animations";
-import { BrandMark, useIntroPhase } from "@/components/animations";
-import { YAKA_HERO_LOGO_SIZE } from "@/components/animations/yakaLogo";
+import { introConfig } from "@/components/intro";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { FeatureChip } from "@/components/ui/FeatureChip";
@@ -98,43 +97,27 @@ function DecorativeSquares() {
 }
 
 export function Hero() {
-  const { phase, logoDock, logoTransferring } = useIntroPhase();
-  const showHeroLogo =
-    phase === "ready" && logoDock === "hero" && !logoTransferring;
-
   return (
     <section
       id="home"
-      className="relative flex h-screen max-h-[100vh] items-center overflow-hidden bg-[var(--color-white)] py-12 tablet:py-20"
+      className="relative flex min-h-[100dvh] w-full items-center overflow-x-hidden bg-[var(--color-white)] pb-12 pt-24 tablet:py-20"
       aria-labelledby="hero-heading"
     >
       <DecorativeSquares />
 
+      {/* Empty anchor — FloatingLogo measures this; no visible hero logo */}
       <div
-        id="yaka-logo-anchor"
-        className="pointer-events-none absolute right-4 top-4 z-[5] flex w-[96px] flex-col items-center tablet:right-6 tablet:top-6 laptop:right-8"
-        style={{ minHeight: YAKA_HERO_LOGO_SIZE + 28 }}
-        aria-hidden={!showHeroLogo}
-      >
-        {showHeroLogo ? (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.28, ease: [0.45, 0, 0.55, 1] }}
-            className="flex w-full flex-col items-center"
-          >
-            <BrandMark
-              size={YAKA_HERO_LOGO_SIZE}
-              showCaption
-              compact
-              captionClassName="text-xs leading-4"
-            />
-          </motion.div>
-        ) : null}
-      </div>
+        id={introConfig.heroAnchorId}
+        className="pointer-events-none absolute right-4 top-4 z-[5] tablet:right-6 tablet:top-6 laptop:right-8"
+        style={{
+          width: introConfig.heroLogoSize,
+          height: introConfig.heroLogoSize,
+        }}
+        aria-hidden
+      />
 
       <Container className="relative mx-auto w-full max-w-[1380px]">
-        <div className="flex w-full flex-col items-center gap-12 laptop:flex-row laptop:justify-between laptop:gap-8">
+        <div className="flex w-full flex-col items-center gap-8 laptop:flex-row laptop:justify-between laptop:gap-8">
           <motion.div
             className="flex w-full max-w-[534px] flex-col gap-[23px] pt-1"
             variants={heroReveal}
@@ -143,7 +126,7 @@ export function Hero() {
           >
             <motion.h1
               id="hero-heading"
-              className="font-[family-name:var(--font-heading)] text-[clamp(2rem,5vw,3rem)] font-extrabold leading-[1.25] tracking-[-0.06rem] text-[var(--color-primary-navy)]"
+              className="font-[family-name:var(--font-heading)] text-[clamp(2.25rem,5vw,3rem)] font-extrabold leading-[1.2] tracking-[-0.06rem] text-[var(--color-primary-navy)]"
               variants={heroItem}
             >
               <span className="block">{heroContent.titleLine1}</span>
@@ -160,7 +143,7 @@ export function Hero() {
             </motion.p>
 
             <motion.div
-              className="flex flex-col gap-4 pt-2 sm:flex-row sm:gap-4"
+              className="flex flex-col gap-3 pt-2 sm:flex-row sm:gap-4"
               variants={heroItem}
             >
               <FeatureChip
@@ -195,11 +178,12 @@ export function Hero() {
                 animate="rest"
                 whileHover="hover"
                 variants={buttonHover}
+                className="w-full sm:w-auto"
               >
                 <Button
                   variant="primary"
                   size="md"
-                  className="shadow-[var(--shadow-lg)]"
+                  className="w-full shadow-[var(--shadow-lg)] sm:w-auto"
                   href="#contact"
                 >
                   {heroContent.primaryCta}
@@ -210,8 +194,9 @@ export function Hero() {
                 animate="rest"
                 whileHover="hover"
                 variants={buttonHoverSecondary}
+                className="w-full sm:w-auto"
               >
-                <Button variant="secondary" size="md" href="#contact">
+                <Button variant="secondary" size="md" className="w-full sm:w-auto" href="#contact">
                   {heroContent.secondaryCta}
                 </Button>
               </motion.div>
@@ -230,8 +215,7 @@ export function Hero() {
             />
 
             <div className="relative w-full max-w-[512px]">
-              {/* Added h-[320px] tablet:h-[480px] to constrain container height */}
-              <div className="h-[320px] overflow-hidden rounded-[var(--radius-lg)] border-4 border-[var(--color-white)] p-1 shadow-[var(--shadow-xl)] tablet:h-[480px]">
+              <div className="h-[260px] overflow-hidden rounded-[var(--radius-lg)] border-4 border-[var(--color-white)] p-1 shadow-[var(--shadow-xl)] xs:h-[320px] tablet:h-[480px]">
                 <img
                   src={heroImage}
                   alt="Modern luxury home managed with Propertizor"
@@ -240,7 +224,6 @@ export function Hero() {
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  /* Changed h-auto to h-full to fill the constrained height crop-style */
                   className="h-full w-full rounded-[20px] object-cover"
                 />
               </div>

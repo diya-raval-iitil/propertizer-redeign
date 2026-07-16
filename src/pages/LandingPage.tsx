@@ -1,5 +1,5 @@
 import { ComingSoonProvider } from "@/components/ui/ComingSoonModal";
-import { IntroProvider } from "@/components/animations";
+import { IntroProvider } from "@/components/intro";
 import { Navbar } from "@/components/layout/Navbar";
 import {
   BlogPreview,

@@ -6,8 +6,6 @@ import {
   staggerContainer,
   staggerItem,
 } from "@/animations";
-import { BrandMark, useIntroPhase } from "@/components/animations";
-import { YAKA_HERO_LOGO_SIZE } from "@/components/animations/yakaLogo";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 import type { LegalPageContent, LegalSection } from "@/content/legal";
@@ -88,10 +86,6 @@ function LegalSectionCard({ section }: { section: LegalSection }) {
 
 /** Shared legal page body — hero + glass section cards. */
 export function LegalDocument({ content }: LegalDocumentProps) {
-  const { phase, logoDock, logoTransferring } = useIntroPhase();
-  const showHeroLogo =
-    phase === "ready" && logoDock === "hero" && !logoTransferring;
-
   return (
     <>
       <section
@@ -111,30 +105,6 @@ export function LegalDocument({ content }: LegalDocumentProps) {
           className="pointer-events-none absolute bottom-0 left-1/2 size-[420px] -translate-x-1/2 rounded-full bg-[var(--color-hero-blur)] blur-[64px]"
           aria-hidden
         />
-
-        {/* YAKA mark landing spot (same dock behavior as homepage) */}
-        <div
-          id="yaka-logo-anchor"
-          className="pointer-events-none absolute right-4 top-4 z-[5] flex w-[96px] flex-col items-center tablet:right-6 tablet:top-6 laptop:right-8"
-          style={{ minHeight: YAKA_HERO_LOGO_SIZE + 28 }}
-          aria-hidden={!showHeroLogo}
-        >
-          {showHeroLogo ? (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.28, ease: [0.45, 0, 0.55, 1] }}
-              className="flex w-full flex-col items-center"
-            >
-              <BrandMark
-                size={YAKA_HERO_LOGO_SIZE}
-                showCaption
-                compact
-                captionClassName="text-xs leading-4"
-              />
-            </motion.div>
-          ) : null}
-        </div>
 
         <Container className="relative">
           <motion.div

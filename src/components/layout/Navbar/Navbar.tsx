@@ -2,11 +2,7 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { buttonHover, drawer, navbarReveal } from "@/animations";
-import { BrandMark, useIntroPhase } from "@/components/animations";
-import {
-  YAKA_NAV_ANCHOR_ID,
-  YAKA_NAV_LOGO_SIZE,
-} from "@/components/animations/yakaLogo";
+import { introConfig, useIntro } from "@/components/intro";
 import { useComingSoonModal } from "@/components/ui/ComingSoonModal";
 import { Container } from "@/components/ui/Container";
 import { navCtas, navLinks, site } from "@/content";
@@ -18,12 +14,18 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuId = useId();
   const { openModal } = useComingSoonModal();
-  const { logoDock, logoTransferring } = useIntroPhase();
+  const { phase, navbarShift, enabled } = useIntro();
   const sectionIds = useMemo(() => navLinks.map((link) => link.id), []);
   const activeId = useScrollSpy(sectionIds, 96);
 
-  const showNavLogo = logoDock === "nav" && !logoTransferring;
-  const ctaShifted = logoDock === "nav" || logoTransferring;
+  const showNavIcon = !enabled || phase === "finished";
+  /** Keep slot measurable for DOM→DOM flight (never guess navbar coords) */
+  const reserveNavSlot =
+    !enabled ||
+    phase === "flying" ||
+    phase === "hero" ||
+    phase === "scrolling" ||
+    phase === "finished";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -49,7 +51,6 @@ export function Navbar() {
   return (
     <motion.header
       className={cn(
-        // Solid white — avoids translucent mobile header
         "sticky top-0 z-[var(--z-sticky)] h-[73px] border-b border-[var(--color-header-border)] bg-[var(--color-white)] transition-[box-shadow] duration-[var(--motion-normal)]",
         scrolled
           ? "shadow-[0_8px_24px_-12px_rgba(0,24,66,0.22)]"
@@ -100,8 +101,7 @@ export function Navbar() {
             initial="rest"
             whileHover="hover"
             variants={buttonHover}
-            animate={{ x: ctaShifted ? -12 : 0 }}
-            transition={{ type: "spring", stiffness: 380, damping: 28 }}
+            style={{ x: enabled ? navbarShift : 0 }}
           >
             <button
               type="button"
@@ -112,30 +112,31 @@ export function Navbar() {
             </button>
           </motion.div>
 
-          {/* Shared dock target — expands when logo docks / is flying in */}
-          <motion.div
-            id={YAKA_NAV_ANCHOR_ID}
+          <div
+            id={introConfig.navbarAnchorId}
             className="flex shrink-0 items-center justify-center overflow-hidden"
-            initial={false}
-            animate={{
-              width: ctaShifted ? YAKA_NAV_LOGO_SIZE : 0,
-              marginLeft: ctaShifted ? 12 : 0,
-              opacity: ctaShifted ? 1 : 0,
+            style={{
+              width: reserveNavSlot ? introConfig.navbarLogoSize : 0,
+              height: introConfig.navbarLogoSize,
+              marginLeft: reserveNavSlot ? 12 : 0,
             }}
-            transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            style={{ height: YAKA_NAV_LOGO_SIZE }}
-            aria-hidden={!showNavLogo}
+            aria-hidden={!showNavIcon}
           >
-            {showNavLogo ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.92 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.2, ease: [0.45, 0, 0.55, 1] }}
-              >
-                <BrandMark size={YAKA_NAV_LOGO_SIZE} />
-              </motion.div>
+            {showNavIcon ? (
+              <img
+                src={introConfig.iconLogo}
+                alt=""
+                width={introConfig.navbarLogoSize}
+                height={introConfig.navbarLogoSize}
+                className="object-contain"
+                style={{
+                  width: introConfig.navbarLogoSize,
+                  height: introConfig.navbarLogoSize,
+                }}
+                decoding="async"
+              />
             ) : null}
-          </motion.div>
+          </div>
 
           <button
             type="button"
