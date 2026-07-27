@@ -5,8 +5,10 @@ import { buttonHover, drawer, navbarReveal } from "@/animations";
 import { introConfig, useIntro } from "@/components/intro";
 import { useComingSoonModal } from "@/components/ui/ComingSoonModal";
 import { Container } from "@/components/ui/Container";
-import { navCtas, navLinks, site } from "@/content";
+import { navCtas, navLinks } from "@/content";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
+import darkLogo from "@/assets/logos/propertizor_dark_logo.png";
+
 import { cn } from "@/lib/cn";
 
 export function Navbar() {
@@ -63,9 +65,13 @@ export function Navbar() {
       <Container className="flex h-full items-center justify-between py-4">
         <a
           href="/"
-          className="font-[family-name:var(--font-heading)] text-2xl font-bold leading-[33.6px] tracking-normal text-[var(--color-primary-navy)]"
         >
-          {site.name}
+          <img
+            src={darkLogo}
+            alt="Propertizor logo"
+            decoding="async"
+            className="h-auto w-[160px] object-contain"
+          />
         </a>
 
         <nav className="hidden items-center gap-8 laptop:flex" aria-label="Primary">

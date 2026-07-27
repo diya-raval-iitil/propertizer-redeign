@@ -19,7 +19,7 @@ function IndustrySolutionsComponent() {
   return (
     <section
       id="solutions"
-      className="bg-[var(--color-white)] py-20"
+      className="bg-[var(--color-white)] py-10"
       aria-labelledby="industry-solutions-heading"
     >
       <Container className="flex flex-col gap-16">

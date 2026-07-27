@@ -100,7 +100,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100dvh] w-full items-center overflow-x-hidden bg-[var(--color-white)] pb-12 pt-24 tablet:py-20"
+      className="relative flex min-h-[100dvh] w-full items-center overflow-x-hidden bg-[var(--color-white)] py-10"
       aria-labelledby="hero-heading"
     >
       <DecorativeSquares />

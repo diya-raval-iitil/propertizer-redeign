@@ -82,7 +82,7 @@ function HowItWorksComponent() {
   return (
     <section
       id="how-it-works"
-      className="relative overflow-hidden bg-[var(--color-white)] py-20"
+      className="relative overflow-hidden bg-[var(--color-white)] py-10"
       aria-labelledby="how-it-works-heading"
     >
       <DecorativeSquares />
@@ -95,7 +95,7 @@ function HowItWorksComponent() {
           />
         </motion.div>
 
-        <div className="relative flex flex-col gap-32">
+        <div className="relative flex flex-col gap-16">
           <StepConnectors />
           {howItWorksContent.steps.map((step) => (
             <StepBlock

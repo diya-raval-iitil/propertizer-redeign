@@ -17,7 +17,7 @@ const roleIcons = {
 function RoleBenefitsComponent() {
   return (
     <section
-      className="bg-[var(--color-white)] pb-20 pt-[79px]"
+      className="bg-[var(--color-white)] py-10"
       aria-labelledby="role-benefits-heading"
     >
       <Container className="flex flex-col items-center gap-16">

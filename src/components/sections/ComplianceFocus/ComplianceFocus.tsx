@@ -22,7 +22,7 @@ const complianceIcons = {
 function ComplianceFocusComponent() {
   return (
     <section
-      className="bg-[var(--color-white)] py-20"
+      className="bg-[var(--color-white)] py-10"
       aria-labelledby="compliance-heading"
     >
       <Container>
