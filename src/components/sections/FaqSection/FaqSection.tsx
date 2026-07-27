@@ -42,7 +42,7 @@ function FaqSectionComponent() {
   return (
     <section
       id="faq"
-      className="relative overflow-hidden bg-[var(--color-white)] pb-20 pt-[79px]"
+      className="relative overflow-hidden bg-[var(--color-white)] py-10"
       aria-labelledby="faq-heading"
     >
       <DecorativeSquares />

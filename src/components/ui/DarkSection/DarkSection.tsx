@@ -15,7 +15,7 @@ export function DarkSection({
   return (
     <Component
       className={cn(
-        "bg-[var(--color-primary-navy)] py-20 text-[var(--color-white)]",
+        "bg-[var(--color-primary-navy)] py-10 text-[var(--color-white)]",
         className,
       )}
       {...props}

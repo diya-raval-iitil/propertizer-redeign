@@ -102,7 +102,7 @@ function ComparisonTableSectionComponent() {
 
   return (
     <section
-      className="bg-[var(--color-white)] py-20"
+      className="bg-[var(--color-white)] py-10"
       aria-labelledby="comparison-heading"
     >
       <Container className="flex flex-col gap-16">

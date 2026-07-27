@@ -19,7 +19,7 @@ function FinalCTAComponent() {
   return (
     <section
       id="contact"
-      className="bg-[var(--color-white)] px-0 py-20"
+      className="bg-[var(--color-white)] px-0 py-10"
       aria-labelledby="final-cta-heading"
     >
       <Container>

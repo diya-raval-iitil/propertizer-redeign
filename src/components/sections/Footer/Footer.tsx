@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { fadeUp, scrollRevealProps, staggerContainer, staggerItem } from "@/animations";
 import { Container } from "@/components/ui/Container";
 import { FooterColumn } from "@/components/ui/FooterColumn";
+import lightLogo from "@/assets/logos/propertizor_light_logo.png";
 import { footerContent } from "@/content";
 import { FooterBottom } from "@/components/sections/Footer/FooterBottom";
 
@@ -16,17 +17,25 @@ function FooterComponent() {
     >
       <Container>
         <motion.div
-          className="grid grid-cols-1 gap-10 py-12 tablet:grid-cols-2 desktop:grid-cols-3 desktop:gap-12"
+          className="grid grid-cols-1 gap-10 tablet:grid-cols-2 desktop:grid-cols-3 desktop:gap-12 pb-4"
           variants={staggerContainer}
           {...scrollRevealProps}
         >
           <motion.div
-            className="flex min-w-0 flex-col gap-[23px] desktop:max-w-[320px]"
+            className="flex min-w-0 flex-col gap-2 desktop:max-w-[320px]"
             variants={staggerItem}
           >
-            <p className="font-[family-name:var(--font-heading)] text-2xl font-bold leading-[33.6px] tracking-normal text-[var(--color-white)]">
-              {footerContent.brand.name}
-            </p>
+            <a
+              href="/"
+            >
+              <img
+                src={lightLogo}
+                alt="Propertizor logo"
+                decoding="async"
+                className="h-auto w-[160px] object-contain"
+              />
+            </a>
+
             <p className="text-white">A <span className="font-bold">YAKA</span> Brand</p>
             <p className="max-w-[282px] font-[family-name:var(--font-body)] text-sm font-normal leading-[22.75px] text-[rgba(255,255,255,0.8)]">
               {footerContent.brand.description}

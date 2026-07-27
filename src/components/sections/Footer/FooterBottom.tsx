@@ -10,7 +10,7 @@ function FooterBottomComponent({ className }: FooterBottomProps) {
   return (
     <div
       className={cn(
-        "flex w-full flex-col items-start justify-between gap-6 border-t border-[rgba(255,255,255,0.1)] pb-8 pt-[33px] tablet:flex-row tablet:items-center",
+        "flex w-full flex-col items-start justify-between gap-6 border-t border-[rgba(255,255,255,0.1)] py-4 tablet:flex-row tablet:items-center",
         className,
       )}
     >

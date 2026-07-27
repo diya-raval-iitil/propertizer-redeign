@@ -18,7 +18,7 @@ const blogImages = {
 function BlogPreviewComponent() {
   return (
     <section
-      className="bg-[var(--color-white)] py-20"
+      className="bg-[var(--color-white)] py-10"
       aria-labelledby="blog-preview-heading"
     >
       <Container className="flex flex-col gap-12">

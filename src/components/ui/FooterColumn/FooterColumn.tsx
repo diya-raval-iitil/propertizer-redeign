@@ -26,7 +26,7 @@ function FooterColumnComponent({
         {title}
       </p>
       {children ?? (
-        <ul className="flex list-none flex-col gap-3">
+        <ul className="flex list-none flex-col gap-1">
           {links.map((link) => (
             <li key={link.label}>
               <a
