@@ -271,7 +271,7 @@ function ContactForm() {
         type="submit"
         disabled={isSubmitting}
         className={cn(
-          "flex h-12 w-full items-center justify-center",
+          "flex h-12 w-full items-center justify-center cursor-pointer",
           "rounded-[10px]",
           "bg-[var(--color-primary-navy)]",
           "px-6 text-sm font-semibold text-white",
