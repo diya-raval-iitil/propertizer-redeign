@@ -16,6 +16,7 @@ export {
   blogPreviewContent,
   faqContent,
   finalCtaContent,
+  landingContact,
   footerContent,
 } from "./propertizor";
 
