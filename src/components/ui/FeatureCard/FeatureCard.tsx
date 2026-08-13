@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { memo } from "react";
 import { motion } from "framer-motion";
+
 import { cardHover } from "@/animations";
-import { IconContainer } from "@/components/ui/IconContainer";
 import { cn } from "@/lib/cn";
 
 type FeatureCardProps = {
@@ -17,13 +17,18 @@ function FeatureCardComponent({
   icon,
   title,
   description,
-  iconTone = "lavender",
   className,
 }: FeatureCardProps) {
   return (
     <motion.article
       className={cn(
-        "flex h-full flex-col gap-4 rounded-[var(--radius-sm)] border border-[var(--color-card-border)] bg-[var(--color-white)] p-[33px] shadow-[var(--shadow-xs)] will-change-transform",
+        "group relative flex h-full min-h-[272px] flex-col overflow-visible",
+        "rounded-[8px_8px_0_8px]",
+        "border border-[#E0E1E5]",
+        "bg-[#F5F5F6]",
+        "p-8",
+        "shadow-none",
+        "will-change-transform",
         className,
       )}
       variants={cardHover}
@@ -31,26 +36,64 @@ function FeatureCardComponent({
       animate="rest"
       whileHover="hover"
     >
-      {/* The shrink-0 on IconContainer ensures that the flex container itself 
-        does not compress, and we pass down CSS classes to force its children 
-        to retain their dimensions.
-      */}
-      <IconContainer 
-        tone={iconTone} 
-        size="md" 
-        aria-hidden 
-        className="shrink-0 flex items-center justify-center"
+      {/* Content */}
+      <div className="relative z-10 flex flex-col">
+        <h3
+          className={cn(
+            "max-w-[250px]",
+            "font-[family-name:var(--font-heading)]",
+            "text-[24px]",
+            "font-normal",
+            "leading-[1.2]",
+            "tracking-[-0.01em]",
+            "text-[#111111]",
+          )}
+        >
+          {title}
+        </h3>
+
+        <p
+          className={cn(
+            "mt-6",
+            "max-w-[255px]",
+            "font-[family-name:var(--font-body)]",
+            "text-[16px]",
+            "font-normal",
+            "leading-[28px]",
+            "tracking-[-0.01em]",
+            "text-[#6B6B6B]",
+          )}
+        >
+          {description}
+        </p>
+      </div>
+
+      {/* White cut-out behind the circular icon */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "absolute bottom-0 right-0",
+          "size-[80px]",
+          "rounded-tl-[72px]",
+          "bg-[var(--color-white)]",
+        )}
+      />
+
+      {/* Circular icon */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "absolute bottom-0 right-0 z-20",
+          "flex size-[56px] items-center justify-center",
+          "rounded-full",
+          "bg-[#06245C]",
+          "text-white",
+        )}
       >
-        <div className="flex items-center justify-center shrink-0 size-full [&_img]:shrink-0 [&_img]:object-contain">
+        <div className="flex size-8 items-center justify-center">
           {icon}
         </div>
-      </IconContainer>
-      <h3 className="pt-[7px] font-[family-name:var(--font-heading)] text-lg font-normal leading-[28.8px] text-[var(--color-primary-navy)]">
-        {title}
-      </h3>
-      <p className="font-[family-name:var(--font-body)] text-sm font-normal leading-5 text-[var(--color-body)]">
-        {description}
-      </p>
+      </div>
     </motion.article>
   );
 }

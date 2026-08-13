@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
+
 import {
   buttonHover,
   buttonHoverSecondary,
@@ -10,70 +11,83 @@ import {
   heroReveal,
   imageFloat,
 } from "@/animations";
+
 import { introConfig } from "@/components/intro";
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { FeatureChip } from "@/components/ui/FeatureChip";
 import { heroContent } from "@/content";
-import arrowIcon from "@/assets/icons/icon-arrow.svg";
-import complianceIcon from "@/assets/icons/icon-compliance.svg";
-import maintenanceIcon from "@/assets/icons/icon-maintenance.svg";
+
 import trendIcon from "@/assets/icons/icon-trend.svg";
 import heroImage from "@/assets/images/hero-property.jpg";
+
 import { cn } from "@/lib/cn";
+import { Button } from "@/components/ui";
 
 type DecorativeSquare = {
   className: string;
-  /** Subtle idle float — limited count for performance */
   float?: boolean;
 };
 
 const leftSquares: DecorativeSquare[] = [
-  { className: "left-[-20px] top-[47px] size-[58px] w-[61px]", float: true },
-  { className: "left-[-50px] top-[509px] size-[58px] w-[61px]" },
-  { className: "left-[41px] top-[733px] size-[58px] w-[61px]", float: true },
-  { className: "left-[207px] top-[451px] size-[58px] w-[61px]" },
-  { className: "left-[151px] top-[567px] h-9 w-[38px]" },
-  { className: "left-[179px] top-[773px] h-9 w-[38px]" },
-  { className: "left-[11px] top-[661px] h-9 w-[38px]" },
-  { className: "left-[76px] top-[363px] h-9 w-[38px]", float: true },
-  { className: "left-[258px] top-[-9px] h-[18px] w-[19px]" },
-  { className: "left-[277px] top-[345px] h-[18px] w-[19px]" },
-  { className: "left-[313px] top-[679px] h-[18px] w-[19px]" },
-  { className: "left-[228px] top-[105px] h-[18px] w-[19px]" },
-  { className: "left-[72px] top-[509px] h-[18px] w-[19px]" },
-  { className: "left-[95px] top-[215px] h-9 w-[38px]" },
-  { className: "left-[107px] top-[78px] h-[27px] w-7" },
-  { className: "left-[95px] top-[-27px] h-9 w-[38px]" },
+  {
+    className: "left-[-20px] top-[47px] size-[58px]",
+    float: true,
+  },
+  {
+    className: "left-[-50px] top-[509px] size-[58px]",
+  },
+  {
+    className: "left-[41px] top-[733px] size-[58px]",
+    float: true,
+  },
+  {
+    className: "left-[207px] top-[451px] size-[58px]",
+  },
+  {
+    className: "left-[151px] top-[567px] h-9 w-[38px]",
+  },
+  {
+    className: "left-[76px] top-[363px] h-9 w-[38px]",
+    float: true,
+  },
+  {
+    className: "left-[258px] top-[-9px] h-[18px] w-[19px]",
+  },
 ];
 
 const rightSquares: DecorativeSquare[] = [
-  { className: "right-[-58px] top-[677px] h-[58px] w-[61px] rotate-180", float: true },
-  { className: "right-[579px] top-[695px] h-[58px] w-[61px] rotate-180" },
-  { className: "right-[-27px] top-[215px] h-[58px] w-[61px] rotate-180", float: true },
-  { className: "right-[64px] top-[-9px] h-[58px] w-[61px] rotate-180" },
-  { className: "right-[230px] top-[273px] h-[58px] w-[61px] rotate-180" },
-  { className: "right-[174px] top-[179px] h-9 w-[38px] rotate-180" },
-  { className: "right-[202px] top-[-27px] h-9 w-[38px] rotate-180" },
-  { className: "right-[34px] top-[85px] h-9 w-[38px] rotate-180" },
-  { className: "right-[99px] top-[383px] h-9 w-[38px] rotate-180" },
-  { className: "right-[281px] top-[773px] h-[18px] w-[19px] rotate-180" },
-  { className: "right-[300px] top-[419px] h-[18px] w-[19px] rotate-180" },
-  { className: "right-[336px] top-[85px] h-[18px] w-[19px] rotate-180" },
-  { className: "right-[251px] top-[659px] h-[18px] w-[19px] rotate-180" },
-  { className: "right-[95px] top-[255px] h-[18px] w-[19px] rotate-180" },
-  { className: "right-[118px] top-[531px] h-9 w-[38px] rotate-180" },
-  { className: "right-[130px] top-[677px] h-[27px] w-7 rotate-180" },
+  {
+    className: "right-[-58px] top-[677px] size-[58px] rotate-180",
+    float: true,
+  },
+  {
+    className: "right-[-27px] top-[215px] size-[58px] rotate-180",
+    float: true,
+  },
+  {
+    className: "right-[64px] top-[-9px] size-[58px] rotate-180",
+  },
+  {
+    className: "right-[230px] top-[273px] size-[58px] rotate-180",
+  },
+  {
+    className: "right-[174px] top-[179px] h-9 w-[38px] rotate-180",
+  },
+  {
+    className: "right-[34px] top-[85px] h-9 w-[38px] rotate-180",
+  },
 ];
 
 function DecorativeSquares() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+    <div
+      className="pointer-events-none absolute inset-0 z-[1] hidden overflow-hidden laptop:block"
+      aria-hidden
+    >
       {[...leftSquares, ...rightSquares].map((square, index) => {
         const className = cn(
-          "absolute bg-[var(--color-white)] opacity-90 shadow-[var(--shadow-decorative)]",
+          "absolute bg-white/10 opacity-60",
           square.className,
         );
 
@@ -85,7 +99,6 @@ function DecorativeSquares() {
               variants={decorativeFloat}
               initial="initial"
               animate="animate"
-              style={{ willChange: "transform, opacity" }}
             />
           );
         }
@@ -96,19 +109,73 @@ function DecorativeSquares() {
   );
 }
 
+function PropertyThumbnails() {
+  return (
+    <div className="flex -space-x-3">
+      {[0, 1, 2, 3, 4].map((index) => (
+        <div
+          key={index}
+          className="size-9 overflow-hidden rounded-full border-2 border-white/80 bg-white"
+        >
+          <img
+            src={heroImage}
+            alt=""
+            className="h-full w-full object-cover"
+            style={{
+              objectPosition: `${20 + index * 17}% center`,
+            }}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100dvh] w-full items-center overflow-x-hidden bg-[var(--color-white)] py-10"
+      className="relative flex min-h-[100svh] w-full items-end overflow-hidden bg-[#122b3f]"
       aria-labelledby="hero-heading"
     >
+      {/* Hero background image */}
+      <motion.div
+        className="absolute inset-0"
+        variants={heroMedia}
+        initial="hidden"
+        animate="visible"
+      >
+        <img
+          src={heroImage}
+          alt="Modern luxury property"
+          width={1920}
+          height={1080}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-cover object-center"
+        />
+      </motion.div>
+
+      {/* Left dark overlay */}
+      <div
+        className="absolute inset-0 z-[1] bg-gradient-to-r from-[#061a2a]/90 via-[#071b2b]/60 to-[#071b2b]/5"
+        aria-hidden
+      />
+
+      {/* Bottom dark overlay */}
+      <div
+        className="absolute inset-x-0 bottom-0 z-[1] h-[45%] bg-gradient-to-t from-black/50 to-transparent"
+        aria-hidden
+      />
+
+      {/* Decorative elements */}
       <DecorativeSquares />
 
-      {/* Empty anchor — FloatingLogo measures this; no visible hero logo */}
+      {/* Intro animation anchor */}
       <div
         id={introConfig.heroAnchorId}
-        className="pointer-events-none absolute right-4 top-4 z-[5] tablet:right-6 tablet:top-6 laptop:right-8"
+        className="pointer-events-none absolute right-4 top-24 z-[5] tablet:right-6 laptop:right-8"
         style={{
           width: introConfig.heroLogoSize,
           height: introConfig.heroLogoSize,
@@ -116,63 +183,47 @@ export function Hero() {
         aria-hidden
       />
 
-      <Container className="relative mx-auto w-full max-w-[1380px]">
-        <div className="flex w-full flex-col items-center gap-8 laptop:flex-row laptop:justify-between laptop:gap-8">
+      {/* Hero content */}
+      <Container className="relative z-[3] w-full pb-20 pt-[130px] laptop:pb-20">
+        <div className="relative flex min-h-[calc(100svh-82px)] items-center">
           <motion.div
-            className="flex w-full max-w-[534px] flex-col gap-[23px] pt-1"
+            className="relative w-full max-w-[650px]"
             variants={heroReveal}
             initial="hidden"
             animate="visible"
           >
+            {/* Eyebrow */}
+            <motion.p
+              className="mb-7 font-[family-name:var(--font-body)] text-sm font-normal uppercase tracking-[0.015em] text-white"
+              variants={heroItem}
+            >
+              {heroContent.eyebrow}
+            </motion.p>
+
+            {/* Heading */}
             <motion.h1
               id="hero-heading"
-              className="font-[family-name:var(--font-heading)] text-[clamp(2.25rem,5vw,3rem)] font-extrabold leading-[1.2] tracking-[-0.06rem] text-[var(--color-primary-navy)]"
+              className="max-w-[650px] font-[family-name:var(--font-heading)] text-[clamp(3rem,4vw,4.4rem)] font-normal leading-[1.15] tracking-[-0.055em] text-white!"
               variants={heroItem}
             >
               <span className="block">{heroContent.titleLine1}</span>
-              <span className="block text-[var(--color-primary-blue)]">
-                {heroContent.titleAccent}
-              </span>
+
+              <span className="block">{heroContent.titleLine2}</span>
             </motion.h1>
 
+            {/* Description */}
             <motion.p
-              className="max-w-[512px] font-[family-name:var(--font-body)] text-md leading-[28.8px] text-[var(--color-body)]"
+              className="mt-6 max-w-[570px] font-[family-name:var(--font-body)] text-base leading-7 text-white/90 laptop:text-[17px]"
               variants={heroItem}
             >
               {heroContent.body}
             </motion.p>
 
+            {/* CTA buttons */}
             <motion.div
-              className="flex flex-col gap-3 pt-2 sm:flex-row sm:gap-4"
+              className="flex flex-wrap gap-4 pt-8"
               variants={heroItem}
             >
-              <FeatureChip
-                icon={
-                  <img
-                    src={maintenanceIcon}
-                    alt=""
-                    width={22}
-                    height={18}
-                    className="h-[18px] w-[22px]"
-                  />
-                }
-                label={heroContent.chips[0].label}
-              />
-              <FeatureChip
-                icon={
-                  <img
-                    src={complianceIcon}
-                    alt=""
-                    width={16}
-                    height={20}
-                    className="h-5 w-4"
-                  />
-                }
-                label={heroContent.chips[1].label}
-              />
-            </motion.div>
-
-            <motion.div className="flex flex-wrap gap-4 pt-4" variants={heroItem}>
               <motion.div
                 initial="rest"
                 animate="rest"
@@ -183,12 +234,13 @@ export function Hero() {
                 <Button
                   variant="primary"
                   size="md"
-                  className="w-full shadow-[var(--shadow-lg)] sm:w-auto"
                   href="#contact"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[7px] bg-[#0766e8] px-7 text-sm font-medium text-white shadow-lg transition-colors hover:bg-[#005bd1] sm:w-auto"
                 >
                   {heroContent.primaryCta}
                 </Button>
               </motion.div>
+
               <motion.div
                 initial="rest"
                 animate="rest"
@@ -196,109 +248,73 @@ export function Hero() {
                 variants={buttonHoverSecondary}
                 className="w-full sm:w-auto"
               >
-                <Button variant="secondary" size="md" className="w-full sm:w-auto" href="#contact">
+                <Button
+                  variant="secondary"
+                  size="md"
+                  href="#contact"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[7px] border border-white/25 bg-black/20 px-7 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/10 sm:w-auto"
+                >
                   {heroContent.secondaryCta}
                 </Button>
               </motion.div>
             </motion.div>
-          </motion.div>
 
-          <motion.div
-            className="relative flex w-full max-w-[576px] items-center justify-center px-0 tablet:px-8"
-            variants={heroMedia}
-            initial="hidden"
-            animate="visible"
-          >
-            <div
-              className="absolute inset-0 rounded-[var(--radius-pill)] bg-[var(--color-hero-blur)] blur-[32px]"
-              aria-hidden
-            />
-
-            <div className="relative w-full max-w-[512px]">
-              <div className="h-[260px] overflow-hidden rounded-[var(--radius-lg)] border-4 border-[var(--color-white)] p-1 shadow-[var(--shadow-xl)] xs:h-[320px] tablet:h-[480px]">
-                <img
-                  src={heroImage}
-                  alt="Modern luxury home managed with Propertizor"
-                  width={504}
-                  height={630}
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="h-full w-full rounded-[20px] object-cover"
-                />
-              </div>
-
+            {/* Total Properties card */}
+            <motion.div
+              className="relative z-[4] mt-8 w-full laptop:absolute laptop:left-[calc(100%+40px)] laptop:top-[calc(100%-44px)] laptop:mt-0 laptop:w-[390px]"
+              variants={heroFloatCard}
+              initial="hidden"
+              animate="visible"
+            >
               <motion.div
-                className="absolute -right-6 -top-6 hidden tablet:block"
-                variants={heroFloatCard}
-                initial="hidden"
-                animate="visible"
+                variants={imageFloat}
+                initial="initial"
+                animate="animate"
               >
-                <motion.div
-                  variants={imageFloat}
-                  initial="initial"
-                  animate="animate"
+                <motion.aside
+                  className="flex min-h-[124px] w-full items-center rounded-[22px] border border-white/10 bg-gradient-to-r from-[#263c50]/95 via-[#303942]/90 to-[#222c36]/95 px-7 py-5 shadow-2xl backdrop-blur-md"
+                  variants={cardHover}
+                  initial="rest"
+                  animate="rest"
+                  whileHover="hover"
+                  aria-label={`${heroContent.stats.properties.label} overview`}
                 >
-                  <motion.aside
-                    className="w-48 rounded-[var(--radius-md)] border border-[var(--color-glass-border)] bg-[rgba(255,255,255,0.8)] p-[25px] shadow-[var(--shadow-md)] backdrop-blur-[6px]"
-                    variants={cardHover}
-                    initial="rest"
-                    animate="rest"
-                    whileHover="hover"
-                    aria-label="Total properties overview"
-                  >
-                    <p className="font-[family-name:var(--font-navigation)] text-[10px] font-semibold leading-[15px] text-[var(--color-body)]">
+                  {/* Card text */}
+                  <div className="flex-1 border-r border-white/20 pr-6">
+                    <p className="font-[family-name:var(--font-body)] text-base font-medium text-white">
                       {heroContent.stats.properties.label}
                     </p>
-                    <p className="mt-1 font-[family-name:var(--font-heading)] text-base leading-6 text-[var(--color-primary-navy)]">
-                      {heroContent.stats.properties.value}
-                    </p>
-                    <p className="mt-1 flex items-center gap-1 font-[family-name:var(--font-heading)] text-[10px] font-bold leading-[15px] text-[var(--color-success)]">
-                      <img src={trendIcon} alt="" width={10} height={6} className="h-1.5 w-2.5" />
-                      {heroContent.stats.properties.trend}
-                    </p>
-                  </motion.aside>
-                </motion.div>
-              </motion.div>
 
-              <motion.div
-                className="absolute -left-8 bottom-12 hidden tablet:block"
-                variants={heroFloatCard}
-                initial="hidden"
-                animate="visible"
-                transition={{ delay: 0.7 }}
-              >
-                <motion.div
-                  variants={imageFloat}
-                  initial="initial"
-                  animate="animate"
-                  transition={{ delay: 0.5 }}
-                >
-                  <motion.aside
-                    className="w-56 rounded-[var(--radius-md)] border border-[var(--color-glass-border)] bg-[rgba(255,255,255,0.8)] p-[17px] shadow-[var(--shadow-md)] backdrop-blur-[6px]"
-                    variants={cardHover}
-                    initial="rest"
-                    animate="rest"
-                    whileHover="hover"
-                    aria-label="Open requests overview"
-                  >
-                    <p className="font-[family-name:var(--font-navigation)] text-[10px] font-semibold leading-[15px] text-[var(--color-body)]">
-                      {heroContent.stats.requests.label}
+                    <p className="mt-2 max-w-[170px] font-[family-name:var(--font-body)] text-[11px] leading-[15px] text-white/85">
+                      {heroContent.stats.properties.description}
                     </p>
-                    <p className="mt-2 font-[family-name:var(--font-heading)] text-base leading-6 text-[var(--color-primary-navy)]">
-                      {heroContent.stats.requests.value}
-                    </p>
-                    <a
-                      href="#contact"
-                      className="mt-2 inline-flex items-center gap-1 font-[family-name:var(--font-heading)] text-[10px] font-bold leading-[15px] text-[var(--color-primary-blue)] underline decoration-transparent underline-offset-2 transition-[color,text-decoration-color] duration-[var(--motion-fast)] hover:decoration-[var(--color-primary-blue)]"
-                    >
-                      {heroContent.stats.requests.link}
-                      <img src={arrowIcon} alt="" width={8} height={8} className="size-2" />
-                    </a>
-                  </motion.aside>
-                </motion.div>
+                  </div>
+
+                  {/* Card stats */}
+                  <div className="flex flex-col items-center gap-5 pl-6">
+                    <PropertyThumbnails />
+
+                    <div className="flex items-center gap-2 text-sm text-white">
+                      <span className="flex items-center gap-1">
+                        <img
+                          src={trendIcon}
+                          alt=""
+                          width={10}
+                          height={6}
+                          className="h-1.5 w-2.5 brightness-0 invert"
+                        />
+
+                        <strong>{heroContent.stats.properties.trend}</strong>
+                      </span>
+
+                      <span className="text-white/80">
+                        {heroContent.stats.properties.trendLabel}
+                      </span>
+                    </div>
+                  </div>
+                </motion.aside>
               </motion.div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </Container>

@@ -5,9 +5,9 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StepBlock } from "@/components/ui/StepBlock";
 import { howItWorksContent } from "@/content";
-import step1Image from "@/assets/images/how-step-1.webp";
-import step2Image from "@/assets/images/how-step-2.webp";
-import step3Image from "@/assets/images/how-step-3.webp";
+import step1Image from "@/assets/images/how-step-1.svg";
+import step2Image from "@/assets/images/how-step-2.svg";
+import step3Image from "@/assets/images/how-step-3.svg";
 import { cn } from "@/lib/cn";
 
 const stepImages = {
@@ -20,7 +20,6 @@ type DecorativeSquare = {
   className: string;
 };
 
-/** Minimal CSS squares — not Figma node-for-node. */
 const decorativeSquares: DecorativeSquare[] = [
   { className: "right-0 top-20 hidden size-[58px] w-[61px] desktop:block" },
   { className: "right-24 top-36 hidden h-9 w-[38px] desktop:block" },
@@ -34,7 +33,10 @@ const decorativeSquares: DecorativeSquare[] = [
 
 function DecorativeSquares() {
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+    <div
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+      aria-hidden
+    >
       {decorativeSquares.map((square, index) => (
         <span
           key={index}
@@ -82,7 +84,7 @@ function HowItWorksComponent() {
   return (
     <section
       id="how-it-works"
-      className="relative overflow-hidden bg-[var(--color-white)] py-10"
+      className="relative overflow-hidden bg-[#F2F2F2] py-16"
       aria-labelledby="how-it-works-heading"
     >
       <DecorativeSquares />
@@ -96,7 +98,7 @@ function HowItWorksComponent() {
         </motion.div>
 
         <div className="relative flex flex-col gap-16">
-          <StepConnectors />
+          {/* <StepConnectors /> */}
           {howItWorksContent.steps.map((step) => (
             <StepBlock
               key={step.id}

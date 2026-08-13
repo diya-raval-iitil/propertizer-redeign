@@ -5,9 +5,9 @@ import { BlogCard, SectionLink } from "@/components/ui/BlogCard";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { blogPreviewContent } from "@/content";
-import blog1 from "@/assets/images/blog-1.webp";
-import blog2 from "@/assets/images/blog-2.webp";
-import blog3 from "@/assets/images/blog-3.webp";
+import blog1 from "@/assets/images/strategy.svg";
+import blog2 from "@/assets/images/technology.svg";
+import blog3 from "@/assets/images/compliance.svg";
 
 const blogImages = {
   roi: blog1,
@@ -50,6 +50,7 @@ function BlogPreviewComponent() {
                 title={article.title}
                 excerpt={article.excerpt}
                 href={article.href}
+                className="bg-[#F3F4F6]"
               />
             </motion.li>
           ))}

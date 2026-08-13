@@ -1,88 +1,61 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
-import {
-  fadeUp,
-  glowFade,
-  mediaReveal,
-  scrollRevealProps,
-  staggerContainer,
-} from "@/animations";
-import { ChecklistItem } from "@/components/ui/ChecklistItem";
+import { fadeUp, mediaReveal, scrollRevealProps } from "@/animations";
 import { Container } from "@/components/ui/Container";
-import { DarkSection } from "@/components/ui/DarkSection";
 import { dashboardShowcaseContent } from "@/content";
-import dashboardImage from "@/assets/images/dashboard.webp";
+import showcaseImage from "@/assets/images/buyers-sellers-agents.svg";
+import { SectionHeading } from "@/components/ui";
 
 function DashboardShowcaseComponent() {
   return (
-    <DarkSection
+    <section
       id="why-propertizor"
       aria-labelledby="dashboard-showcase-heading"
-      className="overflow-hidden"
+      className="bg-white py-14 tablet:py-20 laptop:py-[120px]"
     >
       <Container>
-        <div className="flex flex-col items-center gap-[61px] laptop:flex-row laptop:items-center laptop:justify-center">
-          <motion.div
-            className="flex w-full max-w-[568px] flex-col gap-[15px]"
-            variants={fadeUp}
-            {...scrollRevealProps}
-          >
-            <p
-                id="final-cta-heading"
-                className="pt-2 font-[family-name:var(--font-heading)] text-[clamp(2rem,5vw,3rem)] font-extrabold leading-[1.2] tracking-[-0.06rem] text-[var(--color-white)]"
+        <div className="flex flex-col gap-12 laptop:gap-16">
+          <motion.div variants={fadeUp} {...scrollRevealProps}>
+            <SectionHeading
+              titleId="dashboard-showcase-heading"
+              title={dashboardShowcaseContent.title}
+              description={dashboardShowcaseContent.description}
+            />
+          </motion.div>
+
+          <motion.div variants={mediaReveal} {...scrollRevealProps}>
+            <img
+              src={showcaseImage}
+              alt="Real-estate professionals reviewing documents beside scale building models"
+              loading="lazy"
+              decoding="async"
+              className="aspect-[2.98/1] w-full rounded-[16px] object-cover"
+            />
+          </motion.div>
+
+          <div className="grid gap-5 tablet:grid-cols-3 tablet:gap-7">
+            {dashboardShowcaseContent.stats.map((stat) => (
+              <motion.article
+                key={stat.label}
+                className="min-h-[195px] rounded-[14px] border border-[#dedfe2] bg-[#f6f6f7] px-5 py-7 tablet:px-5"
+                variants={fadeUp}
+                {...scrollRevealProps}
               >
-                {dashboardShowcaseContent.title}
-              </p>
-
-              <p className="max-w-[512px] font-[family-name:var(--font-body)] text-md font-normal leading-[28.8px] text-[var(--color-soft-blue-on-navy)]">
-                {dashboardShowcaseContent.description}
-              </p>
-            
-
-            <motion.ul
-              className="flex list-none flex-col gap-4 pt-[17px]"
-              variants={staggerContainer}
-              {...scrollRevealProps}
-            >
-              {dashboardShowcaseContent.checklist.map((item) => (
-                <ChecklistItem key={item}>{item}</ChecklistItem>
-              ))}
-            </motion.ul>
-          </motion.div>
-
-          <motion.div
-            className="relative w-full max-w-[571px] shrink-0"
-            variants={mediaReveal}
-            {...scrollRevealProps}
-          >
-            <motion.div
-              className="pointer-events-none absolute bottom-[-27px] right-[-32px] size-32 rounded-full bg-[var(--color-primary-blue)] opacity-50 blur-[32px]"
-              aria-hidden
-              variants={glowFade}
-              {...scrollRevealProps}
-            />
-            <motion.div
-              className="pointer-events-none absolute left-[-29px] top-[-27px] size-32 rounded-full bg-[var(--color-mint-soft)] opacity-30 blur-[32px]"
-              aria-hidden
-              variants={glowFade}
-              {...scrollRevealProps}
-            />
-
-            <div className="flex items-center justify-center">
-              <div className="w-full max-w-[568px] rotate-1 overflow-hidden rounded-[var(--radius-sm)] border border-[rgba(196,198,210,0.2)] bg-[#f7f9fb] p-[25px] shadow-[var(--shadow-xl)]">
-                <img
-                  src={dashboardImage}
-                  alt="Propertizor dashboard showing property metrics, revenue overview, and tenant list"
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[518/282] w-full rounded-[var(--radius-sm)] object-cover shadow-[var(--shadow-lg)]"
-                />
-              </div>
-            </div>
-          </motion.div>
+                <p className="font-[family-name:var(--font-heading)] text-[clamp(2.3rem,3vw,3.2rem)] font-medium leading-none tracking-[-0.055em] text-[#242424]">
+                  {stat.value}
+                </p>
+                <h3 className="mt-7 font-[family-name:var(--font-heading)] text-base font-medium leading-6 text-[#2a2a2a]">
+                  {stat.label}
+                </h3>
+                <p className="mt-2 font-[family-name:var(--font-body)] text-sm leading-[1.65] text-[#737373]">
+                  {stat.description}
+                </p>
+              </motion.article>
+            ))}
+          </div>
         </div>
       </Container>
-    </DarkSection>
+    </section>
   );
 }
 

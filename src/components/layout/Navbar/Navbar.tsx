@@ -1,27 +1,35 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+
 import { buttonHover, drawer, navbarReveal } from "@/animations";
 import { introConfig, useIntro } from "@/components/intro";
 import { useComingSoonModal } from "@/components/ui/ComingSoonModal";
 import { Container } from "@/components/ui/Container";
 import { navCtas, navLinks } from "@/content";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
-import darkLogo from "@/assets/logos/propertizor_dark_logo.png";
 
+import darkLogo from "@/assets/logos/propertizor_dark_logo.png";
 import { cn } from "@/lib/cn";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
   const menuId = useId();
+
   const { openModal } = useComingSoonModal();
   const { phase, navbarShift, enabled } = useIntro();
-  const sectionIds = useMemo(() => navLinks.map((link) => link.id), []);
+
+  const sectionIds = useMemo(
+    () => navLinks.map((link) => link.id),
+    [],
+  );
+
   const activeId = useScrollSpy(sectionIds, 96);
 
   const showNavIcon = !enabled || phase === "finished";
-  /** Keep slot measurable for DOM→DOM flight (never guess navbar coords) */
+
   const reserveNavSlot =
     !enabled ||
     phase === "flying" ||
@@ -30,14 +38,25 @@ export function Navbar() {
     phase === "finished";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+
     onScroll();
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("is-nav-locked", mobileOpen);
+    document.documentElement.classList.toggle(
+      "is-nav-locked",
+      mobileOpen,
+    );
+
     return () => {
       document.documentElement.classList.remove("is-nav-locked");
     };
@@ -53,46 +72,55 @@ export function Navbar() {
   return (
     <motion.header
       className={cn(
-        "sticky top-0 z-[var(--z-sticky)] h-[73px] border-b border-[var(--color-header-border)] bg-[var(--color-white)] transition-[box-shadow] duration-[var(--motion-normal)]",
+        "absolute inset-x-0 top-0 z-[var(--z-sticky)] h-[82px] border-b transition-all duration-300",
         scrolled
-          ? "shadow-[0_8px_24px_-12px_rgba(0,24,66,0.22)]"
-          : "shadow-[var(--shadow-xs)]",
+          ? "border-white/10 bg-[#102d46]/75 shadow-lg backdrop-blur-md"
+          : "border-white/10 bg-[#102d46]/45 backdrop-blur-[5px]",
       )}
       variants={navbarReveal}
       initial="hidden"
       animate="visible"
     >
-      <Container className="flex h-full items-center justify-between py-4">
+      <Container className="flex h-full items-center justify-between">
+        {/* Logo */}
         <a
           href="/"
+          aria-label="Propertizor home"
+          className="shrink-0"
         >
           <img
             src={darkLogo}
-            alt="Propertizor logo"
+            alt="Propertizor"
             decoding="async"
-            className="h-auto w-[160px] object-contain"
+            className="h-auto w-[155px] object-contain brightness-0 invert"
           />
         </a>
 
-        <nav className="hidden items-center gap-8 laptop:flex" aria-label="Primary">
+        {/* Desktop Navigation */}
+        <nav
+          className="hidden items-center gap-11 laptop:flex"
+          aria-label="Primary"
+        >
           {navLinks.map((link) => {
             const isActive = activeId === link.id;
+
             return (
               <a
                 key={link.id}
                 href={link.href}
                 className={cn(
-                  "relative pb-2 pt-0.5 font-[family-name:var(--font-navigation)] text-sm font-bold leading-3 tracking-[0.0375rem] transition-colors duration-[var(--motion-fast)]",
+                  "relative pb-2 pt-1 font-[family-name:var(--font-navigation)] text-sm font-medium tracking-normal transition-colors duration-200",
                   isActive
-                    ? "text-[var(--color-primary-blue)]"
-                    : "text-[var(--color-body)] hover:text-[var(--color-primary-blue)]",
+                    ? "text-white"
+                    : "text-white/65 hover:text-white",
                 )}
               >
                 {link.label}
+
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute inset-x-0 bottom-0 h-0.5 origin-left rounded-full bg-[var(--color-primary-blue)] transition-transform duration-[var(--motion-fast)]",
+                    "absolute inset-x-0 bottom-0 h-[2px] origin-left rounded-full bg-white transition-transform duration-200",
                     isActive ? "scale-x-100" : "scale-x-0",
                   )}
                 />
@@ -101,30 +129,36 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center">
+        {/* Right side */}
+        <div className="flex items-center gap-4">
           <motion.div
-            className="hidden items-center laptop:flex"
+            className="hidden laptop:block"
             initial="rest"
             whileHover="hover"
             variants={buttonHover}
-            style={{ x: enabled ? navbarShift : 0 }}
+            style={{
+              x: enabled ? navbarShift : 0,
+            }}
           >
             <button
               type="button"
               onClick={openModal}
-              className="cursor-pointer rounded-sm bg-[var(--color-primary-navy)] px-4 py-2 text-white shadow-[var(--shadow-sm)] hover:bg-[color-mix(in_srgb,var(--color-primary-navy)_92%,white)]"
+              className="cursor-pointer rounded-[10px] bg-[#061d49] px-7 py-3 text-sm font-medium text-white shadow-lg transition-colors hover:bg-[#09275d]"
             >
               {navCtas.getStarted}
             </button>
           </motion.div>
 
+          {/* YAKA / Bird Logo */}
           <div
             id={introConfig.navbarAnchorId}
             className="flex shrink-0 items-center justify-center overflow-hidden"
             style={{
-              width: reserveNavSlot ? introConfig.navbarLogoSize : 0,
+              width: reserveNavSlot
+                ? introConfig.navbarLogoSize
+                : 0,
               height: introConfig.navbarLogoSize,
-              marginLeft: reserveNavSlot ? 12 : 0,
+              marginLeft: reserveNavSlot ? 4 : 0,
             }}
             aria-hidden={!showNavIcon}
           >
@@ -138,30 +172,41 @@ export function Navbar() {
                 style={{
                   width: introConfig.navbarLogoSize,
                   height: introConfig.navbarLogoSize,
+                  filter: "brightness(0) invert(1)",
                 }}
                 decoding="async"
               />
             ) : null}
           </div>
 
+          {/* Mobile menu */}
           <button
             type="button"
-            className="ml-1 inline-flex size-10 items-center justify-center rounded-[var(--radius-sm)] text-[var(--color-primary-navy)] laptop:hidden"
+            className="ml-1 inline-flex size-10 items-center justify-center rounded-lg text-white laptop:hidden"
             aria-expanded={mobileOpen}
             aria-controls={menuId}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMobileOpen((open) => !open)}
+            aria-label={
+              mobileOpen ? "Close menu" : "Open menu"
+            }
+            onClick={() =>
+              setMobileOpen((open) => !open)
+            }
           >
-            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            {mobileOpen ? (
+              <X size={24} />
+            ) : (
+              <Menu size={24} />
+            )}
           </button>
         </div>
       </Container>
 
+      {/* Mobile drawer */}
       <AnimatePresence>
         {mobileOpen ? (
           <motion.div
             id={menuId}
-            className="absolute inset-x-0 top-[73px] border-b border-[var(--color-header-border)] bg-[var(--color-white)] laptop:hidden"
+            className="absolute inset-x-0 top-[82px] border-b border-white/10 bg-[#102d46]/95 backdrop-blur-md laptop:hidden"
             variants={drawer}
             initial="hidden"
             animate="visible"
@@ -174,24 +219,23 @@ export function Navbar() {
                   href={link.href}
                   onClick={closeMobile}
                   className={cn(
-                    "rounded-[var(--radius-sm)] px-3 py-3 font-[family-name:var(--font-navigation)] text-xs font-bold leading-3 tracking-[0.0375rem]",
+                    "rounded-lg px-3 py-3 text-sm font-medium",
                     activeId === link.id
-                      ? "bg-[var(--color-lavender)] text-[var(--color-primary-blue)]"
-                      : "text-[var(--color-body)]",
+                      ? "bg-white/10 text-white"
+                      : "text-white/70",
                   )}
                 >
                   {link.label}
                 </a>
               ))}
-              <div className="mt-2 flex flex-col gap-3">
-                <button
-                  type="button"
-                  onClick={handleGetStarted}
-                  className="cursor-pointer rounded-sm bg-[var(--color-primary-navy)] px-4 py-2 text-white shadow-[var(--shadow-sm)] hover:bg-[color-mix(in_srgb,var(--color-primary-navy)_92%,white)]"
-                >
-                  {navCtas.getStarted}
-                </button>
-              </div>
+
+              <button
+                type="button"
+                onClick={handleGetStarted}
+                className="mt-3 rounded-[10px] bg-[#061d49] px-5 py-3 text-sm font-medium text-white"
+              >
+                {navCtas.getStarted}
+              </button>
             </Container>
           </motion.div>
         ) : null}

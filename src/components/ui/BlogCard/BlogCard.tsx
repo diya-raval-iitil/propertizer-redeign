@@ -14,6 +14,7 @@ type BlogCardProps = {
   excerpt: string;
   href: string;
   className?: string;
+  readMore?: boolean;
 };
 
 function BlogCardComponent({
@@ -24,10 +25,14 @@ function BlogCardComponent({
   excerpt,
   href,
   className,
+  readMore,
 }: BlogCardProps) {
   return (
     <motion.article
-      className={cn("flex h-full flex-col gap-3 will-change-transform", className)}
+      className={cn(
+        "flex h-full flex-col gap-3 will-change-transform",
+        className,
+      )}
       variants={cardHover}
       initial="rest"
       animate="rest"
@@ -46,7 +51,7 @@ function BlogCardComponent({
         />
       </a>
 
-      <div className="flex flex-col gap-3 pt-3">
+      <div className="flex flex-col gap-3 pt-3 p-6">
         <BlogCategory>{category}</BlogCategory>
 
         <h3>
@@ -61,14 +66,15 @@ function BlogCardComponent({
         <p className="font-[family-name:var(--font-body)] text-sm font-normal leading-5 text-[var(--color-body)]">
           {excerpt}
         </p>
-
-        <a
-          href={href}
-          className="mt-auto inline-flex items-center gap-2 pt-1 font-[family-name:var(--font-heading)] text-sm font-bold leading-5 text-[var(--color-primary-blue)] underline decoration-transparent underline-offset-2 transition-[color,text-decoration-color] duration-[var(--motion-fast)] hover:decoration-[var(--color-primary-blue)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary-blue)]"
-        >
-          {blogPreviewContent.readMore}
-          <ArrowRight className="size-4" strokeWidth={2.5} aria-hidden />
-        </a>
+        {readMore && (
+          <a
+            href={href}
+            className="mt-auto inline-flex items-center gap-2 pt-1 font-[family-name:var(--font-heading)] text-sm font-bold leading-5 text-[var(--color-primary-blue)] underline decoration-transparent underline-offset-2 transition-[color,text-decoration-color] duration-[var(--motion-fast)] hover:decoration-[var(--color-primary-blue)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary-blue)]"
+          >
+            {blogPreviewContent.readMore}
+            <ArrowRight className="size-4" strokeWidth={2.5} aria-hidden />
+          </a>
+        )}
       </div>
     </motion.article>
   );

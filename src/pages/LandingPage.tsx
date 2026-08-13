@@ -27,8 +27,8 @@ export function LandingPage() {
         <main id="main-content">
           <Hero />
           <FeatureOverview />
-          <IndustrySolutions />
           <DashboardShowcase />
+          <IndustrySolutions />
           <HowItWorks />
           <ComparisonTable />
           <ComplianceFocus />

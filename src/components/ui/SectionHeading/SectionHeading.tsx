@@ -33,7 +33,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "flex flex-col gap-[0.9375rem]",
+        "flex flex-row gap-[0.9375rem]",
         align === "center" && "items-center text-center",
         className,
       )}

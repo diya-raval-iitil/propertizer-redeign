@@ -25,11 +25,11 @@ function MetricCardComponent({
       ref={ref}
       className={cn("flex flex-col items-center gap-2 text-center", className)}
     >
-      <p className="font-[family-name:var(--font-heading)] text-5xl font-extrabold leading-[1.2] tracking-[-0.06rem] text-[var(--color-mint)]">
+      <p className="font-[family-name:var(--font-heading)] text-5xl font-bold leading-[1.2] tracking-[-0.06rem] text-[var(--color-white)]">
         {display}
         {suffix}
       </p>
-      <p className="font-[family-name:var(--font-navigation)] text-xs font-bold leading-3 tracking-[0.0375rem] text-[var(--color-white)]">
+      <p className="font-[family-name:var(--font-navigation)] text-xs font-normal leading-3 tracking-[0.0375rem] text-[var(--color-white)] uppercase">
         {label}
       </p>
     </div>

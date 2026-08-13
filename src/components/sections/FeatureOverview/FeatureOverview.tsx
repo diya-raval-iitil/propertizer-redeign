@@ -1,10 +1,10 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
 import { 
-  Wrench, 
+  ChartNoAxesCombined,
+  ClipboardList,
   ShieldCheck, 
-  UserCheck, 
-  Sliders 
+  UsersRound,
 } from "lucide-react";
 import { fadeUp, scrollRevealProps, staggerContainer, staggerItem } from "@/animations";
 import { Container } from "@/components/ui/Container";
@@ -14,10 +14,10 @@ import { featureOverviewContent } from "@/content";
 
 // Map Lucide components natively to feature IDs
 const featureIcons = {
-  maintenance: Wrench,
-  compliance: ShieldCheck,
-  ownership: UserCheck,
-  control: Sliders,
+  maintenance: ShieldCheck,
+  compliance: ChartNoAxesCombined,
+  ownership: UsersRound,
+  control: ClipboardList,
 } as const;
 
 function FeatureOverviewComponent() {
@@ -37,7 +37,7 @@ function FeatureOverviewComponent() {
         </motion.div>
 
         <motion.ul
-          className="grid list-none grid-cols-1 gap-6 tablet:grid-cols-2 desktop:grid-cols-4"
+          className="grid list-none grid-cols-1 gap-4 tablet:grid-cols-2 desktop:grid-cols-4"
           variants={staggerContainer}
           {...scrollRevealProps}
         >

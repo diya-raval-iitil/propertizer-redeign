@@ -32,25 +32,23 @@ export const comingSoonContent = {
 } as const;
 
 export const heroContent = {
-  titleLine1: "Searching for 2 BHK flat in Mumbai",
-  titleAccent: "a home?",
-  body: "Finding the right property or the right buyer shouldn't take months of scrolling through outdated listings. Propertizor verifies every listing and matches people to the properties that actually fit.",
-  chips: [
-    { label: "Property Valuation Frameworks", icon: "maintenance" as const },
-    { label: "Tenant Management", icon: "compliance" as const },
-  ],
-  primaryCta: "Explore the Platform",
-  secondaryCta: "Request a Demo",
+  eyebrow: "ONLINE LEGAL SERVICES",
+
+  titleLine1: "Find The Right Property",
+  titleLine2: "Without The Hassle",
+
+  body: "Discover verified properties that match your budget and lifestyle with trusted listings and a seamless search experience.",
+
+  primaryCta: "Explore the platform",
+  secondaryCta: "Request a demo",
+
   stats: {
     properties: {
       label: "Total Properties",
-      value: "24",
-      trend: "12% this month",
-    },
-    requests: {
-      label: "Open Requests",
-      value: "8",
-      link: "View all requests",
+      description:
+        "Explore thousands of verified properties. Discover premium homes and apartments",
+      trend: "12%",
+      trendLabel: "this month",
     },
   },
 } as const;
@@ -103,6 +101,7 @@ export const featureOverviewContent = {
 
 export const industrySolutionsContent = {
   title: "One Platform for Every Property Type",
+  description: "Say goodbye to outdated listings. Propertizor brings verified properties, valuation insights, and deal tracking into one trusted platform.",
   industries: [
     {
       id: "residential",
@@ -128,17 +127,34 @@ export const industrySolutionsContent = {
 export const dashboardShowcaseContent = {
   title: "Built for Buyers, Sellers & Agents.",
   description:
-    "Buyers, sellers, and agents all want the same thing: clarity without the chaos. Propertizor brings each side onto one platform so matching, messaging, and deal progress stay visible from first shortlist to closing.",
-  checklist: [
-    "Shared workspace for every side of the deal",
-    "Verified listings matched to real requirements",
-    "Transparent status from inquiry to handover",
-    "Tools that scale from one flat to a full book of clients",
+    "A smarter way to navigate real estate. Propertizor brings buyers, sellers, and agents together on one connected platform, making every step—from discovering the right property to closing the deal—clearer, faster, and more seamless.",
+  stats: [
+    {
+      value: "92%+",
+      label: "Client Satisfaction",
+      description:
+        "Trusted by clients for a smoother, more transparent real estate experience.",
+    },
+    {
+      value: "10+",
+      label: "Years of Experience",
+      description:
+        "Expertise built around understanding the needs of buyers, sellers, and agents.",
+    },
+    {
+      value: "18K+",
+      label: "Happy Clients",
+      description:
+        "Thousands of clients have found the right property with the support they need.",
+    },
   ],
 } as const;
 
 export const howItWorksContent = {
-  title: "A Simpler Path to Closing",
+  eyebrow: "HOW IT WORKS",
+  title: "A Smarter Way To Close Your Property Deal",
+  description:
+    "From defining your requirements to finding the right match and completing the deal, manage every step in one seamless flow faster, clearer, and with less back-and-forth.",
   steps: [
     {
       id: "step-1",
