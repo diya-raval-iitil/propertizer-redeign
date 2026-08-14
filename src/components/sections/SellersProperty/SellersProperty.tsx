@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-import realEstate from "@/assets/images/real-estate-deal.svg";
+import realEstate from "@/assets/images/solution-img-1.svg";
 import { ContentSplitSection } from "@/components/ui/ContentSplitSection";
 import { sellersPropertyContent } from "@/content";
 

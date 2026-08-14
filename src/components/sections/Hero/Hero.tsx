@@ -36,6 +36,10 @@ export type HeroContent = {
   body?: string;
   primaryCta?: string;
   secondaryCta?: string;
+  contactInfo?: {
+    text: string;
+    email: string;
+  };
   stats?: {
     properties?: HeroStats;
   };
@@ -155,6 +159,8 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
   const hasPrimaryCta = Boolean(heroContent.primaryCta);
   const hasSecondaryCta = Boolean(heroContent.secondaryCta);
   const hasStatsCard = Boolean(heroContent.stats?.properties);
+  const hasButtons = hasPrimaryCta || hasSecondaryCta;
+  const hasContactInfo = Boolean(heroContent.contactInfo);
 
   return (
     <section
@@ -250,7 +256,7 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
             )}
 
             {/* CTA buttons */}
-            {(hasPrimaryCta || hasSecondaryCta) && (
+            {hasButtons && (
               <motion.div
                 className="flex flex-wrap gap-4 pt-8"
                 variants={heroItem}
@@ -292,6 +298,25 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
                     </Button>
                   </motion.div>
                 )}
+              </motion.div>
+            )}
+
+            {/* Contact information when there are no CTA buttons */}
+            {!hasButtons && hasContactInfo && (
+              <motion.div
+                className="flex flex-col gap-5 pt-8 sm:flex-row sm:items-center sm:gap-8"
+                variants={heroItem}
+              >
+                <span className="font-[family-name:var(--font-body)] text-base text-white/90">
+                  {heroContent.contactInfo?.text}
+                </span>
+
+                <a
+                  href={`mailto:${heroContent.contactInfo?.email}`}
+                  className="font-[family-name:var(--font-body)] text-base text-white underline decoration-white/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                >
+                  {heroContent.contactInfo?.email}
+                </a>
               </motion.div>
             )}
 

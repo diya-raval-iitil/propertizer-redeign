@@ -23,7 +23,7 @@ const featureIcons = {
 function FeatureOverviewComponent() {
   return (
     <section
-      id="prototype"
+      id="property_type"
       className="bg-[var(--color-white)] py-10"
       aria-labelledby="feature-overview-heading"
     >

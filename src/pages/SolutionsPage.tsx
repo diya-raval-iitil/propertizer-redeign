@@ -7,7 +7,7 @@ import { BuyersProperty } from "@/components/sections/BuyersProperty";
 import { PropertySearch } from "@/components/sections/PropertySearch";
 import { SellersProperty } from "@/components/sections/SellersProperty/SellersProperty";
 import { ComingSoonProvider } from "@/components/ui/ComingSoonModal";
-import { solutionHeroContent, solutionSearchContent } from "@/content";
+import { buyersPropertyExploreContent, solutionHeroContent, solutionSearchContent } from "@/content";
 import porpertySoonImage from "@/assets/images/property-soon.svg";
 
 export function SolutionsPage() {
@@ -24,7 +24,7 @@ export function SolutionsPage() {
             heroImage={heroImage}
             trendIcon={trendIcon}
           />
-          <BuyersProperty />
+          <BuyersProperty {...buyersPropertyExploreContent} />
           <SellersProperty />
           <BuyersProperty />
           <PropertySearch

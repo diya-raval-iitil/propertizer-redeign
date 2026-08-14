@@ -98,7 +98,7 @@ export function Navbar() {
               to={link.href}
               className={({ isActive }) =>
                 cn(
-                  "relative pb-2 pt-1 font-[family-name:var(--font-navigation)] text-sm font-medium tracking-normal transition-colors duration-200",
+                  "relative pb-2 pt-1 font-[family-name:var(--font-navigation)] text-lg font-medium tracking-normal transition-colors duration-200",
                   isActive ? "text-white" : "text-white/65 hover:text-white",
                 )
               }

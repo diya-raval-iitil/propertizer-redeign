@@ -10,53 +10,69 @@ import {
 
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui";
-import { propertyTypesContent } from "@/content";
-
-import apartmentsImage from "@/assets/images/property-1.svg";
-import villasImage from "@/assets/images/property-2.svg";
-import independentHousesImage from "@/assets/images/property-3.svg";
-import residentialCommunitiesImage from "@/assets/images/property-4.svg";
 import { PropertyCategoryCard } from "@/components/ui/PropertyCategoryCard";
 
-const propertyTypeImages = {
-  apartments: apartmentsImage,
-  villas: villasImage,
-  independentHouses: independentHousesImage,
-  residentialCommunities: residentialCommunitiesImage,
-} as const;
+export type PropertyTypeItem = {
+  id: string;
+  title: string;
+  description: string;
+};
 
-function PropertyTypesComponent() {
+export type PropertyTypesContent = {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  propertyTypes: readonly PropertyTypeItem[];
+};
+
+type PropertyTypesProps = {
+  content: PropertyTypesContent;
+  images: Record<string, string>;
+  tone?: "light" | "dark";
+  id?: string;
+};
+
+function PropertyTypesComponent({
+  content,
+  images,
+  tone = "light",
+  id = "property-types",
+}: PropertyTypesProps) {
+  const isDark = tone === "dark";
+
   return (
     <section
-      id="property-types"
-      className="py-14 tablet:py-20 laptop:py-[100px]"
-      aria-labelledby="property-types-heading"
+      id={id}
+      className={[
+        "w-full py-14 tablet:py-20 laptop:py-[100px]",
+        isDark ? "bg-[var(--color-primary-navy)]" : "bg-white",
+      ].join(" ")}
+      aria-labelledby={`${id}-heading`}
     >
       <Container className="flex w-full flex-col gap-10 tablet:gap-12 laptop:gap-14">
-        {/* Section heading */}
         <motion.div variants={fadeUp} {...scrollRevealProps}>
           <SectionHeading
-            titleId="property-types-heading"
-            eyebrow={propertyTypesContent.eyebrow}
-            title={propertyTypesContent.title}
-            description={propertyTypesContent.description}
+            titleId={`${id}-heading`}
+            eyebrow={content.eyebrow}
+            title={content.title}
+            description={content.description}
+            tone={tone}
           />
         </motion.div>
 
-        {/* Property categories */}
         <motion.ul
           className="grid list-none grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
           variants={staggerContainer}
           {...scrollRevealProps}
         >
-          {propertyTypesContent.propertyTypes.map((propertyType) => (
+          {content.propertyTypes.map((propertyType) => (
             <motion.li
               key={propertyType.id}
               className="min-w-0"
               variants={staggerItem}
             >
               <PropertyCategoryCard
-                image={propertyTypeImages[propertyType.id]}
+                image={images[propertyType.id]}
                 title={propertyType.title}
                 description={propertyType.description}
               />

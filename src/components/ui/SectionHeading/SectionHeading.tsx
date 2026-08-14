@@ -5,36 +5,41 @@ type SectionHeadingProps = HTMLAttributes<HTMLDivElement> & {
   eyebrow?: string;
   title: string;
   description?: string;
+  button?: ReactNode;
   align?: "left" | "center";
   /** Light surfaces use blue eyebrow; dark sections use mint. */
   tone?: "light" | "dark";
   titleId?: string;
   titleClassName?: string;
   descriptionClassName?: string;
-  children?: ReactNode;
 };
 
-/** Shared section header — eyebrow, heading, optional subtitle. */
+/** Shared section header — eyebrow, heading, optional subtitle/button. */
 export function SectionHeading({
   eyebrow,
   title,
   description,
+  button,
   align = "left",
   tone = "light",
   titleId,
   titleClassName,
   descriptionClassName,
   className,
-  children,
   ...props
 }: SectionHeadingProps) {
   const isDark = tone === "dark";
+  const hasDescription = Boolean(description);
+  const hasButton = Boolean(button);
+  const hasRightContent = hasDescription || hasButton;
 
   return (
     <div
       className={cn(
         "grid grid-cols-1 gap-y-[0.9375rem]",
-        "desktop:grid-cols-[1fr_1fr] desktop:gap-x-12",
+        hasRightContent
+          ? "desktop:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] desktop:gap-x-12"
+          : "desktop:grid-cols-1",
         align === "center" && "text-center",
         className,
       )}
@@ -43,7 +48,7 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={cn(
-            "desktop:col-span-2 uppercase",
+            "desktop:col-span-full uppercase",
             "text-eyebrow",
             isDark
               ? "text-[var(--color-mint)]"
@@ -53,21 +58,26 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
+
       <h2
         id={titleId}
         className={cn(
-          "text-h2 capitalize",
-          isDark && "text-[var(--color-white)]",
+          "min-w-0 text-h2 capitalize",
+          isDark && "text-[var(--color-white)]!",
           titleClassName,
         )}
       >
         {title}
       </h2>
 
-      {description ? (
+      {hasButton ? (
+        <div className="flex items-start desktop:justify-end">
+          {button}
+        </div>
+      ) : description ? (
         <p
           className={cn(
-            "max-w-2xl font-normal",
+            "min-w-0 font-normal",
             isDark
               ? "text-lg leading-[28.8px] text-[var(--color-soft-body-on-navy)]"
               : "text-base leading-6 text-[var(--color-body)]",
@@ -77,7 +87,6 @@ export function SectionHeading({
           {description}
         </p>
       ) : null}
-      {children}
     </div>
   );
 }

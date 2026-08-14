@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 type FeatureCardProps = {
   icon?: ReactNode;
   title: string;
-  description: string;
+  description?: string;
   iconTone?: "lavender" | "lavenderAlt" | "mint" | "navy";
   className?: string;
 };

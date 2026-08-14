@@ -18,7 +18,7 @@ export {
   finalCtaContent,
   landingContact,
   footerContent,
-  prototypeHeroContent,
+  propertyTypeHeroContent,
   propertyTypesContent,
   residentialContent,
   propertySearchContent,
@@ -30,6 +30,8 @@ export {
   contactHeroContent,
   solutionSearchContent,
   aboutUsSearchContent,
+  propertyTypesTwoContent,
+  buyersPropertyExploreContent,
 } from "./propertizor";
 
 export type { ComparisonValue } from "./propertizor";

@@ -17,7 +17,7 @@ export const site = {
 
 export const navLinks = [
   { id: "home", label: "Home", href: "/" },
-  { id: "prototype", label: "Prototype", href: "/prototype" },
+  { id: "property_type", label: "Property Type", href: "/property-type" },
   { id: "solutions", label: "Solutions", href: "/solutions" },
   { id: "about-us", label: "About Us", href: "/about-us" },
   { id: "contact", label: "Contact", href: "/contact" },
@@ -55,7 +55,7 @@ export const heroContent = {
   },
 } as const;
 
-export const prototypeHeroContent = {
+export const propertyTypeHeroContent = {
   eyebrow: "Property Discovery",
 
   titleLine1: "Explore Properties That",
@@ -79,15 +79,15 @@ export const solutionHeroContent = {
 } as const;
 
 export const contactHeroContent = {
-  eyebrow: "Property Discovery",
+  titleLine1: "Let's Talk About Your",
+  titleLine2: "Next Property Move",
 
-  titleLine1: "Find The Right Property",
-  titleLine2: "Without The Hassle",
+  body: "Have a question, partnership opportunity, or want to know more about what we're building? We'd love to hear from you.",
 
-  body: "Discover verified properties that match your budget and lifestyle with trusted listings and a seamless search experience.",
-
-  primaryCta: "Explore the platform",
-  secondaryCta: "Request a demo",
+  contactInfo: {
+    text: "Or just wanna say hi?",
+    email: "hello@Propertizer.com",
+  },
 } as const;
 
 export const aboutUsHeroContent = {
@@ -181,6 +181,7 @@ export const residentialContent = {
 } as const;
 
 export const buyersPropertyContent = {
+  eyebrow: "",
   title: "Smarter Tools for Every Stage of the Deal",
   description:
     "Say goodbye to scattered and outdated details. Propertizor brings verified listings, valuation insights, tenant workflows, and deal tracking into one clear workspace so every decision is faster and grounded in current data.",
@@ -212,6 +213,47 @@ export const buyersPropertyContent = {
   ],
 } as const;
 
+export const buyersPropertyExploreContent = {
+  eyebrow: "For Buyers",
+  title: "Find the Right Property for You",
+  description:
+    "Discover properties that match your needs, preferences, budget, and desired location, and make confident decisions with clear comparisons.",
+  buttonLabel: "Explore for Buyers",
+  buttonHref: "/property-type",
+  features: [
+    {
+      id: "discover",
+      title: "Discover properties",
+      description:
+        "Find properties that match your needs, preferences, budget, and desired location.",
+    },
+    {
+      id: "shortlist",
+      title: "Shortlist options",
+      description:
+        "Save your preferred properties and easily revisit your top choices anytime.",
+    },
+    {
+      id: "compare",
+      title: "Compare properties",
+      description:
+        "Compare property features, pricing, locations, and amenities side by side.",
+    },
+    {
+      id: "review",
+      title: "Review property details",
+      description:
+        "Review important property details to understand which options best suit you.",
+    },
+    {
+      id: "decisions",
+      title: "Make informed decisions",
+      description:
+        "Choose the right property confidently using clear details and comparisons.",
+    },
+  ],
+} as const;
+
 export const propertySearchContent = {
   title: "Your Property Search Is About To Get Smarter",
   description: "Explaining that the complete property platform is coming soon.",
@@ -219,16 +261,17 @@ export const propertySearchContent = {
 };
 
 export const solutionSearchContent = {
-   title: "Connecting Every Side of Real Estate",
+  title: "Connecting Every Side of Real Estate",
   description: "Buyer ↔ Agent ↔ Seller ↔ Developer",
   buttonLabel: "Register Now",
-}
+};
 
 export const aboutUsSearchContent = {
-   title: "The Future of Real Estate Starts With Better Connections",
-  description: "We’re building something designed to make property discovery and real estate connections simpler for everyone. ",
+  title: "The Future of Real Estate Starts With Better Connections",
+  description:
+    "We’re building something designed to make property discovery and real estate connections simpler for everyone. ",
   buttonLabel: "Talk To Our Team",
-}
+};
 
 export const industrySolutionsContent = {
   eyebrow: "Solutions",
@@ -471,10 +514,11 @@ export const businessSpacesContent = {
     {
       id: "",
       title: "Commercial Buildings",
-      description: "Explore commercial buildings that match your business requirements, connect with the right one, & manage the entire deal journey seamlessly.",
+      description:
+        "Explore commercial buildings that match your business requirements, connect with the right one, & manage the entire deal journey seamlessly.",
       href: "",
       featured: false,
-    }
+    },
   ],
 } as const;
 
@@ -543,6 +587,35 @@ export const propertyTypesContent = {
     {
       id: "residentialCommunities",
       title: "Residential Communities",
+      description: "",
+    },
+  ],
+} as const;
+
+export const propertyTypesTwoContent = {
+  eyebrow: "Solutions",
+  title: "Discover What's Coming Next",
+  description:
+    "Say goodbye to outdated listings. Propertyizor brings verified properties, valuation insights, and deal tracking into one trusted platform.",
+  propertyTypes: [
+    {
+      id: "residential_projects",
+      title: "Residential Projects",
+      description: "",
+    },
+    {
+      id: "commerical_projects",
+      title: "Commercial Projects",
+      description: "",
+    },
+    {
+      id: "upcoming_developments",
+      title: "Upcoming Developments",
+      description: "",
+    },
+    {
+      id: "investment_opportunities",
+      title: "Investment Opportunities",
       description: "",
     },
   ],
@@ -634,7 +707,7 @@ export const landingContact = {
   id: "contact",
   heading: "How can we help you today?",
   supporting: "Tell us about your business. We'll show you how Orgatry fits.",
-  submitLabel: "Submit",
+  submitLabel: "Send Enquiry",
   fields: {
     firstName: {
       label: "First Name*",

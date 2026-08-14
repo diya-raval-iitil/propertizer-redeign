@@ -40,13 +40,13 @@ function PropertyCategoryCardComponent({
 
       {/* Bottom gradient */}
       <div
-        className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/75 via-black/30 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-slate-700/85 via-slate-600/40 to-transparent"
         aria-hidden
       />
 
       {/* Content */}
-      <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
-        <h3 className="font-[family-name:var(--font-body)] text-xs font-medium text-[var(--color-white)]! sm:text-sm">
+      <div className="absolute inset-x-0 bottom-0 px-4 pb-5 pt-4 sm:px-5 sm:pb-6">
+        <h3 className="font-[family-name:var(--font-body)] text-base font-semibold text-[var(--color-white)]! sm:text-lg">
           {title}
         </h3>
 

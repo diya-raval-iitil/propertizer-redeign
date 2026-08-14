@@ -11,12 +11,21 @@ import { api } from "@/lib/api";
 import { getErrorMessage } from "@/lib/errors";
 import { endpoints } from "@/services/api/endpoints";
 import { landingContactInfo } from "@/content/propertizor";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ChevronDown, Mail, MapPin, Phone } from "lucide-react";
 
 const CONTACT_ICONS = {
   email: Mail,
   phone: Phone,
   office: MapPin,
+} as const;
+
+const SERVICE_INTEREST_OPTIONS = {
+  buyAProperty: "Buy a Property",
+  sellAProperty: "Sell a Property",
+  rentAProperty: "Rent a Property",
+  listMyProperty: "List My Property",
+  propertyInvestment: "Property Investment",
+  otherEnquiry: "Other Enquiry",
 } as const;
 
 const fieldClassName = cn(
@@ -67,10 +76,7 @@ function ContactInfoList() {
               )}
               aria-hidden="true"
             >
-              <Icon
-                className="size-6 text-white"
-                strokeWidth={1.75}
-              />
+              <Icon className="size-6 text-white" strokeWidth={1.75} />
             </span>
 
             {item.href ? (
@@ -104,7 +110,7 @@ function ContactForm() {
   const firstNameId = `${formId}-first-name`;
   const lastNameId = `${formId}-last-name`;
   const emailId = `${formId}-email`;
-  const subjectId = `${formId}-subject`;
+  const serviceInterestedInId = `${formId}-service-interested-in`;
   const descriptionId = `${formId}-description`;
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -124,13 +130,15 @@ function ContactForm() {
     const firstName = String(formData.get("firstName") ?? "").trim();
     const lastName = String(formData.get("lastName") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim();
-    const subject = String(formData.get("subject") ?? "").trim();
+    const serviceInterestedIn = String(
+      formData.get("serviceInterestedIn") ?? "",
+    ).trim();
     const description = String(formData.get("description") ?? "").trim();
 
     const payload = {
       fullName: `${firstName} ${lastName}`.trim(),
       email,
-      subject,
+      serviceInterestedIn,
       description,
       brand: "propertizer",
     };
@@ -160,10 +168,7 @@ function ContactForm() {
       {/* First Name + Last Name */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <label
-            htmlFor={firstNameId}
-            className="font-normal text-white"
-          >
+          <label htmlFor={firstNameId} className="font-normal text-white">
             {landingContact.fields.firstName.label}
           </label>
 
@@ -180,10 +185,7 @@ function ContactForm() {
         </div>
 
         <div className="flex flex-col gap-2">
-          <label
-            htmlFor={lastNameId}
-            className="font-normal text-white"
-          >
+          <label htmlFor={lastNameId} className="font-normal text-white">
             {landingContact.fields.lastName.label}
           </label>
 
@@ -202,10 +204,7 @@ function ContactForm() {
 
       {/* Email */}
       <div className="flex flex-col gap-2">
-        <label
-          htmlFor={emailId}
-          className="font-normal text-white"
-        >
+        <label htmlFor={emailId} className="font-normal text-white">
           {landingContact.fields.email.label}
         </label>
 
@@ -221,32 +220,49 @@ function ContactForm() {
         />
       </div>
 
-      {/* Subject */}
-      <div className="flex flex-col gap-2">
+      {/* What are you interested in? */}
+      <div className="relative flex flex-col gap-2">
         <label
-          htmlFor={subjectId}
+          htmlFor={serviceInterestedInId}
           className="font-normal text-white"
         >
-          {landingContact.fields.subject.label}
+          I'm Interested In
         </label>
 
-        <input
-          id={subjectId}
-          name="subject"
-          type="text"
-          required
-          placeholder={landingContact.fields.subject.placeholder}
-          disabled={isSubmitting}
-          className={fieldClassName}
-        />
+        <div className="relative">
+          <select
+            id={serviceInterestedInId}
+            name="serviceInterestedIn"
+            required
+            defaultValue=""
+            disabled={isSubmitting}
+            className={cn(
+              fieldClassName,
+              "cursor-pointer appearance-none pr-12",
+            )}
+          >
+            <option value="" disabled className="text-black">
+              Select an option
+            </option>
+
+            {Object.entries(SERVICE_INTEREST_OPTIONS).map(([value, label]) => (
+              <option key={value} value={value} className="text-black">
+                {label}
+              </option>
+            ))}
+          </select>
+
+          <ChevronDown
+            className="pointer-events-none absolute right-5 top-1/2 size-5 -translate-y-1/2 text-white"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
+        </div>
       </div>
 
       {/* Description */}
       <div className="flex flex-col gap-2">
-        <label
-          htmlFor={descriptionId}
-          className="font-normal text-white"
-        >
+        <label htmlFor={descriptionId} className="font-normal text-white">
           {landingContact.fields.description.label}
         </label>
 
@@ -274,7 +290,7 @@ function ContactForm() {
         className={cn(
           "flex h-12 w-full items-center justify-center cursor-pointer",
           "rounded-[10px]",
-          "bg-[var(--color-primary-navy)]",
+          "bg-[#0766e8] hover:bg-[#005bd1]!",
           "px-6 text-sm font-semibold text-white",
           "shadow-[var(--shadow-sm)]",
           "transition-all duration-200",
@@ -290,10 +306,7 @@ function ContactForm() {
 
       {/* Success */}
       {submitted && (
-        <p
-          className="text-center text-sm font-medium text-white"
-          role="status"
-        >
+        <p className="text-center text-sm font-medium text-white" role="status">
           Thank you! We&apos;ll get back to you shortly.
         </p>
       )}
