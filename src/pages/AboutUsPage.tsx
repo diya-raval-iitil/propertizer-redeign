@@ -14,6 +14,7 @@ import {
 import porpertySoonImage from "@/assets/images/property-soon.svg";
 
 export function AboutUsPage() {
+  // console.log("about")
   return (
     <IntroProvider>
       <ComingSoonProvider>
