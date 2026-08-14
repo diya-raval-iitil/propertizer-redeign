@@ -1,0 +1,42 @@
+import trendIcon from "@/assets/icons/icon-trend.svg";
+import heroImage from "@/assets/images/solutions-hero-img.svg";
+import { IntroProvider } from "@/components/intro";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer, Hero } from "@/components/sections";
+import { BuyersProperty } from "@/components/sections/BuyersProperty";
+import { PropertySearch } from "@/components/sections/PropertySearch";
+import { SellersProperty } from "@/components/sections/SellersProperty/SellersProperty";
+import { ComingSoonProvider } from "@/components/ui/ComingSoonModal";
+import { solutionHeroContent, solutionSearchContent } from "@/content";
+import porpertySoonImage from "@/assets/images/property-soon.svg";
+
+export function SolutionsPage() {
+  return (
+    <IntroProvider>
+      <ComingSoonProvider>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <Navbar />
+        <main id="main-content">
+          <Hero
+            heroContent={solutionHeroContent}
+            heroImage={heroImage}
+            trendIcon={trendIcon}
+          />
+          <BuyersProperty />
+          <SellersProperty />
+          <BuyersProperty />
+          <PropertySearch
+            title={solutionSearchContent.title}
+            description={solutionSearchContent.description}
+            image={porpertySoonImage}
+            buttonLabel={solutionSearchContent.buttonLabel}
+            href="#contact"
+          />
+        </main>
+        <Footer />
+      </ComingSoonProvider>
+    </IntroProvider>
+  );
+}

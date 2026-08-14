@@ -18,6 +18,18 @@ export {
   finalCtaContent,
   landingContact,
   footerContent,
+  prototypeHeroContent,
+  propertyTypesContent,
+  residentialContent,
+  propertySearchContent,
+  solutionHeroContent,
+  buyersPropertyContent,
+  aboutUsHeroContent,
+  businessSpacesContent,
+  sellersPropertyContent,
+  contactHeroContent,
+  solutionSearchContent,
+  aboutUsSearchContent,
 } from "./propertizor";
 
 export type { ComparisonValue } from "./propertizor";

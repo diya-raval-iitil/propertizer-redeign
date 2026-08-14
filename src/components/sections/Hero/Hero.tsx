@@ -14,17 +14,37 @@ import {
 
 import { introConfig } from "@/components/intro";
 import { Container } from "@/components/ui/Container";
-import { heroContent } from "@/content";
-
-import trendIcon from "@/assets/icons/icon-trend.svg";
-import heroImage from "@/assets/images/hero-property.jpg";
-
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui";
 
 type DecorativeSquare = {
   className: string;
   float?: boolean;
+};
+
+type HeroStats = {
+  label: string;
+  description: string;
+  trend: string;
+  trendLabel: string;
+};
+
+export type HeroContent = {
+  eyebrow?: string;
+  titleLine1: string;
+  titleLine2?: string;
+  body?: string;
+  primaryCta?: string;
+  secondaryCta?: string;
+  stats?: {
+    properties?: HeroStats;
+  };
+};
+
+type HeroProps = {
+  heroContent: HeroContent;
+  heroImage: string;
+  trendIcon?: string;
 };
 
 const leftSquares: DecorativeSquare[] = [
@@ -109,13 +129,13 @@ function DecorativeSquares() {
   );
 }
 
-function PropertyThumbnails() {
+function PropertyThumbnails({ heroImage }: { heroImage: string }) {
   return (
-    <div className="flex -space-x-3">
+    <div className="flex -space-x-2.5 sm:-space-x-3">
       {[0, 1, 2, 3, 4].map((index) => (
         <div
           key={index}
-          className="size-9 overflow-hidden rounded-full border-2 border-white/80 bg-white"
+          className="size-7 shrink-0 overflow-hidden rounded-full border-2 border-white/80 bg-white sm:size-9"
         >
           <img
             src={heroImage}
@@ -131,7 +151,11 @@ function PropertyThumbnails() {
   );
 }
 
-export function Hero() {
+export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
+  const hasPrimaryCta = Boolean(heroContent.primaryCta);
+  const hasSecondaryCta = Boolean(heroContent.secondaryCta);
+  const hasStatsCard = Boolean(heroContent.stats?.properties);
+
   return (
     <section
       id="home"
@@ -193,12 +217,14 @@ export function Hero() {
             animate="visible"
           >
             {/* Eyebrow */}
-            <motion.p
-              className="mb-7 font-[family-name:var(--font-body)] text-sm font-normal uppercase tracking-[0.015em] text-white"
-              variants={heroItem}
-            >
-              {heroContent.eyebrow}
-            </motion.p>
+            {heroContent.eyebrow && (
+              <motion.p
+                className="mb-7 font-[family-name:var(--font-body)] text-sm font-normal uppercase tracking-[0.015em] text-white"
+                variants={heroItem}
+              >
+                {heroContent.eyebrow}
+              </motion.p>
+            )}
 
             {/* Heading */}
             <motion.h1
@@ -208,113 +234,130 @@ export function Hero() {
             >
               <span className="block">{heroContent.titleLine1}</span>
 
-              <span className="block">{heroContent.titleLine2}</span>
+              {heroContent.titleLine2 && (
+                <span className="block">{heroContent.titleLine2}</span>
+              )}
             </motion.h1>
 
             {/* Description */}
-            <motion.p
-              className="mt-6 max-w-[570px] font-[family-name:var(--font-body)] text-base leading-7 text-white/90 laptop:text-[17px]"
-              variants={heroItem}
-            >
-              {heroContent.body}
-            </motion.p>
+            {heroContent.body && (
+              <motion.p
+                className="mt-6 max-w-[570px] font-[family-name:var(--font-body)] text-base leading-7 text-white/90 laptop:text-[17px]"
+                variants={heroItem}
+              >
+                {heroContent.body}
+              </motion.p>
+            )}
 
             {/* CTA buttons */}
-            <motion.div
-              className="flex flex-wrap gap-4 pt-8"
-              variants={heroItem}
-            >
+            {(hasPrimaryCta || hasSecondaryCta) && (
               <motion.div
-                initial="rest"
-                animate="rest"
-                whileHover="hover"
-                variants={buttonHover}
-                className="w-full sm:w-auto"
+                className="flex flex-wrap gap-4 pt-8"
+                variants={heroItem}
               >
-                <Button
-                  variant="primary"
-                  size="md"
-                  href="#contact"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[7px] bg-[#0766e8] px-7 text-sm font-medium text-white shadow-lg transition-colors hover:bg-[#005bd1] sm:w-auto"
-                >
-                  {heroContent.primaryCta}
-                </Button>
-              </motion.div>
+                {hasPrimaryCta && (
+                  <motion.div
+                    initial="rest"
+                    animate="rest"
+                    whileHover="hover"
+                    variants={buttonHover}
+                    className="w-full sm:w-auto"
+                  >
+                    <Button
+                      variant="primary"
+                      size="md"
+                      href="#contact"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[7px] bg-[#0766e8] px-7 text-sm font-medium text-white shadow-lg transition-colors hover:bg-[#005bd1] sm:w-auto"
+                    >
+                      {heroContent.primaryCta}
+                    </Button>
+                  </motion.div>
+                )}
 
-              <motion.div
-                initial="rest"
-                animate="rest"
-                whileHover="hover"
-                variants={buttonHoverSecondary}
-                className="w-full sm:w-auto"
-              >
-                <Button
-                  variant="secondary"
-                  size="md"
-                  href="#contact"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[7px] border border-white/25 bg-black/20 px-7 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/10 sm:w-auto"
-                >
-                  {heroContent.secondaryCta}
-                </Button>
+                {hasSecondaryCta && (
+                  <motion.div
+                    initial="rest"
+                    animate="rest"
+                    whileHover="hover"
+                    variants={buttonHoverSecondary}
+                    className="w-full sm:w-auto"
+                  >
+                    <Button
+                      variant="secondary"
+                      size="md"
+                      href="#contact"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[7px] border border-white/25 bg-black/20 px-7 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/10 sm:w-auto"
+                    >
+                      {heroContent.secondaryCta}
+                    </Button>
+                  </motion.div>
+                )}
               </motion.div>
-            </motion.div>
+            )}
 
             {/* Total Properties card */}
-            <motion.div
-              className="relative z-[4] mt-8 w-full laptop:absolute laptop:left-[calc(100%+40px)] laptop:top-[calc(100%-44px)] laptop:mt-0 laptop:w-[390px]"
-              variants={heroFloatCard}
-              initial="hidden"
-              animate="visible"
-            >
+            {hasStatsCard && heroContent.stats?.properties && (
               <motion.div
-                variants={imageFloat}
-                initial="initial"
-                animate="animate"
+                className="relative z-[4] mt-8 w-full min-w-0 xl:absolute xl:left-[calc(100%+40px)] xl:top-[calc(100%-44px)] xl:mt-0 xl:w-[390px]"
+                variants={heroFloatCard}
+                initial="hidden"
+                animate="visible"
               >
-                <motion.aside
-                  className="flex min-h-[124px] w-full items-center rounded-[22px] border border-white/10 bg-gradient-to-r from-[#263c50]/95 via-[#303942]/90 to-[#222c36]/95 px-7 py-5 shadow-2xl backdrop-blur-md"
-                  variants={cardHover}
-                  initial="rest"
-                  animate="rest"
-                  whileHover="hover"
-                  aria-label={`${heroContent.stats.properties.label} overview`}
+                <motion.div
+                  variants={imageFloat}
+                  initial="initial"
+                  animate="animate"
+                  className="w-full min-w-0"
                 >
-                  {/* Card text */}
-                  <div className="flex-1 border-r border-white/20 pr-6">
-                    <p className="font-[family-name:var(--font-body)] text-base font-medium text-white">
-                      {heroContent.stats.properties.label}
-                    </p>
+                  <motion.aside
+                    className="flex min-h-[124px] w-full min-w-0 items-center overflow-hidden rounded-[22px] border border-white/10 bg-gradient-to-r from-[#263c50]/95 via-[#303942]/90 to-[#222c36]/95 px-4 py-5 shadow-2xl backdrop-blur-md sm:px-5 xl:px-7"
+                    variants={cardHover}
+                    initial="rest"
+                    animate="rest"
+                    whileHover="hover"
+                    aria-label={`${heroContent.stats.properties.label} overview`}
+                  >
+                    {/* Card text */}
+                    <div className="min-w-0 flex-1 border-r border-white/20 pr-3 sm:pr-4 xl:pr-6">
+                      <p className="font-[family-name:var(--font-body)] text-base font-medium text-white">
+                        {heroContent.stats.properties.label}
+                      </p>
 
-                    <p className="mt-2 max-w-[170px] font-[family-name:var(--font-body)] text-[11px] leading-[15px] text-white/85">
-                      {heroContent.stats.properties.description}
-                    </p>
-                  </div>
-
-                  {/* Card stats */}
-                  <div className="flex flex-col items-center gap-5 pl-6">
-                    <PropertyThumbnails />
-
-                    <div className="flex items-center gap-2 text-sm text-white">
-                      <span className="flex items-center gap-1">
-                        <img
-                          src={trendIcon}
-                          alt=""
-                          width={10}
-                          height={6}
-                          className="h-1.5 w-2.5 brightness-0 invert"
-                        />
-
-                        <strong>{heroContent.stats.properties.trend}</strong>
-                      </span>
-
-                      <span className="text-white/80">
-                        {heroContent.stats.properties.trendLabel}
-                      </span>
+                      <p className="mt-2 max-w-[170px] font-[family-name:var(--font-body)] text-[11px] leading-[15px] text-white/85">
+                        {heroContent.stats.properties.description}
+                      </p>
                     </div>
-                  </div>
-                </motion.aside>
+
+                    {/* Card stats */}
+                    <div className="flex min-w-0 shrink-0 flex-col items-center gap-4 pl-3 sm:pl-4 xl:gap-5 xl:pl-6">
+                      <div className="max-w-full overflow-hidden">
+                        <PropertyThumbnails heroImage={heroImage} />
+                      </div>
+
+                      <div className="flex max-w-full items-center gap-1.5 whitespace-nowrap text-xs text-white sm:text-sm">
+                        <span className="flex shrink-0 items-center gap-1">
+                          {trendIcon && (
+                            <img
+                              src={trendIcon}
+                              alt=""
+                              width={10}
+                              height={6}
+                              className="h-1.5 w-2.5 shrink-0 brightness-0 invert"
+                            />
+                          )}
+
+                          <strong>{heroContent.stats.properties.trend}</strong>
+                        </span>
+
+                        <span className="text-white/80">
+                          {heroContent.stats.properties.trendLabel}
+                        </span>
+                      </div>
+                    </div>
+                  </motion.aside>
+                </motion.div>
               </motion.div>
-            </motion.div>
+            )}
           </motion.div>
         </div>
       </Container>

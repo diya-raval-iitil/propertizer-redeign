@@ -11,6 +11,7 @@ import { useScrollSpy } from "@/hooks/useScrollSpy";
 
 import darkLogo from "@/assets/logos/propertizor_dark_logo.png";
 import { cn } from "@/lib/cn";
+import { NavLink } from "react-router-dom";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -21,10 +22,7 @@ export function Navbar() {
   const { openModal } = useComingSoonModal();
   const { phase, navbarShift, enabled } = useIntro();
 
-  const sectionIds = useMemo(
-    () => navLinks.map((link) => link.id),
-    [],
-  );
+  const sectionIds = useMemo(() => navLinks.map((link) => link.id), []);
 
   const activeId = useScrollSpy(sectionIds, 96);
 
@@ -52,10 +50,7 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.classList.toggle(
-      "is-nav-locked",
-      mobileOpen,
-    );
+    document.documentElement.classList.toggle("is-nav-locked", mobileOpen);
 
     return () => {
       document.documentElement.classList.remove("is-nav-locked");
@@ -83,11 +78,7 @@ export function Navbar() {
     >
       <Container className="flex h-full items-center justify-between">
         {/* Logo */}
-        <a
-          href="/"
-          aria-label="Propertizor home"
-          className="shrink-0"
-        >
+        <a href="/" aria-label="Propertizor home" className="shrink-0">
           <img
             src={darkLogo}
             alt="Propertizor"
@@ -101,32 +92,32 @@ export function Navbar() {
           className="hidden items-center gap-11 laptop:flex"
           aria-label="Primary"
         >
-          {navLinks.map((link) => {
-            const isActive = activeId === link.id;
-
-            return (
-              <a
-                key={link.id}
-                href={link.href}
-                className={cn(
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.id}
+              to={link.href}
+              className={({ isActive }) =>
+                cn(
                   "relative pb-2 pt-1 font-[family-name:var(--font-navigation)] text-sm font-medium tracking-normal transition-colors duration-200",
-                  isActive
-                    ? "text-white"
-                    : "text-white/65 hover:text-white",
-                )}
-              >
-                {link.label}
+                  isActive ? "text-white" : "text-white/65 hover:text-white",
+                )
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  {link.label}
 
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute inset-x-0 bottom-0 h-[2px] origin-left rounded-full bg-white transition-transform duration-200",
-                    isActive ? "scale-x-100" : "scale-x-0",
-                  )}
-                />
-              </a>
-            );
-          })}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute inset-x-0 bottom-0 h-[2px] origin-left rounded-full bg-white transition-transform duration-200",
+                      isActive ? "scale-x-100" : "scale-x-0",
+                    )}
+                  />
+                </>
+              )}
+            </NavLink>
+          ))}
         </nav>
 
         {/* Right side */}
@@ -154,9 +145,7 @@ export function Navbar() {
             id={introConfig.navbarAnchorId}
             className="flex shrink-0 items-center justify-center overflow-hidden"
             style={{
-              width: reserveNavSlot
-                ? introConfig.navbarLogoSize
-                : 0,
+              width: reserveNavSlot ? introConfig.navbarLogoSize : 0,
               height: introConfig.navbarLogoSize,
               marginLeft: reserveNavSlot ? 4 : 0,
             }}
@@ -185,18 +174,10 @@ export function Navbar() {
             className="ml-1 inline-flex size-10 items-center justify-center rounded-lg text-white laptop:hidden"
             aria-expanded={mobileOpen}
             aria-controls={menuId}
-            aria-label={
-              mobileOpen ? "Close menu" : "Open menu"
-            }
-            onClick={() =>
-              setMobileOpen((open) => !open)
-            }
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMobileOpen((open) => !open)}
           >
-            {mobileOpen ? (
-              <X size={24} />
-            ) : (
-              <Menu size={24} />
-            )}
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </Container>

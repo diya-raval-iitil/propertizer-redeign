@@ -28,18 +28,10 @@ function IndustrySolutionsComponent() {
       aria-labelledby="industry-solutions-heading"
     >
       <Container className="flex max-w-[930px] flex-col gap-12 laptop:gap-14">
-        <motion.div
-          className="grid gap-6 tablet:grid-cols-2 tablet:items-end tablet:gap-12"
-          variants={fadeUp}
-          {...scrollRevealProps}
-        >
-          <p className="mb-5 font-[family-name:var(--font-navigation)] text-xs font-bold tracking-[0.075rem] text-[var(--color-mint)]">
-            SOLUTIONS
-          </p>
-        </motion.div>
         <motion.div variants={fadeUp} {...scrollRevealProps}>
           <SectionHeading
             titleId="dashboard-showcase-heading"
+            eyebrow={industrySolutionsContent.eyebrow}
             title={industrySolutionsContent.title}
             description={industrySolutionsContent.description}
             titleClassName="text-white!"

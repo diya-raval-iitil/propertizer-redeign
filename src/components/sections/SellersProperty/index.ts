@@ -1,0 +1,1 @@
+export { SellersProperty } from "./SellersProperty";

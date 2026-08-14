@@ -29,11 +29,12 @@ function BlogPreviewComponent() {
         >
           <SectionHeading
             titleId="blog-preview-heading"
+            eyebrow={blogPreviewContent.eyebrow}
             title={blogPreviewContent.title}
           />
-          <SectionLink href={blogPreviewContent.viewAll.href}>
+          {/* <SectionLink href={blogPreviewContent.viewAll.href}>
             {blogPreviewContent.viewAll.label}
-          </SectionLink>
+          </SectionLink> */}
         </motion.div>
 
         <motion.ul

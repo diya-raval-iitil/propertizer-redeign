@@ -33,8 +33,9 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "flex flex-row gap-[0.9375rem]",
-        align === "center" && "items-center text-center",
+        "grid grid-cols-1 gap-y-[0.9375rem]",
+        "desktop:grid-cols-[1fr_1fr] desktop:gap-x-12",
+        align === "center" && "text-center",
         className,
       )}
       {...props}
@@ -42,6 +43,7 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={cn(
+            "desktop:col-span-2 uppercase",
             "text-eyebrow",
             isDark
               ? "text-[var(--color-mint)]"
@@ -54,23 +56,21 @@ export function SectionHeading({
       <h2
         id={titleId}
         className={cn(
-          "text-h2",
+          "text-h2 capitalize",
           isDark && "text-[var(--color-white)]",
           titleClassName,
         )}
       >
         {title}
       </h2>
+
       {description ? (
         <p
           className={cn(
             "max-w-2xl font-normal",
             isDark
-              ? "pt-[8.6px] text-lg leading-[28.8px] text-[var(--color-soft-body-on-navy)]"
-              : cn(
-                  "text-base leading-6 text-[var(--color-body)]",
-                  eyebrow && "pt-[9px]",
-                ),
+              ? "text-lg leading-[28.8px] text-[var(--color-soft-body-on-navy)]"
+              : "text-base leading-6 text-[var(--color-body)]",
             descriptionClassName,
           )}
         >

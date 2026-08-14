@@ -5,14 +5,14 @@ import { FeatureCard } from "@/components/ui/FeatureCard";
 import { Container } from "@/components/ui/Container";
 import { complianceContent } from "@/content";
 import { 
-  ChartNoAxesCombined,
   ClipboardList,
   ShieldCheck, 
+  ShieldCheckIcon, 
   UsersRound,
 } from "lucide-react";
 
 const complianceIcons = {
-  storage: ChartNoAxesCombined,
+  storage: ShieldCheckIcon,
   alerts: ClipboardList,
   audit: ShieldCheck,
   encryption: UsersRound,

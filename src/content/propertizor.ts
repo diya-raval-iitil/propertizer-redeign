@@ -1,3 +1,5 @@
+import { href } from "react-router-dom";
+
 /**
  * Single source of truth for Propertizor landing marketing copy.
  * Components must consume from here — no hardcoded marketing strings.
@@ -14,11 +16,11 @@ export const site = {
 } as const;
 
 export const navLinks = [
-  { id: "home", label: "Home", href: "/#home" },
-  { id: "features", label: "Features", href: "/#features" },
-  { id: "solutions", label: "Solutions", href: "/#solutions" },
-  { id: "how-it-works", label: "How It Works", href: "/#how-it-works" },
-  { id: "contact", label: "Contact", href: "/#contact" },
+  { id: "home", label: "Home", href: "/" },
+  { id: "prototype", label: "Prototype", href: "/prototype" },
+  { id: "solutions", label: "Solutions", href: "/solutions" },
+  { id: "about-us", label: "About Us", href: "/about-us" },
+  { id: "contact", label: "Contact", href: "/contact" },
 ] as const;
 
 export const navCtas = {
@@ -53,6 +55,52 @@ export const heroContent = {
   },
 } as const;
 
+export const prototypeHeroContent = {
+  eyebrow: "Property Discovery",
+
+  titleLine1: "Explore Properties That",
+  titleLine2: "Fit Your Needs",
+
+  body: "Whether you're looking for a home, an investment, a commercial space, or land, our platform is being built to help you discover the right opportunities.",
+
+  primaryCta: "Explore Property Types",
+  secondaryCta: "Join the Waitlist",
+} as const;
+
+export const solutionHeroContent = {
+  eyebrow: "REAL ESTATE SOLUTIONS",
+
+  titleLine1: "One Ecosystem for",
+  titleLine2: "Every Property Journey",
+
+  body: "We're creating a connected experience for everyone involved in real estate.",
+
+  primaryCta: "Explore Solutions",
+} as const;
+
+export const contactHeroContent = {
+  eyebrow: "Property Discovery",
+
+  titleLine1: "Find The Right Property",
+  titleLine2: "Without The Hassle",
+
+  body: "Discover verified properties that match your budget and lifestyle with trusted listings and a seamless search experience.",
+
+  primaryCta: "Explore the platform",
+  secondaryCta: "Request a demo",
+} as const;
+
+export const aboutUsHeroContent = {
+  eyebrow: "About Us",
+
+  titleLine1: "Building a Better Way to",
+  titleLine2: "Experience Real Estate",
+
+  body: "We're building a technology-driven real estate ecosystem designed to make property discovery, connections, and decision-making simpler and more transparent",
+
+  primaryCta: "Explore Our Story",
+} as const;
+
 export const trustContent = {
   message: ["Trusted by property owners", "and managers nationwide."],
   partners: [
@@ -64,6 +112,7 @@ export const trustContent = {
 } as const;
 
 export const featureOverviewContent = {
+  eyebrow: "Features",
   title: "Smarter Tools for Every Stage of the Deal",
   description:
     "Say goodbye to scattered and outdated details. Propertizor brings verified listings, valuation insights, tenant workflows, and deal tracking into one clear workspace so every decision is faster and grounded in current data.",
@@ -99,9 +148,93 @@ export const featureOverviewContent = {
   ],
 } as const;
 
+export const residentialContent = {
+  title: "Find the Land for Your Next Move",
+  description:
+    "Explore verified land opportunities for building, business, development, and long-term investment—all in one place.",
+  features: [
+    {
+      id: "maintenance",
+      title: "Residential Plots",
+      description:
+        "Find residential plots in promising locations, ideal for building your dream home or securing a future-ready property.",
+    },
+    {
+      id: "compliance",
+      title: "Commercial Plots",
+      description:
+        "Discover commercial plots in high-potential locations, suited for businesses, offices, retail spaces, & commercial projects.",
+    },
+    {
+      id: "ownership",
+      title: "Development Land",
+      description:
+        "Explore development-ready land with the potential to support residential, commercial, or mixed-use projects.",
+    },
+    {
+      id: "control",
+      title: "Investment Land",
+      description:
+        "Discover land with strong growth potential and make informed investment decisions based on location, demand, & opportunity.",
+    },
+  ],
+} as const;
+
+export const buyersPropertyContent = {
+  title: "Smarter Tools for Every Stage of the Deal",
+  description:
+    "Say goodbye to scattered and outdated details. Propertizor brings verified listings, valuation insights, tenant workflows, and deal tracking into one clear workspace so every decision is faster and grounded in current data.",
+  features: [
+    {
+      id: "maintenance",
+      title: "Verified Listing Intelligence",
+      description:
+        "Browse listings that are checked for accuracy, ownership signals, and freshness—so you spend time on real opportunities, not ghost ads.",
+    },
+    {
+      id: "compliance",
+      title: "Property Valuation Frameworks",
+      description:
+        "Benchmark asking prices against structured valuation models, locality trends, and comparable deals before you negotiate.",
+    },
+    {
+      id: "ownership",
+      title: "Tenant & Occupancy Tools",
+      description:
+        "Coordinate tenant details, move-ins, and communications in one place when a deal becomes an occupied asset.",
+    },
+    {
+      id: "control",
+      title: "Deal Progress Visibility",
+      description:
+        "Track buyer interest, agent handoffs, and closing milestones with real-time status—so nothing slips between WhatsApp threads.",
+    },
+  ],
+} as const;
+
+export const propertySearchContent = {
+  title: "Your Property Search Is About To Get Smarter",
+  description: "Explaining that the complete property platform is coming soon.",
+  buttonLabel: "Join the Waitlist",
+};
+
+export const solutionSearchContent = {
+   title: "Connecting Every Side of Real Estate",
+  description: "Buyer ↔ Agent ↔ Seller ↔ Developer",
+  buttonLabel: "Register Now",
+}
+
+export const aboutUsSearchContent = {
+   title: "The Future of Real Estate Starts With Better Connections",
+  description: "We’re building something designed to make property discovery and real estate connections simpler for everyone. ",
+  buttonLabel: "Talk To Our Team",
+}
+
 export const industrySolutionsContent = {
+  eyebrow: "Solutions",
   title: "One Platform for Every Property Type",
-  description: "Say goodbye to outdated listings. Propertizor brings verified properties, valuation insights, and deal tracking into one trusted platform.",
+  description:
+    "Say goodbye to outdated listings. Propertizor brings verified properties, valuation insights, and deal tracking into one trusted platform.",
   industries: [
     {
       id: "residential",
@@ -151,7 +284,7 @@ export const dashboardShowcaseContent = {
 } as const;
 
 export const howItWorksContent = {
-  eyebrow: "HOW IT WORKS",
+  eyebrow: "How it works",
   title: "A Smarter Way To Close Your Property Deal",
   description:
     "From defining your requirements to finding the right match and completing the deal, manage every step in one seamless flow faster, clearer, and with less back-and-forth.",
@@ -163,7 +296,10 @@ export const howItWorksContent = {
       title: "Share What You Need",
       description:
         "Tell Propertizor what you're buying, selling, or representing—budget, locality, configuration, and must-haves. We turn that into a clear search or listing profile in minutes.",
-      checklist: ["Requirement or listing capture", "Location and budget filters"],
+      checklist: [
+        "Requirement or listing capture",
+        "Location and budget filters",
+      ],
       imageAlt: "Share property requirements or list a home on Propertizor",
       layout: "image-left" as const,
     },
@@ -174,7 +310,10 @@ export const howItWorksContent = {
       title: "Match & Engage",
       description:
         "Get matched to verified opportunities and the right counterparties. Message, schedule visits, and keep every conversation attached to the property—not lost in a chat archive.",
-      checklist: ["Smart buyer–seller–agent matching", "Visit and follow-up tracking"],
+      checklist: [
+        "Smart buyer–seller–agent matching",
+        "Visit and follow-up tracking",
+      ],
       imageAlt: "Match with verified listings and engage counterparties",
       layout: "image-right" as const,
     },
@@ -185,7 +324,10 @@ export const howItWorksContent = {
       title: "Negotiate & Close",
       description:
         "Move from interest to agreement with shared status, documents, and next steps in one place—so closing feels coordinated instead of improvised.",
-      checklist: ["Deal milestones in one view", "Handover-ready document trail"],
+      checklist: [
+        "Deal milestones in one view",
+        "Handover-ready document trail",
+      ],
       imageAlt: "Negotiate and close the property deal with clear milestones",
       layout: "image-left" as const,
     },
@@ -197,7 +339,12 @@ export type ComparisonValue = "check" | "cross" | "dash" | "manual";
 export const comparisonContent = {
   title: "Why Choose Propertizor?",
   description: "See how we stack up against traditional methods.",
-  columns: ["Features", "Propertizor", "Traditional Agencies", "Spreadsheets"] as const,
+  columns: [
+    "Features",
+    "Propertizor",
+    "Traditional Agencies",
+    "Spreadsheets",
+  ] as const,
   rows: [
     {
       feature: "Real-time Dashboard",
@@ -225,37 +372,36 @@ export const complianceContent = {
   items: [
     {
       id: "storage",
-      title: "Encrypted Deal Vault",
+      title: "Verified Listings You Can Trust",
       description:
-        "Store agreements, IDs, and property files in a secure vault where only authorised parties can access, view, or download sensitive deal documents.",
+        "Browse listings checked for accuracy, ownership signals, & freshness, so you can focus on real opportunities instead of outdated or misleading ads.",
       iconTone: "lavender" as const,
     },
     {
       id: "alerts",
-      title: "Access Alerts",
+      title: "Smarter Valuations For Better Decisions",
       description:
-        "Know instantly when critical documents are viewed, downloaded, or shared—so you stay informed at every stage of the deal.",
+        "Compare asking prices with valuation models, local market trends, and comparable deals to make informed decisions and negotiate with confidence.",
       iconTone: "lavenderAlt" as const,
     },
     {
       id: "audit",
-      title: "Full Audit Trails",
+      title: "One Place For Deal Management",
       description:
-        "Maintain a clear, timestamped history of every action—who changed what, when, and from which device—across the entire transaction.",
+        "Coordinate tenant details, move-ins, documents, & communications in one place as every deal progresses from opportunity to occupied asset.",
       iconTone: "mint" as const,
     },
     {
       id: "encryption",
-      title: "Bank-Grade Encryption",
+      title: "Real Time Deal Progress Visibility",
       description:
-        "Enterprise-level encryption protects all records, messages, and files end-to-end, keeping your data secure in transit and at rest.",
+        "Track buyer interest, agent handoffs, and closing milestones in real time, so nothing gets missed across deal stages.",
       iconTone: "navy" as const,
     },
   ],
   illustrationAlt:
     "Propertizor Secure Vault illustration with encrypted data trails",
 } as const;
-
 
 export const roleBenefitsContent = {
   title: "For Every Side of the Deal",
@@ -277,7 +423,7 @@ export const roleBenefitsContent = {
         "Skip outdated listings. Get matched to verified homes that fit your budget, locality, and lifestyle—without endless scrolling.",
       href: "#contact",
       iconTone: "lavenderAlt" as const,
-      featured: true,
+      featured: false,
     },
     {
       id: "agents",
@@ -291,16 +437,133 @@ export const roleBenefitsContent = {
   ],
 } as const;
 
+export const businessSpacesContent = {
+  title: "For Every Side of the Deal",
+  learnMore: "Learn More",
+  roles: [
+    {
+      id: "owners",
+      title: "Office Spaces",
+      description:
+        "List office spaces with confidence, connect with serious prospects faster, and manage every inquiry from first contact to final deal.",
+      href: "#contact",
+      iconTone: "lavender" as const,
+      featured: false,
+    },
+    {
+      id: "managers",
+      title: "Retail Spaces",
+      description:
+        "Find verified retail spaces that match your budget, location, and business needs without wasting time on outdated listings.",
+      href: "#contact",
+      iconTone: "lavenderAlt" as const,
+      featured: false,
+    },
+    {
+      id: "agents",
+      title: "Warehouses",
+      description:
+        "Discover warehouses that fit your operational needs, manage inquiries efficiently, and move from property search to deal closure faster.",
+      href: "#contact",
+      iconTone: "mint" as const,
+      featured: false,
+    },
+    {
+      id: "",
+      title: "Commercial Buildings",
+      description: "Explore commercial buildings that match your business requirements, connect with the right one, & manage the entire deal journey seamlessly.",
+      href: "",
+      featured: false,
+    }
+  ],
+} as const;
+
+export const sellersPropertyContent = {
+  eyebrow: "FOR SELLERS",
+  title: "Put Your Property In Front Of The Right Audience",
+
+  cta: {
+    label: "Register Your Interest",
+    href: "#contact",
+  },
+
+  roles: [
+    {
+      id: "showcase-properties",
+      title: "Showcase properties",
+      description:
+        "Present your properties with compelling visuals and key details that capture attention and build buyer interest.",
+      featured: false,
+    },
+    {
+      id: "increase-visibility",
+      title: "Increase visibility",
+      description:
+        "Get your listings in front of more relevant audiences and increase your chances of attracting the right buyers.",
+      featured: false,
+    },
+    {
+      id: "reach-potential-buyers",
+      title: "Reach potential buyers",
+      description:
+        "Connect directly with serious buyers actively searching for properties that match your listing.",
+      featured: false,
+    },
+    {
+      id: "generate-enquiries",
+      title: "Generate enquiries",
+      description:
+        "Turn property interest into genuine enquiries and meaningful conversations that move deals forward.",
+      featured: true,
+    },
+  ],
+} as const;
+
+export const propertyTypesContent = {
+  eyebrow: "Residential",
+  title: "Find a Place That Feels Like Home",
+  description:
+    "Say goodbye to outdated listings. Propertyizor brings verified properties, valuation insights, and deal tracking into one trusted platform.",
+  propertyTypes: [
+    {
+      id: "apartments",
+      title: "Apartments",
+      description: "",
+    },
+    {
+      id: "villas",
+      title: "Villas",
+      description: "",
+    },
+    {
+      id: "independentHouses",
+      title: "Independent Houses",
+      description: "",
+    },
+    {
+      id: "residentialCommunities",
+      title: "Residential Communities",
+      description: "",
+    },
+  ],
+} as const;
+
 export const impactMetricsContent = {
   metrics: [
     { id: "properties", value: 24, suffix: "k+", label: "Total Properties" },
     { id: "tenants", value: 32, suffix: "k+", label: "Active Tenants" },
     { id: "growth", value: 12, suffix: "%", label: "Avg. Growth" },
-    { id: "satisfaction", value: 99, suffix: "%", label: "Client Satisfaction" },
+    {
+      id: "satisfaction",
+      value: 99,
+      suffix: "%",
+      label: "Client Satisfaction",
+    },
   ],
 } as const;
 
 export const blogPreviewContent = {
+  eyebrow: "Insights",
   title: "Property Management Insights",
   viewAll: { label: "View All Articles", href: "#" },
   readMore: "Read More",
@@ -315,15 +578,6 @@ export const blogPreviewContent = {
       imageAlt: "Model house and keys on architectural blueprints",
     },
     {
-      id: "laws",
-      category: "Compliance",
-      title: "Navigating New Tenant Laws: A Guide for Owners",
-      excerpt:
-        "Stay ahead of the curve with our comprehensive guide to the latest legislative changes in property management.",
-      href: "#",
-      imageAlt: "Modern villa with pool surrounded by palms",
-    },
-    {
       id: "ai",
       category: "Technology",
       title: "How AI is Reshaping Maintenance Operations",
@@ -331,6 +585,15 @@ export const blogPreviewContent = {
         "Predictive maintenance is no longer a luxury. Learn how to use data to prevent costly repairs before they happen.",
       href: "#",
       imageAlt: "Luxury estate exterior with manicured lawn",
+    },
+    {
+      id: "laws",
+      category: "Compliance",
+      title: "Navigating New Tenant Laws: A Guide for Owners",
+      excerpt:
+        "Stay ahead of the curve with our comprehensive guide to the latest legislative changes in property management.",
+      href: "#",
+      imageAlt: "Modern villa with pool surrounded by palms",
     },
   ],
 } as const;
@@ -370,8 +633,7 @@ export const finalCtaContent = {
 export const landingContact = {
   id: "contact",
   heading: "How can we help you today?",
-  supporting:
-    "Tell us about your business. We'll show you how Orgatry fits.",
+  supporting: "Tell us about your business. We'll show you how Orgatry fits.",
   submitLabel: "Submit",
   fields: {
     firstName: {
@@ -396,7 +658,6 @@ export const landingContact = {
     },
   },
 } as const;
-
 
 export const landingContactInfo = [
   {

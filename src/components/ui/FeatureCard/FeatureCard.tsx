@@ -6,7 +6,7 @@ import { cardHover } from "@/animations";
 import { cn } from "@/lib/cn";
 
 type FeatureCardProps = {
-  icon: ReactNode;
+  icon?: ReactNode;
   title: string;
   description: string;
   iconTone?: "lavender" | "lavenderAlt" | "mint" | "navy";
@@ -19,11 +19,13 @@ function FeatureCardComponent({
   description,
   className,
 }: FeatureCardProps) {
+  const hasIcon = Boolean(icon);
+
   return (
     <motion.article
       className={cn(
         "group relative flex h-full min-h-[272px] flex-col overflow-visible",
-        "rounded-[8px_8px_0_8px]",
+        hasIcon ? "rounded-[8px_8px_0_8px]" : "rounded-[8px]",
         "border border-[#E0E1E5]",
         "bg-[#F5F5F6]",
         "p-8",
@@ -68,31 +70,38 @@ function FeatureCardComponent({
         </p>
       </div>
 
-      {/* White cut-out behind the circular icon */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          "absolute bottom-[-1px] right-[-1px] z-10",
-          "size-[82px]",
-          "rounded-tl-[58px]",
-          "bg-[var(--color-white)]",
-        )}
-      />
+      {/* Icon - only rendered when provided */}
+      {hasIcon && (
+        <>
+          {/* White cut-out behind the circular icon */}
+          <div
+            aria-hidden="true"
+            className={cn(
+              "absolute bottom-[-1px] right-[-1px] z-10",
+              "size-[82px]",
+              "rounded-tl-[58px]",
+              "bg-[var(--color-white)]",
+            )}
+          />
 
-      {/* Circular icon */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          "absolute bottom-0 right-0 z-20",
-          "flex size-[60px] items-center justify-center",
-          "rounded-full",
-          "border-0",
-          "bg-[#06245C]",
-          "text-white",
-        )}
-      >
-        <div className="flex size-8 items-center justify-center">{icon}</div>
-      </div>
+          {/* Circular icon */}
+          <div
+            aria-hidden="true"
+            className={cn(
+              "absolute bottom-0 right-0 z-20",
+              "flex size-[60px] items-center justify-center",
+              "rounded-full",
+              "border-0",
+              "bg-[#06245C]",
+              "text-white",
+            )}
+          >
+            <div className="flex size-8 items-center justify-center">
+              {icon}
+            </div>
+          </div>
+        </>
+      )}
     </motion.article>
   );
 }

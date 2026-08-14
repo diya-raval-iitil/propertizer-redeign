@@ -23,7 +23,7 @@ const featureIcons = {
 function FeatureOverviewComponent() {
   return (
     <section
-      id="features"
+      id="prototype"
       className="bg-[var(--color-white)] py-10"
       aria-labelledby="feature-overview-heading"
     >
@@ -31,6 +31,7 @@ function FeatureOverviewComponent() {
         <motion.div variants={fadeUp} {...scrollRevealProps}>
           <SectionHeading
             titleId="feature-overview-heading"
+            eyebrow={featureOverviewContent.eyebrow}
             title={featureOverviewContent.title}
             description={featureOverviewContent.description}
           />

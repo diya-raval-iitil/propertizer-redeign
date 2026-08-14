@@ -1,0 +1,1 @@
+export { PropertyCategoryCard } from "./PropertyCategoryCard";

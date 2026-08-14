@@ -93,7 +93,9 @@ function HowItWorksComponent() {
         <motion.div variants={fadeUp} {...scrollRevealProps}>
           <SectionHeading
             titleId="how-it-works-heading"
+            eyebrow={howItWorksContent.eyebrow}
             title={howItWorksContent.title}
+            description={howItWorksContent.description}
           />
         </motion.div>
 

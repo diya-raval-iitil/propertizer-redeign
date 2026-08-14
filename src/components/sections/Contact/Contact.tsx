@@ -21,16 +21,17 @@ const CONTACT_ICONS = {
 
 const fieldClassName = cn(
   "h-[52px] w-full rounded-[10px]",
-  "border border-[var(--color-border)]",
-  "bg-[rgba(0,0,0,0.04)]",
+  "border border-white/20",
+  "bg-white/10",
   "px-5 py-3 shadow-none",
-  "text-[var(--color-text-primary)]",
-  "placeholder:text-[var(--color-text-secondary)]",
+  "text-white",
+  "placeholder:text-white/60",
   "outline-none",
+  "backdrop-blur-sm",
   "transition-[box-shadow,background-color,border-color] duration-200",
-  "focus:border-[var(--color-primary-navy)]/40",
-  "focus:bg-[rgba(0,0,0,0.02)]",
-  "focus:ring-2 focus:ring-[var(--color-primary-navy)]/10",
+  "focus:border-white/40",
+  "focus:bg-white/[0.14]",
+  "focus:ring-2 focus:ring-white/20",
   "disabled:cursor-not-allowed disabled:opacity-60",
 );
 
@@ -45,11 +46,11 @@ function ContactInfoList() {
 
         const content = (
           <>
-            <span className="block text-base font-semibold text-[var(--color-text-primary)] sm:text-lg">
+            <span className="block text-base font-semibold text-white sm:text-lg">
               {item.label}
             </span>
 
-            <span className="mt-1 block text-sm leading-5 text-[var(--color-text-secondary)] sm:text-base sm:leading-6">
+            <span className="mt-1 block text-sm leading-5 text-white/70 sm:text-base sm:leading-6">
               {item.value}
             </span>
           </>
@@ -61,13 +62,13 @@ function ContactInfoList() {
               className={cn(
                 "flex size-[60px] shrink-0 items-center justify-center",
                 "rounded-[20px]",
-                "border border-[var(--color-border)]",
-                "bg-[var(--color-white)]",
+                "border border-white/20",
+                "bg-white/10",
               )}
               aria-hidden="true"
             >
               <Icon
-                className="size-6 text-[var(--color-primary)]"
+                className="size-6 text-white"
                 strokeWidth={1.75}
               />
             </span>
@@ -81,7 +82,7 @@ function ContactInfoList() {
                   "hover:opacity-80",
                   "focus-visible:outline-none",
                   "focus-visible:ring-2",
-                  "focus-visible:ring-[var(--color-primary-navy)]/30",
+                  "focus-visible:ring-white/30",
                   "focus-visible:ring-offset-2",
                 )}
               >
@@ -161,7 +162,7 @@ function ContactForm() {
         <div className="flex flex-col gap-2">
           <label
             htmlFor={firstNameId}
-            className="font-normal text-[var(--color-text-primary)]"
+            className="font-normal text-white"
           >
             {landingContact.fields.firstName.label}
           </label>
@@ -181,7 +182,7 @@ function ContactForm() {
         <div className="flex flex-col gap-2">
           <label
             htmlFor={lastNameId}
-            className="font-normal text-[var(--color-text-primary)]"
+            className="font-normal text-white"
           >
             {landingContact.fields.lastName.label}
           </label>
@@ -203,7 +204,7 @@ function ContactForm() {
       <div className="flex flex-col gap-2">
         <label
           htmlFor={emailId}
-          className="font-normal text-[var(--color-text-primary)]"
+          className="font-normal text-white"
         >
           {landingContact.fields.email.label}
         </label>
@@ -224,7 +225,7 @@ function ContactForm() {
       <div className="flex flex-col gap-2">
         <label
           htmlFor={subjectId}
-          className="font-normal text-[var(--color-text-primary)]"
+          className="font-normal text-white"
         >
           {landingContact.fields.subject.label}
         </label>
@@ -244,7 +245,7 @@ function ContactForm() {
       <div className="flex flex-col gap-2">
         <label
           htmlFor={descriptionId}
-          className="font-normal text-[var(--color-text-primary)]"
+          className="font-normal text-white"
         >
           {landingContact.fields.description.label}
         </label>
@@ -279,7 +280,7 @@ function ContactForm() {
           "transition-all duration-200",
           "hover:bg-[color-mix(in_srgb,var(--color-primary-navy)_92%,white)]",
           "focus:outline-none",
-          "focus:ring-2 focus:ring-[var(--color-primary-navy)]/30",
+          "focus:ring-2 focus:ring-white/30",
           "focus:ring-offset-2",
           "disabled:cursor-not-allowed disabled:opacity-60",
         )}
@@ -290,7 +291,7 @@ function ContactForm() {
       {/* Success */}
       {submitted && (
         <p
-          className="text-center text-sm font-medium text-[var(--color-primary-navy)]"
+          className="text-center text-sm font-medium text-white"
           role="status"
         >
           Thank you! We&apos;ll get back to you shortly.
@@ -305,38 +306,39 @@ function ContactSectionComponent() {
     <section
       id={landingContact.id}
       aria-labelledby="contact-heading"
-      className="relative scroll-mt-28 bg-[#f3f3f5] py-10 sm:py-12 md:py-16 lg:py-20"
+      className="relative z-20 -mt-24 scroll-mt-28 pb-10 sm:-mt-32 sm:pb-12 md:pb-16 lg:-mt-40 lg:pb-20"
     >
       <Container>
         <motion.div
-          className="mx-auto flex w-full flex-col items-start gap-10 desktop:flex-row desktop:justify-between desktop:gap-20"
+          className="mx-auto flex w-full flex-col items-start gap-10 desktop:flex-row desktop:justify-end desktop:gap-20"
           variants={fadeUp}
           {...scrollRevealProps}
         >
-          {/* Left - Contact Information */}
-          <div className="flex w-full shrink-0 flex-col items-start gap-8 desktop:max-w-[420px]">
+          {/* Left - Contact Information (still available if you want it back) */}
+          {/* <div className="flex w-full shrink-0 flex-col items-start gap-8 desktop:max-w-[420px]">
             <div className="flex w-full flex-col items-start gap-5 sm:gap-7">
               <h2
                 id="contact-heading"
-                className="m-0 w-full text-2xl font-medium capitalize leading-tight text-[var(--color-text-primary)] sm:text-3xl"
+                className="m-0 w-full text-2xl font-medium capitalize leading-tight text-white sm:text-3xl"
               >
                 {landingContact.heading}
               </h2>
 
-              <p className="m-0 w-full text-sm font-normal leading-6 text-[var(--color-text-primary)] sm:text-base sm:leading-7">
+              <p className="m-0 w-full text-sm font-normal leading-6 text-white/80 sm:text-base sm:leading-7">
                 {landingContact.supporting}
               </p>
             </div>
 
             <ContactInfoList />
-          </div>
+          </div> */}
 
-          {/* Right - Contact Form */}
+          {/* Contact Form - glass card floating over the Hero image */}
           <div
             className={cn(
               "w-full rounded-[16px]",
-              "border border-[var(--color-border)]",
-              "bg-[var(--color-white)]",
+              "border border-white/15",
+              "bg-black/30 backdrop-blur-2xl",
+              "shadow-2xl",
               "p-5 sm:p-6 md:p-7 desktop:max-w-[600px] desktop:p-8",
             )}
           >

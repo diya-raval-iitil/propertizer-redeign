@@ -3,20 +3,20 @@ import { IntroProvider } from "@/components/intro";
 import { Navbar } from "@/components/layout/Navbar";
 import {
   BlogPreview,
-  // ComparisonTable,
   ComplianceFocus,
   DashboardShowcase,
   FeatureOverview,
-  // FinalCTA,
   Footer,
   Hero,
   HowItWorks,
   ImpactMetrics,
   IndustrySolutions,
   RoleBenefits,
-  Contact,
 } from "@/components/sections";
 
+import { heroContent } from "@/content";
+import heroImage from "@/assets/images/home-hero-img.svg";
+import trendIcon from "@/assets/icons/icon-trend.svg";
 export function LandingPage() {
   return (
     <IntroProvider>
@@ -26,7 +26,12 @@ export function LandingPage() {
         </a>
         <Navbar />
         <main id="main-content">
-          <Hero />
+          {/* <Hero /> */}
+          <Hero
+            heroContent={heroContent}
+            heroImage={heroImage}
+            trendIcon={trendIcon}
+          />
           <FeatureOverview />
           <DashboardShowcase />
           <IndustrySolutions />
@@ -37,7 +42,6 @@ export function LandingPage() {
           <ImpactMetrics />
           <BlogPreview />
           {/* <FinalCTA /> */}
-          <Contact />
         </main>
         <Footer />
       </ComingSoonProvider>
