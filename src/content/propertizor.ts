@@ -1,5 +1,3 @@
-import { href } from "react-router-dom";
-
 /**
  * Single source of truth for Propertizor landing marketing copy.
  * Components must consume from here — no hardcoded marketing strings.

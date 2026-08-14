@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
 import { fadeUp, scrollRevealProps, staggerContainer, staggerItem } from "@/animations";
-import { BlogCard, SectionLink } from "@/components/ui/BlogCard";
+import { BlogCard } from "@/components/ui/BlogCard";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { blogPreviewContent } from "@/content";

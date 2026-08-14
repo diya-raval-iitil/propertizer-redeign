@@ -10,7 +10,6 @@ import { ComingSoonProvider } from "@/components/ui/ComingSoonModal";
 import {
   aboutUsHeroContent,
   aboutUsSearchContent,
-  propertySearchContent,
 } from "@/content";
 import porpertySoonImage from "@/assets/images/property-soon.svg";
 

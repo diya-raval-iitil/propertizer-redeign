@@ -10,14 +10,13 @@ import { cn } from "@/lib/cn";
 import { api } from "@/lib/api";
 import { getErrorMessage } from "@/lib/errors";
 import { endpoints } from "@/services/api/endpoints";
-import { landingContactInfo } from "@/content/propertizor";
-import { ChevronDown, Mail, MapPin, Phone } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
-const CONTACT_ICONS = {
-  email: Mail,
-  phone: Phone,
-  office: MapPin,
-} as const;
+// const CONTACT_ICONS = {
+//   email: Mail,
+//   phone: Phone,
+//   office: MapPin,
+// } as const;
 
 const SERVICE_INTEREST_OPTIONS = {
   buyAProperty: "Buy a Property",
@@ -44,65 +43,65 @@ const fieldClassName = cn(
   "disabled:cursor-not-allowed disabled:opacity-60",
 );
 
-function ContactInfoList() {
-  return (
-    <ul
-      className="m-0 flex list-none flex-col items-start gap-6 p-0 sm:gap-7"
-      aria-label="Contact information"
-    >
-      {landingContactInfo.map((item) => {
-        const Icon = CONTACT_ICONS[item.id];
+// function ContactInfoList() {
+//   return (
+//     <ul
+//       className="m-0 flex list-none flex-col items-start gap-6 p-0 sm:gap-7"
+//       aria-label="Contact information"
+//     >
+//       {landingContactInfo.map((item) => {
+//         const Icon = CONTACT_ICONS[item.id];
 
-        const content = (
-          <>
-            <span className="block text-base font-semibold text-white sm:text-lg">
-              {item.label}
-            </span>
+//         const content = (
+//           <>
+//             <span className="block text-base font-semibold text-white sm:text-lg">
+//               {item.label}
+//             </span>
 
-            <span className="mt-1 block text-sm leading-5 text-white/70 sm:text-base sm:leading-6">
-              {item.value}
-            </span>
-          </>
-        );
+//             <span className="mt-1 block text-sm leading-5 text-white/70 sm:text-base sm:leading-6">
+//               {item.value}
+//             </span>
+//           </>
+//         );
 
-        return (
-          <li key={item.id} className="flex items-center gap-4">
-            <span
-              className={cn(
-                "flex size-[60px] shrink-0 items-center justify-center",
-                "rounded-[20px]",
-                "border border-white/20",
-                "bg-white/10",
-              )}
-              aria-hidden="true"
-            >
-              <Icon className="size-6 text-white" strokeWidth={1.75} />
-            </span>
+//         return (
+//           <li key={item.id} className="flex items-center gap-4">
+//             <span
+//               className={cn(
+//                 "flex size-[60px] shrink-0 items-center justify-center",
+//                 "rounded-[20px]",
+//                 "border border-white/20",
+//                 "bg-white/10",
+//               )}
+//               aria-hidden="true"
+//             >
+//               <Icon className="size-6 text-white" strokeWidth={1.75} />
+//             </span>
 
-            {item.href ? (
-              <a
-                href={item.href}
-                className={cn(
-                  "group flex min-w-0 flex-col items-start",
-                  "transition-opacity duration-200",
-                  "hover:opacity-80",
-                  "focus-visible:outline-none",
-                  "focus-visible:ring-2",
-                  "focus-visible:ring-white/30",
-                  "focus-visible:ring-offset-2",
-                )}
-              >
-                {content}
-              </a>
-            ) : (
-              <div className="flex min-w-0 flex-col items-start">{content}</div>
-            )}
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
+//             {item.href ? (
+//               <a
+//                 href={item.href}
+//                 className={cn(
+//                   "group flex min-w-0 flex-col items-start",
+//                   "transition-opacity duration-200",
+//                   "hover:opacity-80",
+//                   "focus-visible:outline-none",
+//                   "focus-visible:ring-2",
+//                   "focus-visible:ring-white/30",
+//                   "focus-visible:ring-offset-2",
+//                 )}
+//               >
+//                 {content}
+//               </a>
+//             ) : (
+//               <div className="flex min-w-0 flex-col items-start">{content}</div>
+//             )}
+//           </li>
+//         );
+//       })}
+//     </ul>
+//   );
+// }
 
 function ContactForm() {
   const formId = useId();
