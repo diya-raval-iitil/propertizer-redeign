@@ -14,4 +14,5 @@ export { ImpactMetrics } from "./ImpactMetrics";
 export { BlogPreview } from "./BlogPreview";
 export { FinalCTA } from "./FinalCTA";
 export { Footer } from "./Footer";
+export { Contact } from "./Contact";
 export { LegalDocument } from "./LegalDocument";

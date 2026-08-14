@@ -14,6 +14,7 @@ import {
   ImpactMetrics,
   IndustrySolutions,
   RoleBenefits,
+  Contact,
 } from "@/components/sections";
 
 export function LandingPage() {
@@ -36,6 +37,7 @@ export function LandingPage() {
           <ImpactMetrics />
           <BlogPreview />
           {/* <FinalCTA /> */}
+          <Contact />
         </main>
         <Footer />
       </ComingSoonProvider>
