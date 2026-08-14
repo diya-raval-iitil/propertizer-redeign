@@ -219,34 +219,43 @@ export const comparisonContent = {
 } as const;
 
 export const complianceContent = {
-  title: "Your Data, Protected at Every Step",
+  title: "Your Data, Protected At Every Step",
   description:
     "Listings, conversations, and documents stay encrypted and access-controlled. Role permissions, audit trails, and expiry alerts keep sensitive deal data protected as it moves from inquiry to close.",
   items: [
     {
       id: "storage",
       title: "Encrypted Deal Vault",
-      description: "Secure storage for agreements, IDs, and property files.",
+      description:
+        "Store agreements, IDs, and property files in a secure vault where only authorised parties can access, view, or download sensitive deal documents.",
+      iconTone: "lavender" as const,
     },
     {
       id: "alerts",
       title: "Access Alerts",
-      description: "Know when critical documents are viewed or shared.",
+      description:
+        "Know instantly when critical documents are viewed, downloaded, or shared—so you stay informed at every stage of the deal.",
+      iconTone: "lavenderAlt" as const,
     },
     {
       id: "audit",
       title: "Full Audit Trails",
-      description: "A clear history of who changed what—and when.",
+      description:
+        "Maintain a clear, timestamped history of every action—who changed what, when, and from which device—across the entire transaction.",
+      iconTone: "mint" as const,
     },
     {
       id: "encryption",
       title: "Bank-Grade Encryption",
-      description: "Enterprise encryption across records and messaging.",
+      description:
+        "Enterprise-level encryption protects all records, messages, and files end-to-end, keeping your data secure in transit and at rest.",
+      iconTone: "navy" as const,
     },
   ],
   illustrationAlt:
     "Propertizor Secure Vault illustration with encrypted data trails",
 } as const;
+
 
 export const roleBenefitsContent = {
   title: "For Every Side of the Deal",

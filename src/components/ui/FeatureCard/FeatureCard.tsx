@@ -27,7 +27,7 @@ function FeatureCardComponent({
         "border border-[#E0E1E5]",
         "bg-[#F5F5F6]",
         "p-8",
-        "shadow-none",
+        "shadow-none!",
         "will-change-transform",
         className,
       )}
@@ -72,9 +72,9 @@ function FeatureCardComponent({
       <div
         aria-hidden="true"
         className={cn(
-          "absolute bottom-0 right-0",
-          "size-[80px]",
-          "rounded-tl-[72px]",
+          "absolute bottom-[-1px] right-[-1px] z-10",
+          "size-[82px]",
+          "rounded-tl-[58px]",
           "bg-[var(--color-white)]",
         )}
       />
@@ -84,15 +84,14 @@ function FeatureCardComponent({
         aria-hidden="true"
         className={cn(
           "absolute bottom-0 right-0 z-20",
-          "flex size-[56px] items-center justify-center",
+          "flex size-[60px] items-center justify-center",
           "rounded-full",
+          "border-0",
           "bg-[#06245C]",
           "text-white",
         )}
       >
-        <div className="flex size-8 items-center justify-center">
-          {icon}
-        </div>
+        <div className="flex size-8 items-center justify-center">{icon}</div>
       </div>
     </motion.article>
   );

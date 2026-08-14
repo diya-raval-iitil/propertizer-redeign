@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
-import { connectorFade, fadeUp, scrollRevealProps } from "@/animations";
+import { fadeUp, scrollRevealProps } from "@/animations";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StepBlock } from "@/components/ui/StepBlock";
@@ -54,31 +54,31 @@ function DecorativeSquares() {
  * Figma Lines 1–4: one SVG with two parallel dashed paths
  * zigzagging between step screenshots (desktop only).
  */
-function StepConnectors() {
-  const stroke = "rgba(116,119,129,0.45)";
-  const common = {
-    stroke,
-    strokeWidth: 1.5,
-    strokeDasharray: "6 10",
-    strokeLinecap: "round" as const,
-    fill: "none",
-  };
+// function StepConnectors() {
+//   const stroke = "rgba(116,119,129,0.45)";
+//   const common = {
+//     stroke,
+//     strokeWidth: 1.5,
+//     strokeDasharray: "6 10",
+//     strokeLinecap: "round" as const,
+//     fill: "none",
+//   };
 
-  return (
-    <motion.svg
-      className="pointer-events-none absolute inset-x-0 top-0 hidden h-full w-full desktop:block"
-      viewBox="0 0 1200 1960"
-      preserveAspectRatio="none"
-      fill="none"
-      aria-hidden
-      variants={connectorFade}
-      {...scrollRevealProps}
-    >
-      <path d="M298 223 L1014 927 M902 900 L380 1550" {...common} />
-      <path d="M295 249 L1011 953 M878 890 L356 1540" {...common} />
-    </motion.svg>
-  );
-}
+//   return (
+//     <motion.svg
+//       className="pointer-events-none absolute inset-x-0 top-0 hidden h-full w-full desktop:block"
+//       viewBox="0 0 1200 1960"
+//       preserveAspectRatio="none"
+//       fill="none"
+//       aria-hidden
+//       variants={connectorFade}
+//       {...scrollRevealProps}
+//     >
+//       <path d="M298 223 L1014 927 M902 900 L380 1550" {...common} />
+//       <path d="M295 249 L1011 953 M878 890 L356 1540" {...common} />
+//     </motion.svg>
+//   );
+// }
 
 function HowItWorksComponent() {
   return (

@@ -1,74 +1,66 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
-import { fadeLeft, fadeRight, scrollRevealProps } from "@/animations";
-import { ComplianceItem } from "@/components/ui/ComplianceItem";
+import { fadeUp, scrollRevealProps } from "@/animations";
+import { FeatureCard } from "@/components/ui/FeatureCard";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { SecurityPanel } from "@/components/ui/SecurityPanel";
 import { complianceContent } from "@/content";
-import alertsIcon from "@/assets/icons/compliance-alerts.svg";
-import auditIcon from "@/assets/icons/compliance-audit.svg";
-import encryptionIcon from "@/assets/icons/compliance-encryption.svg";
-import storageIcon from "@/assets/icons/compliance-storage.svg";
-import securityImage from "@/assets/images/security-illustration.webp";
+import { 
+  ChartNoAxesCombined,
+  ClipboardList,
+  ShieldCheck, 
+  UsersRound,
+} from "lucide-react";
 
 const complianceIcons = {
-  storage: storageIcon,
-  alerts: alertsIcon,
-  audit: auditIcon,
-  encryption: encryptionIcon,
+  storage: ChartNoAxesCombined,
+  alerts: ClipboardList,
+  audit: ShieldCheck,
+  encryption: UsersRound,
 } as const;
 
 function ComplianceFocusComponent() {
   return (
     <section
-      className="bg-[var(--color-white)] py-10"
+      className="bg-[var(--color-white)] py-16"
       aria-labelledby="compliance-heading"
     >
       <Container>
-        <div className="flex flex-col items-center gap-16 laptop:flex-row laptop:items-center laptop:gap-16">
-          <motion.div
-            className="flex w-full min-w-0 flex-1 flex-col gap-[15px]"
-            variants={fadeLeft}
-            {...scrollRevealProps}
+        {/* Two-column heading row */}
+        <div className="mb-12 flex flex-col gap-6 laptop:flex-row laptop:items-start laptop:gap-16">
+          <h2
+            id="compliance-heading"
+            className="w-full font-[family-name:var(--font-heading)] text-[36px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111] laptop:max-w-[340px]"
           >
-            <SectionHeading
-              titleId="compliance-heading"
-              title={complianceContent.title}
-              description={complianceContent.description}
-              descriptionClassName="text-lg leading-[1.6]"
-            />
-
-            <ul className="grid list-none grid-cols-1 gap-4 pt-[17px] tablet:grid-cols-2">
-              {complianceContent.items.map((item) => (
-                <li key={item.id}>
-                  <ComplianceItem
-                    title={item.title}
-                    icon={
-                      <img
-                        src={complianceIcons[item.id]}
-                        alt=""
-                        className="size-full max-h-[22px] max-w-[22px] object-contain"
-                        aria-hidden
-                      />
-                    }
-                  />
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          <motion.div
-            className="w-full min-w-0 flex-1"
-            variants={fadeRight}
-            {...scrollRevealProps}
-          >
-            <SecurityPanel
-              image={securityImage}
-              alt={complianceContent.illustrationAlt}
-            />
-          </motion.div>
+            {complianceContent.title}
+          </h2>
+          <p className="flex-1 font-[family-name:var(--font-body)] text-lg leading-[1.6] text-[#6B6B6B]">
+            {complianceContent.description}
+          </p>
         </div>
+
+        {/* Feature cards grid */}
+        <motion.div
+          className="grid grid-cols-1 gap-6 tablet:grid-cols-2 laptop:grid-cols-4"
+          variants={fadeUp}
+          {...scrollRevealProps}
+        >
+          {complianceContent.items.map((item) => {
+            const IconComponent = complianceIcons[item.id as keyof typeof complianceIcons];
+            return(
+            <FeatureCard
+              key={item.id}
+              title={item.title}
+              description={item.description}
+              icon={
+                    <IconComponent 
+                      className="h-6 w-6 shrink-0" 
+                      strokeWidth={1.75}
+                      aria-hidden 
+                    />
+                  }
+            />)}
+          )}
+        </motion.div>
       </Container>
     </section>
   );

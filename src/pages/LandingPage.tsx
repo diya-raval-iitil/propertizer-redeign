@@ -3,11 +3,11 @@ import { IntroProvider } from "@/components/intro";
 import { Navbar } from "@/components/layout/Navbar";
 import {
   BlogPreview,
-  ComparisonTable,
+  // ComparisonTable,
   ComplianceFocus,
   DashboardShowcase,
   FeatureOverview,
-  FinalCTA,
+  // FinalCTA,
   Footer,
   Hero,
   HowItWorks,
@@ -30,12 +30,12 @@ export function LandingPage() {
           <DashboardShowcase />
           <IndustrySolutions />
           <HowItWorks />
-          <ComparisonTable />
+          {/* <ComparisonTable /> */}
           <ComplianceFocus />
           <RoleBenefits />
           <ImpactMetrics />
           <BlogPreview />
-          <FinalCTA />
+          {/* <FinalCTA /> */}
         </main>
         <Footer />
       </ComingSoonProvider>

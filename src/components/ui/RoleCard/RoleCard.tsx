@@ -15,10 +15,6 @@ type RoleCardProps = {
 function RoleCardComponent({
   title,
   description,
-
-  href,
-  iconTone = "lavender",
-  featured = false,
   className,
 }: RoleCardProps) {
   return (
