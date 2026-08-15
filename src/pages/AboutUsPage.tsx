@@ -5,16 +5,17 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer, Hero } from "@/components/sections";
 import { BuyersProperty } from "@/components/sections/BuyersProperty";
 import { PropertySearch } from "@/components/sections/PropertySearch";
-import { SellersProperty } from "@/components/sections/SellersProperty/SellersProperty";
 import { ComingSoonProvider } from "@/components/ui/ComingSoonModal";
 import {
   aboutUsHeroContent,
   aboutUsSearchContent,
+  principlesContent,
 } from "@/content";
-import porpertySoonImage from "@/assets/images/property-soon.svg";
+import aboutUsImage from "@/assets/images/about-us-img-1.svg";
+import { AboutUsSection } from "@/components/sections/AboutUs";
+import { RealEstateSimplified } from "@/components/sections/RealEstateSimplified";
 
 export function AboutUsPage() {
-  // console.log("about")
   return (
     <IntroProvider>
       <ComingSoonProvider>
@@ -28,12 +29,16 @@ export function AboutUsPage() {
             heroImage={heroImage}
             trendIcon={trendIcon}
           />
-          <BuyersProperty />
-          <SellersProperty />
+          <RealEstateSimplified />
+          <AboutUsSection />
+          <BuyersProperty
+            {...principlesContent}
+            backgroundColor="var(--color-primary-navy)"
+          />
           <PropertySearch
             title={aboutUsSearchContent.title}
             description={aboutUsSearchContent.description}
-            image={porpertySoonImage}
+            image={aboutUsImage}
             buttonLabel={aboutUsSearchContent.buttonLabel}
             href="#contact"
           />

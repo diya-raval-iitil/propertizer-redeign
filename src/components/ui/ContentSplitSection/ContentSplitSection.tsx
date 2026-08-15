@@ -14,6 +14,7 @@ import { cn } from "@/lib/cn";
 
 export type ContentSplitSectionItem = {
   readonly id: string;
+  readonly eyebrow?: string;
   readonly title: string;
   readonly description?: string;
   readonly featured?: boolean;
@@ -124,6 +125,7 @@ function ContentSplitSectionComponent({
             {regularItems.map((item) => (
               <motion.li key={item.id} variants={staggerItem}>
                 <RoleCard
+                eyebrow={item.eyebrow}
                   title={item.title}
                   description={item.description}
                   variant={variant}

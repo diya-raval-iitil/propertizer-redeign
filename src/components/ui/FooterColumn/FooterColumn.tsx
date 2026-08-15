@@ -22,7 +22,7 @@ function FooterColumnComponent({
 }: FooterColumnProps) {
   return (
     <div className={cn("flex min-w-0 flex-1 flex-col gap-6", className)}>
-      <p className="font-[family-name:var(--font-navigation)] text-lg font-bold leading-3 tracking-[0.0375rem] text-[var(--color-white)]">
+      <p className="font-[family-name:var(--font-navigation)] text-lg font-bold leading-3 tracking-[0.0375rem] text-[var(--color-white)] uppercase">
         {title}
       </p>
       {children ?? (

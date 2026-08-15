@@ -5,6 +5,7 @@ import { cardHover } from "@/animations";
 import { cn } from "@/lib/cn";
 
 type RoleCardProps = {
+  eyebrow?: string;
   title: string;
   description?: string;
   featured?: boolean;
@@ -14,6 +15,7 @@ type RoleCardProps = {
 };
 
 function RoleCardComponent({
+  eyebrow,
   title,
   description,
   variant = "default",
@@ -45,6 +47,19 @@ function RoleCardComponent({
       animate="rest"
       whileHover="hover"
     >
+       {eyebrow ? (
+        <p
+          className={cn(
+            "desktop:col-span-full uppercase",
+            "text-eyebrow",
+            isDark
+              ? "text-[var(--color-mint)]"
+              : "text-[var(--color-primary-blue)]",
+          )}
+        >
+          {eyebrow}
+        </p>
+      ) : null}
       <h3
         className={cn(
           "font-[family-name:var(--font-heading)] text-base font-semibold leading-6",

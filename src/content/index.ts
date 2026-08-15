@@ -32,6 +32,10 @@ export {
   aboutUsSearchContent,
   propertyTypesTwoContent,
   buyersPropertyExploreContent,
+  principlesContent,
+  aboutUsSectionContent,
+  realEstateSimplifiedContent,
+  growBusinessContent,
 } from "./propertizor";
 
 export type { ComparisonValue } from "./propertizor";

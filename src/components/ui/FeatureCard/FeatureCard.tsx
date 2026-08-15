@@ -11,6 +11,8 @@ type FeatureCardProps = {
   description?: string;
   iconTone?: "lavender" | "lavenderAlt" | "mint" | "navy";
   className?: string;
+  titleClassName?: string;
+  descripitonClassName?: string;
 };
 
 function FeatureCardComponent({
@@ -18,6 +20,8 @@ function FeatureCardComponent({
   title,
   description,
   className,
+  titleClassName,
+  descripitonClassName,
 }: FeatureCardProps) {
   const hasIcon = Boolean(icon);
 
@@ -49,6 +53,7 @@ function FeatureCardComponent({
             "leading-[1.2]",
             "tracking-[-0.01em]",
             "text-[#111111]",
+            titleClassName,
           )}
         >
           {title}
@@ -64,6 +69,7 @@ function FeatureCardComponent({
             "leading-[28px]",
             "tracking-[-0.01em]",
             "text-[#6B6B6B]",
+            descripitonClassName
           )}
         >
           {description}

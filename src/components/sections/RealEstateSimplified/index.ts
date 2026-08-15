@@ -1,0 +1,1 @@
+export { RealEstateSimplified } from "./RealEstateSimplified";

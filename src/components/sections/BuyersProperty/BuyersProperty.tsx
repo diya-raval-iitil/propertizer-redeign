@@ -17,6 +17,7 @@ type BuyersPropertyProps = {
   description?: string;
   buttonLabel?: string;
   buttonHref?: string;
+  backgroundColor?: string;
   features?: readonly {
     id: string;
     title: string;
@@ -30,14 +31,30 @@ function BuyersPropertyComponent({
   description = buyersPropertyContent.description,
   buttonLabel,
   buttonHref,
+  backgroundColor = "var(--color-white)",
   features = buyersPropertyContent.features,
 }: BuyersPropertyProps) {
   const showButton = Boolean(buttonLabel && buttonHref);
 
+  const featureCount = features.length;
+
+  const isDarkBackground = backgroundColor === "var(--color-primary-navy)";
+
+  const desktopGridClass =
+    featureCount <= 1
+      ? "desktop:grid-cols-1"
+      : featureCount === 2
+        ? "desktop:grid-cols-2"
+        : featureCount === 3
+          ? "desktop:grid-cols-3"
+          : featureCount === 4
+            ? "desktop:grid-cols-4"
+            : "desktop:grid-cols-5";
   return (
     <section
       id="property_type"
-      className="bg-[var(--color-white)] py-10"
+      className="py-10"
+      style={{ backgroundColor }}
       aria-labelledby="feature-overview-heading"
     >
       <Container className="flex flex-col gap-16">
@@ -57,11 +74,12 @@ function BuyersPropertyComponent({
                 </a>
               ) : undefined
             }
+            tone={isDarkBackground ? "dark" : "light"}
           />
         </motion.div>
 
         <motion.ul
-          className="grid list-none grid-cols-1 gap-4 tablet:grid-cols-2 desktop:grid-cols-4"
+          className={`grid list-none grid-cols-1 gap-4 tablet:grid-cols-2 ${desktopGridClass}`}
           variants={staggerContainer}
           {...scrollRevealProps}
         >
@@ -74,6 +92,13 @@ function BuyersPropertyComponent({
               <FeatureCard
                 title={feature.title}
                 description={feature.description}
+                className={
+                  isDarkBackground ? "border-[#18396D] bg-[#0B2858]" : undefined
+                }
+                titleClassName={isDarkBackground ? "text-white!" : undefined}
+                descripitonClassName={
+                  isDarkBackground ? "text-white" : undefined
+                }
               />
             </motion.li>
           ))}

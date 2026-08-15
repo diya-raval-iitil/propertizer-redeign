@@ -146,6 +146,19 @@ export const featureOverviewContent = {
   ],
 } as const;
 
+export const realEstateSimplifiedContent = {
+   eyebrow: "Our Story",
+  title: "Building A Better Way To Experience Real Estate",
+  card: {
+    heading: "Real Estate Should Be Simpler",
+    paragraphs: [
+      "Finding the right property can often feel complicated. Information is scattered across different sources, connecting with the right people can take time, and making a confident decision requires navigating countless details.",
+      "We believe there should be a better way.",
+      "We're building a connected digital experience that brings properties, people, and opportunities closer together. Our goal is to simplify the journey for everyone involved in real estate — from people searching for their next home to sellers, agents, and developers looking to connect with the right audience.",
+    ],
+  },
+} as const;
+
 export const residentialContent = {
   title: "Find the Land for Your Next Move",
   description:
@@ -211,9 +224,48 @@ export const buyersPropertyContent = {
   ],
 } as const;
 
+export const principlesContent = {
+  eyebrow: "",
+  title: "Principles That Shape Everything We Build",
+  description:
+    "Our approach is guided by a simple belief: technology should make real estate easier, not more complicated.",
+  features: [
+    {
+      id: "transparency",
+      title: "Transparency",
+      description:
+        "We believe people should have access to clear and meaningful information throughout their property journey.",
+    },
+    {
+      id: "trust",
+      title: "Trust",
+      description:
+        "We aim to create experiences that encourage meaningful, reliable connections between people.",
+    },
+    {
+      id: "simplicity",
+      title: "Simplicity",
+      description:
+        "We focus on creating straightforward experiences that help users move forward with confidence.",
+    },
+    {
+      id: "innovation",
+      title: "Innovation",
+      description:
+        "We continuously look for new ways technology can improve the real estate experience.",
+    },
+    {
+      id: "people-first",
+      title: "People First",
+      description:
+        "Every experience we build starts with understanding the needs of the people using it.",
+    },
+  ],
+} as const;
+
 export const buyersPropertyExploreContent = {
   eyebrow: "For Buyers",
-  title: "Find the Right Property for You",
+  title: "Your Search for the Right Property Starts Here",
   description:
     "Discover properties that match your needs, preferences, budget, and desired location, and make confident decisions with clear comparisons.",
   buttonLabel: "Explore for Buyers",
@@ -249,6 +301,38 @@ export const buyersPropertyExploreContent = {
       description:
         "Choose the right property confidently using clear details and comparisons.",
     },
+  ],
+} as const;
+
+export const growBusinessContent = {
+  title: "Grow Your Real Estate Business With Us",
+  buttonLabel: "Join as an Agent",
+  buttonHref: "/property-type",
+  features: [
+    {
+      id: "discover",
+      title: "Build professional presence",
+      description:
+        "Create a trusted professional profile that highlights your expertise, services, and property portfolio.",
+    },
+    {
+      id: "shortlist",
+      title: "Showcase properties",
+      description:
+        "Present your listings with rich visuals, detailed information, and compelling property highlights.",
+    },
+    {
+      id: "compare",
+      title: "Connect with clients",
+      description:
+        "Reach relevant buyers and sellers, manage enquiries, and build stronger client relationships.",
+    },
+    {
+      id: "review",
+      title: "Grow opportunities",
+      description:
+        "Expand your network, generate more opportunities, and turn property connections into successful deals.",
+    }
   ],
 } as const;
 
@@ -479,7 +563,7 @@ export const roleBenefitsContent = {
 } as const;
 
 export const businessSpacesContent = {
-  title: "For Every Side of the Deal",
+  title: "Find Spaces Built for Business",
   learnMore: "Learn More",
   roles: [
     {
@@ -557,6 +641,28 @@ export const sellersPropertyContent = {
       description:
         "Turn property interest into genuine enquiries and meaningful conversations that move deals forward.",
       featured: true,
+    },
+  ],
+} as const;
+
+export const aboutUsSectionContent = {
+  title: "What We're Building",
+  roles: [
+    {
+      eyebrow: "Our Vision",
+      id: "showcase-properties",
+      title: "Creating a More Connected Real Estate Ecosystem",
+      description:
+        "Our vision goes beyond property listings. We’re creating an ecosystem where buyers, sellers, agents, & developers can discover opportunities, build meaningful connections, and move forward with greater confidence. By bringing technology & real estate together, we aim to create an experience that is more accessible, transparent, and convenient for everyone.",
+      featured: false,
+    },
+    {
+      eyebrow: "Our Mision",
+      id: "reach-potential-buyers",
+      title: "Making Every Property Journey More Meaningful",
+      description:
+        "Our mission is to simplify the way people discover, explore, and connect around real estate. We’re focused on creating technology that reduces complexity, improves access to relevant information, and helps people make better property decisions while giving real estate professionals better ways to showcase their properties and connect with potential customers.",
+      featured: false,
     },
   ],
 } as const;
@@ -769,10 +875,10 @@ export const footerContent = {
   company: {
     title: "Company",
     links: [
-      { label: "About Us", href: "/" },
+      { label: "About Us", href: "/about-us" },
       { label: "Careers", href: "/" },
       { label: "Blog", href: "/" },
-      { label: "Contact Us", href: "/#contact" },
+      { label: "Contact Us", href: "/contact" },
     ],
   },
   bottom: {

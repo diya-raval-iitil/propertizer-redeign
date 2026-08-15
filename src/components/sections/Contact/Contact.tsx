@@ -79,7 +79,7 @@ const fieldClassName = cn(
 //             </span>
 
 //             {item.href ? (
-//               <a
+//
 //                 href={item.href}
 //                 className={cn(
 //                   "group flex min-w-0 flex-col items-start",
@@ -245,7 +245,11 @@ function ContactForm() {
             </option>
 
             {Object.entries(SERVICE_INTEREST_OPTIONS).map(([value, label]) => (
-              <option key={value} value={value} className="text-black">
+              <option
+                key={value}
+                value={value}
+                className="text-black bg-black/30 backdrop-blur-2xl"
+              >
                 {label}
               </option>
             ))}
@@ -318,15 +322,28 @@ function ContactSectionComponent() {
     <section
       id={landingContact.id}
       aria-labelledby="contact-heading"
-      className="relative z-20 -mt-24 scroll-mt-28 pb-10 sm:-mt-32 sm:pb-12 md:pb-16 lg:-mt-40 lg:pb-20"
+      // className={cn(
+      //   "relative z-20 scroll-mt-28",
+      //   // Mobile/tablet: normal document flow, sits below the Hero (no overlap)
+      //   "mt-0 pb-10 sm:pb-12 md:pb-16",
+      //   // Desktop: pull the section up so the form card floats over the Hero image
+      //   "desktop:-mt-40 desktop:pb-24",
+      // )}
+      className={cn(
+        "z-20 w-full",
+        // Mobile/tablet: normal flow, sits below Hero, no overlap
+        "relative mt-0 bg-[#0b1e2e] pb-10 pt-10 sm:pb-12 sm:pt-12 md:pb-16",
+        // Desktop: pinned to the bottom of the shared wrapper, floating over Hero's image
+        "desktop:absolute desktop:inset-x-0 desktop:bottom-0 desktop:mt-0 desktop:bg-transparent desktop:pb-20 desktop:pt-0 desktop:pointer-events-none",
+      )}
     >
       <Container>
         <motion.div
-          className="mx-auto flex w-full flex-col items-start gap-10 desktop:flex-row desktop:justify-end desktop:gap-20"
+          className="mx-auto flex w-full flex-col items-start gap-10 desktop:flex-row desktop:items-end desktop:justify-end desktop:gap-20"
           variants={fadeUp}
           {...scrollRevealProps}
         >
-          {/* Left - Contact Information (still available if you want it back) */}
+          {/* Left - Contact Information */}
           {/* <div className="flex w-full shrink-0 flex-col items-start gap-8 desktop:max-w-[420px]">
             <div className="flex w-full flex-col items-start gap-5 sm:gap-7">
               <h2
@@ -349,9 +366,11 @@ function ContactSectionComponent() {
             className={cn(
               "w-full rounded-[16px]",
               "border border-white/15",
-              "bg-black/30 backdrop-blur-2xl",
+              "bg-white/5 desktop:bg-black/30",
+              "backdrop-blur-2xl",
               "shadow-2xl",
               "p-5 sm:p-6 md:p-7 desktop:max-w-[600px] desktop:p-8",
+              "pointer-events-auto",
             )}
           >
             <ContactForm />

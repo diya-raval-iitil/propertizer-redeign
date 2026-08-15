@@ -13,8 +13,8 @@ function SellersPropertyComponent() {
       items={sellersPropertyContent.roles}
       image={realEstate}
       imageAlt="Real estate professional holding a property model"
-      variant="dark"
       cta={sellersPropertyContent.cta}
+      variant="dark"
     />
   );
 }

@@ -7,8 +7,8 @@ import { BuyersProperty } from "@/components/sections/BuyersProperty";
 import { PropertySearch } from "@/components/sections/PropertySearch";
 import { SellersProperty } from "@/components/sections/SellersProperty/SellersProperty";
 import { ComingSoonProvider } from "@/components/ui/ComingSoonModal";
-import { buyersPropertyExploreContent, solutionHeroContent, solutionSearchContent } from "@/content";
-import porpertySoonImage from "@/assets/images/property-soon.svg";
+import { buyersPropertyExploreContent, growBusinessContent, solutionHeroContent, solutionSearchContent } from "@/content";
+import solutionSoonImage from "@/assets/images/solution-img-2.svg";
 
 export function SolutionsPage() {
   return (
@@ -26,11 +26,11 @@ export function SolutionsPage() {
           />
           <BuyersProperty {...buyersPropertyExploreContent} />
           <SellersProperty />
-          <BuyersProperty />
+          <BuyersProperty {...growBusinessContent}/>
           <PropertySearch
             title={solutionSearchContent.title}
             description={solutionSearchContent.description}
-            image={porpertySoonImage}
+            image={solutionSoonImage}
             buttonLabel={solutionSearchContent.buttonLabel}
             href="#contact"
           />
