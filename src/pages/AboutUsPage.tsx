@@ -16,6 +16,7 @@ import { AboutUsSection } from "@/components/sections/AboutUs";
 import { RealEstateSimplified } from "@/components/sections/RealEstateSimplified";
 
 export function AboutUsPage() {
+  // console.log("about us")
   return (
     <IntroProvider>
       <ComingSoonProvider>
