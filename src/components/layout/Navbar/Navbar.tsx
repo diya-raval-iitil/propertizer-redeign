@@ -106,6 +106,7 @@ export function Navbar() {
                 )
               }
             >
+              {link.label}
             </NavLink>
           ))}
         </nav>
