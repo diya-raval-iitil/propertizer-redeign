@@ -30,7 +30,7 @@ function BlogCardComponent({
   return (
     <motion.article
       className={cn(
-        "flex h-full flex-col gap-3 will-change-transform",
+        "flex h-full flex-col gap-3 will-change-transform rounded-3xl",
         className,
       )}
       variants={cardHover}
@@ -40,7 +40,7 @@ function BlogCardComponent({
     >
       <a
         href={href}
-        className="block overflow-hidden rounded-[var(--radius-sm)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary-blue)]"
+        className="block overflow-hidden rounded-3xl rounded-b-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary-blue)]"
       >
         <img
           src={image}
@@ -51,21 +51,19 @@ function BlogCardComponent({
         />
       </a>
 
-      <div className="flex flex-col gap-3 pt-3 p-6">
-        <BlogCategory>{category}</BlogCategory>
+      <div className="flex flex-col gap-3 rounded-3xl p-7 pt-3">
+        <BlogCategory className="text-sm font-normal text-black mobile:text-[15px] tablet:text-base laptop:text-[18px]">
+          {category}
+        </BlogCategory>
 
-        <h3>
-          <a
-            href={href}
-            className="font-[family-name:var(--font-heading)] text-base font-normal leading-6 text-[var(--color-primary-navy)] underline decoration-transparent underline-offset-2 transition-[color,text-decoration-color] duration-[var(--motion-fast)] hover:text-[var(--color-primary-blue)] hover:decoration-[var(--color-primary-blue)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary-blue)]"
-          >
-            {title}
-          </a>
+        <h3 className="font-[family-name:var(--font-heading)] text-base font-normal leading-5 text-black mobile:text-[17px] mobile:leading-5 tablet:text-lg laptop:text-xl laptop:leading-6">
+          {title}
         </h3>
 
-        <p className="font-[family-name:var(--font-body)] text-sm font-normal leading-5 text-[var(--color-body)]">
+        <p className="font-[family-name:var(--font-body)] text-sm font-normal leading-5 text-black mobile:text-[15px] tablet:text-base laptop:text-[18px]">
           {excerpt}
         </p>
+
         {readMore && (
           <a
             href={href}

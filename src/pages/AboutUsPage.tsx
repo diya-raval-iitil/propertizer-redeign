@@ -40,7 +40,7 @@ export function AboutUsPage() {
             description={aboutUsSearchContent.description}
             image={aboutUsImage}
             buttonLabel={aboutUsSearchContent.buttonLabel}
-            href="#/contact"
+            href="/contact"
           />
         </main>
         <Footer />

@@ -97,7 +97,7 @@ function BuyersPropertyComponent({
                 }
                 titleClassName={isDarkBackground ? "text-white!" : undefined}
                 descripitonClassName={
-                  isDarkBackground ? "text-white" : undefined
+                  isDarkBackground ? "text-white/80" : undefined
                 }
               />
             </motion.li>

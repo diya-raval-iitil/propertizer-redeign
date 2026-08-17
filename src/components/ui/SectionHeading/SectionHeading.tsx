@@ -48,11 +48,9 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={cn(
-            "desktop:col-span-full uppercase",
+            "uppercase text-lg mobile:text-xl tablet:text-xl laptop:text-2xl desktop:col-span-full",
             "text-eyebrow",
-            isDark
-              ? "text-[var(--color-white)]"
-              : "text-black",
+            isDark ? "text-[var(--color-white)]" : "text-black",
           )}
         >
           {eyebrow}
@@ -62,7 +60,7 @@ export function SectionHeading({
       <h2
         id={titleId}
         className={cn(
-          "min-w-0 text-h2 capitalize",
+          "min-w-0 capitalize text-[30px] mobile:text-[36px] tablet:text-[40px] laptop:text-[48px] desktop:text-[56px]",
           isDark && "text-[var(--color-white)]!",
           titleClassName,
         )}
@@ -77,10 +75,10 @@ export function SectionHeading({
       ) : description ? (
         <p
           className={cn(
-            "min-w-0 font-normal",
+            "min-w-0 font-normal text-lg mobile:text-xl tablet:text-xl laptop:text-2xl",
             isDark
-              ? "text-lg leading-[28.8px] text-[var(--color-white)]"
-              : "text-base leading-6 text-[var(--color-body)]",
+              ? "leading-[28.8px] text-[var(--color-white)]"
+              : "leading-6 text-[var(--color-body)]",
             descriptionClassName,
           )}
         >

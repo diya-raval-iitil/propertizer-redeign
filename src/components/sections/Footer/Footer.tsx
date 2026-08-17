@@ -36,8 +36,8 @@ function FooterComponent() {
               />
             </a>
 
-            <p className="text-white">A <span className="font-bold">YAKA</span> Brand</p>
-            <p className="max-w-[282px] font-[family-name:var(--font-body)] text-sm font-normal leading-[22.75px] text-[rgba(255,255,255,0.8)]">
+            <p className="text-[#FDFDFD]">A <span className="font-bold">YAKA</span> Brand</p>
+            <p className="max-w-[282px] font-[family-name:var(--font-body)] font-normal leading-[22.75px] text-[#FDFDFD]">
               {footerContent.brand.description}
             </p>
           </motion.div>

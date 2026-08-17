@@ -5,7 +5,7 @@
   --color-mint: #6ffbbe;
   --color-mint-soft: #4edea3;
   --color-lavender: #dae2ff;
-  --color-body: #444650;
+  --color-body: #454545;
   --color-white: #ffffff;
   --color-border: rgba(196, 198, 210, 0.4);
   --color-card-border: rgba(196, 198, 210, 0.5);
@@ -25,6 +25,8 @@
   --color-soft-body-on-navy: #244485;
   --color-soft-blue-on-navy: #5283e8;
   --color-white: #ffffff;
+  --color-action-blue: #0056D5;
+  --color-dark-gray: #232323;
 
   /* Spacing */
   --space-1: 0.25rem;

@@ -10,7 +10,7 @@ function ImpactMetricsComponent() {
   return (
     <DarkSection aria-label="Propertizor impact metrics">
       <Container>
-        <motion.div variants={fadeUp} {...scrollRevealProps}>
+        <motion.div variants={fadeUp} {...scrollRevealProps} className="px-36">
           <motion.ul
             className="grid list-none grid-cols-1 gap-12 tablet:grid-cols-2 desktop:grid-cols-4 desktop:gap-12"
             variants={staggerContainer}

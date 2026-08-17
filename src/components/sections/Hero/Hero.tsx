@@ -223,7 +223,7 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
             {/* Eyebrow */}
             {heroContent.eyebrow && (
               <motion.p
-                className="mb-7 font-[family-name:var(--font-body)] text-sm font-normal uppercase tracking-[0.015em] text-white"
+                className="mb-7 font-[family-name:var(--font-body)] text-2xl font-normal uppercase tracking-[0.015em] text-white tablet:text-xl max-[767px]:text-lg"
                 variants={heroItem}
               >
                 {heroContent.eyebrow}
@@ -233,7 +233,7 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
             {/* Heading */}
             <motion.h1
               id="hero-heading"
-              className="max-w-[650px] font-[family-name:var(--font-heading)] text-[clamp(3rem,4vw,4.4rem)] font-normal leading-[1.15] tracking-[-0.055em] text-white!"
+              className="max-w-[650px] font-[family-name:var(--font-heading)] text-[clamp(3rem,4vw,4.4rem)] font-normal leading-[1.15] tracking-[-0.055em] text-white! tablet:text-[clamp(2.8rem,5vw,4rem)] max-[767px]:text-[clamp(2.4rem,9vw,3.2rem)]"
               variants={heroItem}
             >
               <span className="block">{heroContent.titleLine1}</span>
@@ -246,7 +246,7 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
             {/* Description */}
             {heroContent.body && (
               <motion.p
-                className="mt-6 max-w-[570px] font-[family-name:var(--font-body)] text-base leading-7 text-white/90 laptop:text-[17px]"
+                className="mt-6 max-w-[570px] font-[family-name:var(--font-body)] text-base font-normal leading-7 text-white/90 tablet:text-lg laptop:text-[24px]"
                 variants={heroItem}
               >
                 {heroContent.body}
@@ -271,7 +271,7 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
                       variant="primary"
                       size="md"
                       href="/contact"
-                      className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[7px] bg-[#0766e8] px-7 text-sm font-medium text-white shadow-lg transition-colors hover:bg-[#005bd1] sm:w-auto"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[12px] border border-white/25 bg-[#0766e8] px-8 py-5 text-[18px] font-medium text-white shadow-lg transition-colors hover:bg-[#005bd1] sm:w-auto"
                     >
                       {heroContent.primaryCta}
                     </Button>
@@ -290,7 +290,7 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
                       variant="secondary"
                       size="md"
                       href="/contact"
-                      className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[7px] border border-white/25 bg-black/20 px-7 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/10 sm:w-auto"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[12px] border border-white/25 bg-black/20 px-8 py-5 text-[18px] font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/10 sm:w-auto"
                     >
                       {heroContent.secondaryCta}
                     </Button>
@@ -305,13 +305,13 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
                 className="flex flex-col gap-5 pt-8 sm:flex-row sm:items-center sm:gap-8"
                 variants={heroItem}
               >
-                <span className="font-[family-name:var(--font-body)] text-base text-white/90">
+                <motion.div className="font-[family-name:var(--font-body)] text-xl text-white/80 tablet:text-lg max-[767px]:text-base">
                   {heroContent.contactInfo?.text}
-                </span>
+                </motion.div>
 
                 <a
                   href={`mailto:${heroContent.contactInfo?.email}`}
-                  className="font-[family-name:var(--font-body)] text-base text-white underline decoration-white/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                  className="font-[family-name:var(--font-body)] text-3xl text-white underline decoration-white/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white tablet:text-2xl max-[767px]:text-xl"
                 >
                   {heroContent.contactInfo?.email}
                 </a>
@@ -346,7 +346,7 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
                         {heroContent.stats.properties.label}
                       </p>
 
-                      <p className="mt-2 max-w-[170px] font-[family-name:var(--font-body)] text-sm font-medium leading-[18px] text-white/85 sm:max-w-[200px] sm:text-[15px] sm:leading-[20px] xl:max-w-[240px] xl:text-[16px] xl:leading-[22px]">
+                      <p className="mt-2 max-w-[170px] font-[family-name:var(--font-body)] text-sm font-medium leading-[18px] text-white sm:max-w-[200px] sm:text-[15px] sm:leading-[20px] xl:max-w-[240px] xl:text-[16px] xl:leading-[22px]">
                         {heroContent.stats.properties.description}
                       </p>
                     </div>
@@ -369,10 +369,12 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
                             />
                           )}
 
-                          <strong>{heroContent.stats.properties.trend}</strong>
+                          <strong className="text-[20px]">
+                            {heroContent.stats.properties.trend}
+                          </strong>
                         </span>
 
-                        <span className="text-white/80">
+                        <span className="text-[20px]">
                           {heroContent.stats.properties.trendLabel}
                         </span>
                       </div>

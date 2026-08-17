@@ -14,7 +14,7 @@ function FooterBottomComponent({ className }: FooterBottomProps) {
         className,
       )}
     >
-      <p className="font-[family-name:var(--font-body)] text-xs font-normal leading-4 text-[rgba(255,255,255,0.6)]">
+      <p className="font-[family-name:var(--font-body)] text-sm font-normal leading-4 text-white">
         {footerContent.bottom.copyright}
       </p>
       <nav aria-label="Legal">
@@ -29,7 +29,7 @@ function FooterBottomComponent({ className }: FooterBottomProps) {
                       rel: "noopener noreferrer",
                     }
                   : {})}
-                className="font-[family-name:var(--font-body)] text-xs font-normal leading-4 text-[rgba(255,255,255,0.6)] transition-colors duration-[var(--motion-fast)] hover:text-[var(--color-white)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-mint)]"
+                className="font-[family-name:var(--font-body)] text-sm font-normal leading-4 text-white transition-colors duration-[var(--motion-fast)] hover:text-[var(--color-white)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-mint)]"
               >
                 {link.label}
               </a>

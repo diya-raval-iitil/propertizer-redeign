@@ -68,7 +68,7 @@ export function Navbar() {
   return (
     <motion.header
       className={cn(
-        "absolute inset-x-0 top-0 z-[var(--z-sticky)] h-[82px] border-b transition-all duration-300",
+        "fixed inset-x-0 top-0 z-[var(--z-sticky)] h-[82px] border-b transition-all duration-300",
         scrolled
           ? "border-white/10 bg-[#102d46]/75 shadow-lg backdrop-blur-md"
           : "border-white/10 bg-[#102d46]/45 backdrop-blur-[5px]",
@@ -99,24 +99,13 @@ export function Navbar() {
               to={link.href}
               className={({ isActive }) =>
                 cn(
-                  "relative pb-2 pt-1 font-[family-name:var(--font-navigation)] text-lg font-medium tracking-normal transition-colors duration-200",
-                  isActive ? "text-white" : "text-white/65 hover:text-white",
+                  "relative pb-2 pt-1 font-[family-name:var(--font-navigation)] text-lg tracking-normal transition-colors duration-200",
+                  isActive
+                    ? "text-white font-semibold"
+                    : "text-white/65 hover:text-white font-normal",
                 )
               }
             >
-              {({ isActive }) => (
-                <>
-                  {link.label}
-
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "absolute inset-x-0 bottom-0 h-[2px] origin-left rounded-full bg-white transition-transform duration-200",
-                      isActive ? "scale-x-100" : "scale-x-0",
-                    )}
-                  />
-                </>
-              )}
             </NavLink>
           ))}
         </nav>
@@ -136,7 +125,7 @@ export function Navbar() {
               variant="primary"
               // onClick={openModal}
               href="/contact"
-              className="cursor-pointer rounded-[10px] bg-[#061d49] px-7 py-3 text-sm font-medium text-white shadow-lg transition-colors hover:bg-[#09275d]"
+              className="cursor-pointer rounded-[10px] bg-[#061d49] px-7 py-3 font-medium text-white shadow-lg transition-colors hover:bg-[#09275d]"
             >
               {navCtas.getStarted}
             </Button>
@@ -204,7 +193,7 @@ export function Navbar() {
                   className={cn(
                     "rounded-lg px-3 py-3 text-sm font-medium",
                     activeId === link.id
-                      ? "bg-white/10 text-white"
+                      ? "text-white"
                       : "text-white/70",
                   )}
                 >

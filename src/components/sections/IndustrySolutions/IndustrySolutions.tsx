@@ -36,6 +36,7 @@ function IndustrySolutionsComponent() {
             description={industrySolutionsContent.description}
             titleClassName="text-white!"
             descriptionClassName="text-white"
+            tone="dark"
           />
         </motion.div>
 

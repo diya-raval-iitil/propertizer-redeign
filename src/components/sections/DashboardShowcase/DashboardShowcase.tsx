@@ -29,7 +29,7 @@ function DashboardShowcaseComponent() {
               alt="Real-estate professionals reviewing documents beside scale building models"
               loading="lazy"
               decoding="async"
-              className="aspect-[2.98/1] w-full rounded-[16px] object-cover"
+              className="aspect-[2.98/1] w-full rounded-2xl object-cover"
             />
           </motion.div>
 
@@ -41,13 +41,15 @@ function DashboardShowcaseComponent() {
                 variants={fadeUp}
                 {...scrollRevealProps}
               >
-                <p className="font-[family-name:var(--font-heading)] text-[clamp(2.3rem,3vw,3.2rem)] font-medium leading-none tracking-[-0.055em] text-[#242424]">
+                <p className="font-[family-name:var(--font-heading)] text-[clamp(3rem,4vw,4.4rem)] font-medium leading-none tracking-[-0.055em] text-[var(--color-dark-gray)] tablet:text-[clamp(2.8rem,5vw,4rem)] max-[767px]:text-[clamp(2.4rem,10vw,3.2rem)]">
                   {stat.value}
                 </p>
-                <h3 className="mt-7 font-[family-name:var(--font-heading)] text-base font-medium leading-6 text-[#2a2a2a]">
+
+                <h3 className="mt-7 font-[family-name:var(--font-heading)] text-[clamp(1rem,1.5vw,1.5rem)] font-medium leading-6 text-[#232323] max-[767px]:text-lg max-[767px]:leading-5">
                   {stat.label}
                 </h3>
-                <p className="mt-2 font-[family-name:var(--font-body)] text-sm leading-[1.65] text-[#737373]">
+
+                <p className="mt-2 font-[family-name:var(--font-body)] text-[20px] leading-[1.65] text-[var(--color-dark-gray)] tablet:text-lg max-[767px]:text-base max-[767px]:leading-6">
                   {stat.description}
                 </p>
               </motion.article>

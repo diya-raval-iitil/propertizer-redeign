@@ -33,7 +33,7 @@ const fieldClassName = cn(
   "bg-white/10",
   "px-5 py-3 shadow-none",
   "text-white",
-  "placeholder:text-white/60",
+  "placeholder:text-white/80 placeholder:text-[13px]",
   "outline-none",
   "backdrop-blur-sm",
   "transition-[box-shadow,background-color,border-color] duration-200",
@@ -167,7 +167,7 @@ function ContactForm() {
       {/* First Name + Last Name */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <label htmlFor={firstNameId} className="font-normal text-white">
+          <label htmlFor={firstNameId} className="font-normal text-white text-[12px]">
             {landingContact.fields.firstName.label}
           </label>
 
@@ -184,7 +184,7 @@ function ContactForm() {
         </div>
 
         <div className="flex flex-col gap-2">
-          <label htmlFor={lastNameId} className="font-normal text-white">
+          <label htmlFor={lastNameId} className="font-normal text-white text-[12px]">
             {landingContact.fields.lastName.label}
           </label>
 
@@ -203,7 +203,7 @@ function ContactForm() {
 
       {/* Email */}
       <div className="flex flex-col gap-2">
-        <label htmlFor={emailId} className="font-normal text-white">
+        <label htmlFor={emailId} className="font-normal text-white text-[12px]">
           {landingContact.fields.email.label}
         </label>
 
@@ -223,7 +223,7 @@ function ContactForm() {
       <div className="relative flex flex-col gap-2">
         <label
           htmlFor={serviceInterestedInId}
-          className="font-normal text-white"
+          className="font-normal text-white text-[12px]"
         >
           I'm Interested In
         </label>
@@ -265,7 +265,7 @@ function ContactForm() {
 
       {/* Description */}
       <div className="flex flex-col gap-2">
-        <label htmlFor={descriptionId} className="font-normal text-white">
+        <label htmlFor={descriptionId} className="font-normal text-white text-[12px]">
           {landingContact.fields.description.label}
         </label>
 
@@ -330,7 +330,7 @@ function ContactSectionComponent() {
       //   "desktop:-mt-40 desktop:pb-24",
       // )}
       className={cn(
-        "z-20 w-full",
+        "z-10 w-full",
         // Mobile/tablet: normal flow, sits below Hero, no overlap
         "relative mt-0 bg-[#0b1e2e] pb-10 pt-10 sm:pb-12 sm:pt-12 md:pb-16",
         // Desktop: pinned to the bottom of the shared wrapper, floating over Hero's image

@@ -62,7 +62,7 @@ function StepBlockComponent({
           alt={imageAlt}
           loading="lazy"
           decoding="async"
-          className="aspect-square w-full rounded-[var(--radius-sm)] object-cover"
+          className="aspect-auto w-full rounded-[var(--radius-sm)] object-cover"
           variants={mediaReveal}
           {...scrollRevealProps}
         />
@@ -78,32 +78,32 @@ function StepBlockComponent({
     >
       {/* Blue filled circle with step number */}
       <div
-        className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-blue-600 text-xl font-bold leading-none text-white shadow-md"
+        className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-[var(--color-action-blue)] px-8 py-8 text-[30px] font-normal leading-none text-white shadow-md mobile:text-[32px] tablet:text-4xl laptop:text-5xl"
         aria-label={`Step ${number}`}
       >
         {number}
       </div>
 
       {/* Title */}
-      <h3 className="pt-2 font-[family-name:var(--font-heading)] text-[1.75rem] font-bold leading-9 text-[var(--color-primary-navy)]">
+      <h3 className="pt-2 font-[family-name:var(--font-heading)] text-[1.5rem] font-medium leading-7 text-[var(--color-dark-gray)] mobile:text-[1.625rem] tablet:text-[1.75rem] laptop:text-[2rem] laptop:leading-9">
         {title}
       </h3>
 
       {/* Description */}
-      <p className="font-[family-name:var(--font-body)] text-base font-normal leading-[1.8] text-[var(--color-body)]">
+      <p className="font-[family-name:var(--font-body)] text-base font-normal leading-[1.8] text-[var(--color-body)] mobile:text-[17px] tablet:text-lg laptop:text-xl">
         {description}
       </p>
 
       {/* Pill / badge labels — matches the rounded tag style in the design */}
       <motion.div
-        className="flex flex-wrap gap-3 pt-2"
+        className="flex flex-wrap gap-4 pt-2"
         variants={staggerContainer}
         {...scrollRevealProps}
       >
         {checklist.map((item) => (
           <motion.span
             key={item}
-            className="inline-flex items-center rounded-full border border-gray-300 bg-white px-4 py-[9px] text-sm font-normal leading-none text-gray-700 shadow-sm"
+            className="inline-flex items-center rounded-full bg-white px-3 py-2 text-sm font-normal leading-none text-[var(--color-body)] mobile:text-[15px] tablet:text-base laptop:text-xl"
             variants={{
               hidden: { opacity: 0, y: 6 },
               visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },

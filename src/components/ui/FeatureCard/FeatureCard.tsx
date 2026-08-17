@@ -29,10 +29,10 @@ function FeatureCardComponent({
     <motion.article
       className={cn(
         "group relative flex h-full min-h-[272px] flex-col overflow-visible",
-        hasIcon ? "rounded-[8px_8px_0_8px]" : "rounded-[8px]",
+        hasIcon ? "rounded-[24px_24px_0_24px]" : "rounded-3xl",
         "border border-[#E0E1E5]",
         "bg-[#F5F5F6]",
-        "p-8",
+        "p-10",
         "shadow-none!",
         "will-change-transform",
         className,
@@ -44,23 +44,17 @@ function FeatureCardComponent({
     >
       {/* Content */}
       <div
-        className={cn(
-          "relative z-10 flex flex-col",
-          // Reserve clearance for the icon (82px zone) beyond the
-          // article's own p-8 bottom padding, so long descriptions
-          // never push the card's edge past the icon.
-          hasIcon && "pb-[52px]",
-        )}
+        className={cn("relative z-10 flex flex-col", hasIcon && "pb-[52px]")}
       >
         <h3
           className={cn(
             "max-w-[250px]",
             "font-[family-name:var(--font-heading)]",
-            "text-[24px]",
+            "text-[24px] mobile:text-[26px] tablet:text-[28px] laptop:text-[32px] desktop:text-[32px]",
             "font-normal",
             "leading-[1.2]",
             "tracking-[-0.01em]",
-            "text-[#111111]",
+            "text-[var(--color-dark-gray)]",
             titleClassName,
           )}
         >
@@ -72,12 +66,12 @@ function FeatureCardComponent({
             "mt-6",
             "max-w-[255px]",
             "font-[family-name:var(--font-body)]",
-            "text-[16px]",
+            "text-[16px] mobile:text-[17px] tablet:text-[18px] laptop:text-[20px]",
             "font-normal",
             "leading-[28px]",
             "tracking-[-0.01em]",
-            "text-[#6B6B6B]",
-            descripitonClassName
+            "text-[var(--color-body)]",
+            descripitonClassName,
           )}
         >
           {description}

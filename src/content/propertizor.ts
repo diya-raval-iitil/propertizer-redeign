@@ -113,7 +113,7 @@ export const featureOverviewContent = {
   eyebrow: "Features",
   title: "Smarter Tools for Every Stage of the Deal",
   description:
-    "Say goodbye to scattered and outdated details. Propertizor brings verified listings, valuation insights, tenant workflows, and deal tracking into one clear workspace so every decision is faster and grounded in current data.",
+    "Say goodbye to outdated listings. Propertyizor brings verified properties, valuation insights, and deal tracking into one trusted platform.",
   features: [
     {
       id: "maintenance",
@@ -416,7 +416,7 @@ export const howItWorksContent = {
   steps: [
     {
       id: "step-1",
-      number: "01",
+      number: "1",
       badge: "1",
       title: "Share What You Need",
       description:
@@ -430,7 +430,7 @@ export const howItWorksContent = {
     },
     {
       id: "step-2",
-      number: "02",
+      number: "2",
       badge: "2",
       title: "Match & Engage",
       description:
@@ -444,7 +444,7 @@ export const howItWorksContent = {
     },
     {
       id: "step-3",
-      number: "03",
+      number: "3",
       badge: "3",
       title: "Negotiate & Close",
       description:

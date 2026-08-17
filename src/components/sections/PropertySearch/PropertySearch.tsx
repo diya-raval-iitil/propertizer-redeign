@@ -1,9 +1,10 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
 
-import { fadeUp, scrollRevealProps } from "@/animations";
+import { buttonHover, fadeUp, scrollRevealProps } from "@/animations";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/cn";
+import { Button } from "@/components/ui";
 
 type PropertySearchProps = {
   title: string;
@@ -55,11 +56,12 @@ function PropertySearchComponent({
               id="property-search-heading"
               className={cn(
                 "font-[family-name:var(--font-heading)]",
-                "text-[32px] font-normal leading-[1.2]",
+                "text-[36px] font-normal leading-[1.2]",
                 "tracking-[-0.02em]",
-                "text-[#111111]",
-                "tablet:text-[36px]",
-                "desktop:text-[40px]",
+                "text-[var(--color-dark-gray)]",
+                "tablet:text-[32px]",
+                "desktop:text-[56px]",
+                "max-[767px]:text-[30px]",
               )}
             >
               {title}
@@ -69,30 +71,25 @@ function PropertySearchComponent({
               className={cn(
                 "mt-4",
                 "font-[family-name:var(--font-body)]",
-                "text-[14px] leading-[1.6]",
-                "text-[#6B6B6B]",
-                "tablet:text-[15px]",
+                "text-2xl leading-[1.6]",
+                "text-[var(--color-body)]",
+                "tablet:text-xl",
+                "max-[767px]:text-lg",
               )}
             >
               {description}
             </p>
 
-            <a
-              href={href}
-              className={cn(
-                "mt-7 self-center",
-                "rounded-[6px]",
-                "bg-[#0054CD]",
-                "px-8 py-3",
-                "font-[family-name:var(--font-body)]",
-                "text-[13px] font-medium",
-                "text-white",
-                "transition-opacity hover:opacity-90",
-                "tablet:self-start",
-              )}
-            >
-              {buttonLabel}
-            </a>
+            <motion.div initial="rest" animate="rest" variants={buttonHover}>
+              <Button
+                variant="primary"
+                size="md"
+                href={href}
+                className="mt-7 inline-flex min-h-[44px] w-full items-center justify-center rounded-[7px] bg-[#0056D5] text-[18px] font-medium text-white shadow-lg transition-colors hover:bg-[#005bd1] sm:w-auto"
+              >
+                {buttonLabel}
+              </Button>
+            </motion.div>
           </div>
 
           {/* Image */}

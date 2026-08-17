@@ -32,7 +32,7 @@ export function SolutionsPage() {
             description={solutionSearchContent.description}
             image={solutionSoonImage}
             buttonLabel={solutionSearchContent.buttonLabel}
-            href="#/contact"
+            href="/contact"
           />
         </main>
         <Footer />

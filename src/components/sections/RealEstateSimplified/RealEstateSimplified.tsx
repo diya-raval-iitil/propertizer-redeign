@@ -28,7 +28,7 @@ function RealEstateSimplifiedComponent() {
           {...scrollRevealProps}
           className={[
             "rounded-[12px]",
-            "border border-[#E0E1E5]",
+            "border border-[#2323231A]",
             "bg-[#F5F5F6]",
             "p-8 tablet:p-10",
           ].join(" ")}
@@ -36,11 +36,11 @@ function RealEstateSimplifiedComponent() {
           <h3
             className={[
               "font-[family-name:var(--font-heading)]",
-              "text-[22px] tablet:text-[24px]",
+              "text-[28px] tablet:text-[32px] max-[767px]:text-[24px]",
               "font-normal",
               "leading-[1.2]",
               "tracking-[-0.01em]",
-              "text-[#111111]",
+              "text-[var(--color-dark-gray)]",
             ].join(" ")}
           >
             {card.heading}
@@ -52,11 +52,11 @@ function RealEstateSimplifiedComponent() {
                 key={index}
                 className={[
                   "font-[family-name:var(--font-body)]",
-                  "text-[15px] tablet:text-[16px]",
+                  "text-xl tablet:text-lg max-[767px]:text-base",
                   "font-normal",
                   "leading-[26px] tablet:leading-[28px]",
                   "tracking-[-0.01em]",
-                  "text-[#6B6B6B]",
+                  "text-[var(--color-body)]",
                 ].join(" ")}
               >
                 {paragraph}

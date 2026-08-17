@@ -20,7 +20,7 @@ function PropertyCategoryCardComponent({
   return (
     <motion.article
       className={cn(
-        "group relative w-full overflow-hidden rounded-[14px]",
+        "group relative w-full overflow-hidden rounded-3xl",
         className,
       )}
       variants={cardHover}
@@ -46,7 +46,7 @@ function PropertyCategoryCardComponent({
 
       {/* Content */}
       <div className="absolute inset-x-0 bottom-0 px-4 pb-5 pt-4 sm:px-5 sm:pb-6">
-        <h3 className="font-[family-name:var(--font-body)] text-base font-semibold text-[var(--color-white)]! sm:text-lg">
+        <h3 className="font-[family-name:var(--font-body)] text-base font-medium text-[var(--color-white)]! sm:text-[16px]">
           {title}
         </h3>
 

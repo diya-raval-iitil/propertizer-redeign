@@ -27,11 +27,11 @@ function RoleCardComponent({
   return (
     <motion.article
       className={cn(
-        "flex flex-col gap-2 rounded-[var(--radius-sm)] border px-6 py-5 will-change-transform",
+        "flex flex-col gap-2 rounded-[var(--radius-sm)] border p-10 will-change-transform",
 
         isDark
           ? "border-[#17376B] bg-[#09285B]"
-          : "border-[var(--color-header-border)] bg-[#F8F8F8] shadow-[2px_2px_4px_rgba(0,0,0,0.08)]",
+          : "border-[#2323231A] bg-[#F8F8F8] shadow-[2px_2px_4px_rgba(0,0,0,0.08)]",
 
         className,
       )}
@@ -47,40 +47,41 @@ function RoleCardComponent({
       animate="rest"
       whileHover="hover"
     >
-       {eyebrow ? (
+      {eyebrow ? (
         <p
           className={cn(
             "desktop:col-span-full uppercase",
-            "text-eyebrow",
-            isDark
-              ? "text-[var(--color-mint)]"
-              : "text-[var(--color-primary-blue)]",
+            "text-eyebrow text-2xl tablet:text-xl max-[767px]:text-lg",
+            isDark ? "text-[var(--color-white)]!" : "text-black",
           )}
         >
           {eyebrow}
         </p>
       ) : null}
-      <h3
-        className={cn(
-          "font-[family-name:var(--font-heading)] text-base font-semibold leading-6",
-          isDark
-            ? "text-[var(--color-white)]!"
-            : "text-[var(--color-primary-navy)]",
-        )}
-      >
-        {title}
-      </h3>
 
-      {description && (
-        <p
+      <motion.div className="flex flex-col gap-6">
+        <h3
           className={cn(
-            "font-[family-name:var(--font-body)] text-sm font-normal leading-5",
-            isDark ? "text-[#D7E2F4]" : "text-[var(--color-body)]",
+            "font-[family-name:var(--font-heading)] text-3xl font-normal leading-6 tablet:text-2xl max-[767px]:text-xl",
+            isDark
+              ? "text-[var(--color-white)]!"
+              : "text-[var(--color-dark-gray)]",
           )}
         >
-          {description}
-        </p>
-      )}
+          {title}
+        </h3>
+
+        {description && (
+          <p
+            className={cn(
+              "font-[family-name:var(--font-body)] text-xl font-normal leading-5 tablet:text-lg max-[767px]:text-base",
+              isDark ? "text-[#D7E2F4]" : "text-[var(--color-body)]",
+            )}
+          >
+            {description}
+          </p>
+        )}
+      </motion.div>
     </motion.article>
   );
 }
