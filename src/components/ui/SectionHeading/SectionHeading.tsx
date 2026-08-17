@@ -51,8 +51,8 @@ export function SectionHeading({
             "desktop:col-span-full uppercase",
             "text-eyebrow",
             isDark
-              ? "text-[var(--color-mint)]"
-              : "text-[var(--color-primary-blue)]",
+              ? "text-[var(--color-white)]"
+              : "text-black",
           )}
         >
           {eyebrow}
@@ -79,7 +79,7 @@ export function SectionHeading({
           className={cn(
             "min-w-0 font-normal",
             isDark
-              ? "text-lg leading-[28.8px] text-[var(--color-soft-body-on-navy)]"
+              ? "text-lg leading-[28.8px] text-[var(--color-white)]"
               : "text-base leading-6 text-[var(--color-body)]",
             descriptionClassName,
           )}

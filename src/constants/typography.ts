@@ -1,7 +1,7 @@
 /** Propertizor typography tokens — sourced from Figma Dev Mode (frame 82:444) */
 export const fontFamilies = {
-  heading: '"Manrope", system-ui, sans-serif',
-  body: '"Manrope", system-ui, sans-serif',
+  heading: '"Syne", system-ui, sans-serif',
+  body: '"Syne", system-ui, sans-serif',
   navigation: '"Hanken Grotesk", system-ui, sans-serif',
 } as const;
 

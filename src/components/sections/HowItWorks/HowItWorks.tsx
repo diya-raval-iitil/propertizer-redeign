@@ -8,7 +8,6 @@ import { howItWorksContent } from "@/content";
 import step1Image from "@/assets/images/how-step-1.svg";
 import step2Image from "@/assets/images/how-step-2.svg";
 import step3Image from "@/assets/images/how-step-3.svg";
-import { cn } from "@/lib/cn";
 
 const stepImages = {
   "step-1": step1Image,
@@ -16,39 +15,39 @@ const stepImages = {
   "step-3": step3Image,
 } as const;
 
-type DecorativeSquare = {
-  className: string;
-};
+// type DecorativeSquare = {
+//   className: string;
+// };
 
-const decorativeSquares: DecorativeSquare[] = [
-  { className: "right-0 top-20 hidden size-[58px] w-[61px] desktop:block" },
-  { className: "right-24 top-36 hidden h-9 w-[38px] desktop:block" },
-  { className: "left-10 top-[40%] hidden size-[58px] w-[61px] desktop:block" },
-  { className: "left-32 top-[48%] hidden h-9 w-[38px] desktop:block" },
-  { className: "right-8 bottom-32 hidden size-[58px] w-[61px] desktop:block" },
-  { className: "right-28 bottom-48 hidden h-[18px] w-[19px] desktop:block" },
-  { className: "left-16 bottom-24 hidden h-9 w-[38px] desktop:block" },
-  { className: "left-[45%] top-28 hidden h-[18px] w-[19px] laptop:block" },
-];
+// const decorativeSquares: DecorativeSquare[] = [
+//   { className: "right-0 top-20 hidden size-[58px] w-[61px] desktop:block" },
+//   { className: "right-24 top-36 hidden h-9 w-[38px] desktop:block" },
+//   { className: "left-10 top-[40%] hidden size-[58px] w-[61px] desktop:block" },
+//   { className: "left-32 top-[48%] hidden h-9 w-[38px] desktop:block" },
+//   { className: "right-8 bottom-32 hidden size-[58px] w-[61px] desktop:block" },
+//   { className: "right-28 bottom-48 hidden h-[18px] w-[19px] desktop:block" },
+//   { className: "left-16 bottom-24 hidden h-9 w-[38px] desktop:block" },
+//   { className: "left-[45%] top-28 hidden h-[18px] w-[19px] laptop:block" },
+// ];
 
-function DecorativeSquares() {
-  return (
-    <div
-      className="pointer-events-none absolute inset-0 overflow-hidden"
-      aria-hidden
-    >
-      {decorativeSquares.map((square, index) => (
-        <span
-          key={index}
-          className={cn(
-            "absolute bg-[var(--color-white)] opacity-90 shadow-[var(--shadow-decorative)]",
-            square.className,
-          )}
-        />
-      ))}
-    </div>
-  );
-}
+// function DecorativeSquares() {
+//   return (
+//     <div
+//       className="pointer-events-none absolute inset-0 overflow-hidden"
+//       aria-hidden
+//     >
+//       {decorativeSquares.map((square, index) => (
+//         <span
+//           key={index}
+//           className={cn(
+//             "absolute bg-[var(--color-white)] opacity-90 shadow-[var(--shadow-decorative)]",
+//             square.className,
+//           )}
+//         />
+//       ))}
+//     </div>
+//   );
+// }
 
 /**
  * Figma Lines 1–4: one SVG with two parallel dashed paths
@@ -84,10 +83,10 @@ function HowItWorksComponent() {
   return (
     <section
       id="how-it-works"
-      className="relative overflow-hidden bg-[#F2F2F2] py-16"
+      className="relative overflow-hidden py-16"
       aria-labelledby="how-it-works-heading"
     >
-      <DecorativeSquares />
+      {/* <DecorativeSquares /> */}
 
       <Container className="relative flex flex-col gap-20">
         <motion.div variants={fadeUp} {...scrollRevealProps}>
@@ -99,7 +98,7 @@ function HowItWorksComponent() {
           />
         </motion.div>
 
-        <div className="relative flex flex-col gap-16">
+        <div className="relative flex flex-col gap-16 bg-[#F5F5F6] p-8 rounded-3xl">
           {/* <StepConnectors /> */}
           {howItWorksContent.steps.map((step) => (
             <StepBlock

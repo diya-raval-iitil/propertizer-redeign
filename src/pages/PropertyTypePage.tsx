@@ -80,7 +80,7 @@ export function PropertyTypePage() {
             description={propertySearchContent.description}
             image={porpertySoonImage}
             buttonLabel={propertySearchContent.buttonLabel}
-            href="#contact"
+            href="/contact"
           />
         </main>
 

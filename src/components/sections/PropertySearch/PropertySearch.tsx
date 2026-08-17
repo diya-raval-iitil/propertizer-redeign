@@ -35,6 +35,7 @@ function PropertySearchComponent({
             "border border-[#E0E1E5]",
             "bg-[#F5F5F6]",
             "px-6 py-8",
+            "gap-4",
             "tablet:flex-row tablet:items-center",
             "tablet:px-10 tablet:py-10",
             "desktop:px-16 desktop:py-12",

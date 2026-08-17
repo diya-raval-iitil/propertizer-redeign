@@ -12,6 +12,7 @@ import { useScrollSpy } from "@/hooks/useScrollSpy";
 import darkLogo from "@/assets/logos/propertizor_dark_logo.png";
 import { cn } from "@/lib/cn";
 import { NavLink } from "react-router-dom";
+import { Button } from "@/components/ui";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -131,13 +132,14 @@ export function Navbar() {
               x: enabled ? navbarShift : 0,
             }}
           >
-            <button
-              type="button"
-              onClick={openModal}
+            <Button
+              variant="primary"
+              // onClick={openModal}
+              href="/contact"
               className="cursor-pointer rounded-[10px] bg-[#061d49] px-7 py-3 text-sm font-medium text-white shadow-lg transition-colors hover:bg-[#09275d]"
             >
               {navCtas.getStarted}
-            </button>
+            </Button>
           </motion.div>
 
           {/* YAKA / Bird Logo */}

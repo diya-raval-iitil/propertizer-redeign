@@ -38,7 +38,7 @@ function FeatureOverviewComponent() {
         </motion.div>
 
         <motion.ul
-          className="grid list-none grid-cols-1 gap-4 tablet:grid-cols-2 desktop:grid-cols-4"
+          className="grid list-none grid-cols-1 gap-4 tablet:grid-cols-3 desktop:grid-cols-4"
           variants={staggerContainer}
           {...scrollRevealProps}
         >

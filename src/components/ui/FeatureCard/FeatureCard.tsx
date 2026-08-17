@@ -43,7 +43,15 @@ function FeatureCardComponent({
       whileHover="hover"
     >
       {/* Content */}
-      <div className="relative z-10 flex flex-col">
+      <div
+        className={cn(
+          "relative z-10 flex flex-col",
+          // Reserve clearance for the icon (82px zone) beyond the
+          // article's own p-8 bottom padding, so long descriptions
+          // never push the card's edge past the icon.
+          hasIcon && "pb-[52px]",
+        )}
+      >
         <h3
           className={cn(
             "max-w-[250px]",

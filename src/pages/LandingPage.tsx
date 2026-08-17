@@ -26,7 +26,6 @@ export function LandingPage() {
         </a>
         <Navbar />
         <main id="main-content">
-          {/* <Hero /> */}
           <Hero
             heroContent={heroContent}
             heroImage={heroImage}
@@ -36,12 +35,10 @@ export function LandingPage() {
           <DashboardShowcase />
           <IndustrySolutions />
           <HowItWorks />
-          {/* <ComparisonTable /> */}
           <ComplianceFocus />
           <RoleBenefits />
           <ImpactMetrics />
           <BlogPreview />
-          {/* <FinalCTA /> */}
         </main>
         <Footer />
       </ComingSoonProvider>

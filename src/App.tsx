@@ -22,8 +22,6 @@ export default function App() {
           <Route path="/solutions" element={<SolutionsPage />} />
           <Route path="/about-us" element={<AboutUsPage />} />
 
-          {/* <Route path="/how-it-works" element={<HowItWorksPage />} /> */}
-
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route

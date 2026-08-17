@@ -9,9 +9,9 @@ import {
 import { Container } from "@/components/ui/Container";
 import { IndustryCard } from "@/components/ui/IndustryCard";
 import { industrySolutionsContent } from "@/content";
-import commercialImage from "@/assets/images/industry-commercial.webp";
-import industrialImage from "@/assets/images/industry-industrial.webp";
-import residentialImage from "@/assets/images/industry-residential.webp";
+import residentialImage from "@/assets/images/home-solution-1.svg";
+import commercialImage from "@/assets/images/home-solution-2.svg";
+import industrialImage from "@/assets/images/home-solution-3.svg";
 import { SectionHeading } from "@/components/ui";
 
 const industryImages = {

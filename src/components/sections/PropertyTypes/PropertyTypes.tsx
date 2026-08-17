@@ -61,7 +61,7 @@ function PropertyTypesComponent({
         </motion.div>
 
         <motion.ul
-          className="grid list-none grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid list-none grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
           variants={staggerContainer}
           {...scrollRevealProps}
         >

@@ -5,36 +5,35 @@ import { Container } from "@/components/ui/Container";
 import { FaqItem } from "@/components/ui/FaqItem";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { faqContent } from "@/content";
-import { cn } from "@/lib/cn";
 
-type DecorativeSquare = {
-  className: string;
-};
+// type DecorativeSquare = {
+//   className: string;
+// };
 
-const decorativeSquares: DecorativeSquare[] = [
-  { className: "right-8 top-16 hidden size-[58px] w-[61px] desktop:block" },
-  { className: "right-28 top-28 hidden h-9 w-[38px] desktop:block" },
-  { className: "right-16 top-48 hidden h-[18px] w-[19px] desktop:block" },
-  { className: "right-40 top-56 hidden size-[58px] w-[61px] desktop:block" },
-  { className: "right-10 bottom-24 hidden h-9 w-[38px] desktop:block" },
-  { className: "right-36 bottom-16 hidden h-[18px] w-[19px] desktop:block" },
-];
+// const decorativeSquares: DecorativeSquare[] = [
+//   { className: "right-8 top-16 hidden size-[58px] w-[61px] desktop:block" },
+//   { className: "right-28 top-28 hidden h-9 w-[38px] desktop:block" },
+//   { className: "right-16 top-48 hidden h-[18px] w-[19px] desktop:block" },
+//   { className: "right-40 top-56 hidden size-[58px] w-[61px] desktop:block" },
+//   { className: "right-10 bottom-24 hidden h-9 w-[38px] desktop:block" },
+//   { className: "right-36 bottom-16 hidden h-[18px] w-[19px] desktop:block" },
+// ];
 
-function DecorativeSquares() {
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      {decorativeSquares.map((square, index) => (
-        <span
-          key={index}
-          className={cn(
-            "absolute bg-[var(--color-white)] opacity-90 shadow-[var(--shadow-decorative)]",
-            square.className,
-          )}
-        />
-      ))}
-    </div>
-  );
-}
+// function DecorativeSquares() {
+//   return (
+//     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+//       {decorativeSquares.map((square, index) => (
+//         <span
+//           key={index}
+//           className={cn(
+//             "absolute bg-[var(--color-white)] opacity-90 shadow-[var(--shadow-decorative)]",
+//             square.className,
+//           )}
+//         />
+//       ))}
+//     </div>
+//   );
+// }
 
 function FaqSectionComponent() {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -45,7 +44,7 @@ function FaqSectionComponent() {
       className="relative overflow-hidden bg-[var(--color-white)] py-10"
       aria-labelledby="faq-heading"
     >
-      <DecorativeSquares />
+      {/* <DecorativeSquares /> */}
 
       <Container className="relative max-w-[900px]">
         <motion.div className="flex flex-col gap-14" variants={fadeUp} {...scrollRevealProps}>

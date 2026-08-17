@@ -269,7 +269,7 @@ export const buyersPropertyExploreContent = {
   description:
     "Discover properties that match your needs, preferences, budget, and desired location, and make confident decisions with clear comparisons.",
   buttonLabel: "Explore for Buyers",
-  buttonHref: "/property-type",
+  buttonHref: "/contact",
   features: [
     {
       id: "discover",
@@ -307,7 +307,7 @@ export const buyersPropertyExploreContent = {
 export const growBusinessContent = {
   title: "Grow Your Real Estate Business With Us",
   buttonLabel: "Join as an Agent",
-  buttonHref: "/property-type",
+  buttonHref: "/contact",
   features: [
     {
       id: "discover",
@@ -537,7 +537,7 @@ export const roleBenefitsContent = {
       title: "Property Sellers",
       description:
         "List with confidence, reach serious seekers faster, and keep every inquiry organized until the right offer lands.",
-      href: "#contact",
+      href: "#/contact",
       iconTone: "lavender" as const,
       featured: false,
     },
@@ -546,7 +546,7 @@ export const roleBenefitsContent = {
       title: "Property Seekers",
       description:
         "Skip outdated listings. Get matched to verified homes that fit your budget, locality, and lifestyle—without endless scrolling.",
-      href: "#contact",
+      href: "#/contact",
       iconTone: "lavenderAlt" as const,
       featured: false,
     },
@@ -555,7 +555,7 @@ export const roleBenefitsContent = {
       title: "Real Estate Agents",
       description:
         "Manage clients and inventory in one place, close loops faster, and give both sides a transparent path from showing to signature.",
-      href: "#contact",
+      href: "#/contact",
       iconTone: "mint" as const,
       featured: false,
     },
@@ -571,7 +571,7 @@ export const businessSpacesContent = {
       title: "Office Spaces",
       description:
         "List office spaces with confidence, connect with serious prospects faster, and manage every inquiry from first contact to final deal.",
-      href: "#contact",
+      href: "#/contact",
       iconTone: "lavender" as const,
       featured: false,
     },
@@ -580,7 +580,7 @@ export const businessSpacesContent = {
       title: "Retail Spaces",
       description:
         "Find verified retail spaces that match your budget, location, and business needs without wasting time on outdated listings.",
-      href: "#contact",
+      href: "#/contact",
       iconTone: "lavenderAlt" as const,
       featured: false,
     },
@@ -589,7 +589,7 @@ export const businessSpacesContent = {
       title: "Warehouses",
       description:
         "Discover warehouses that fit your operational needs, manage inquiries efficiently, and move from property search to deal closure faster.",
-      href: "#contact",
+      href: "#/contact",
       iconTone: "mint" as const,
       featured: false,
     },
@@ -610,7 +610,7 @@ export const sellersPropertyContent = {
 
   cta: {
     label: "Register Your Interest",
-    href: "#contact",
+    href: "#/contact",
   },
 
   roles: [
@@ -869,15 +869,15 @@ export const footerContent = {
       { label: "Features", href: "/#features" },
       { label: "How It Works", href: "/#how-it-works" },
       { label: "Solutions", href: "/#solutions" },
-      { label: "Updates", href: "/" },
+      { label: "Updates", href: "/contact" },
     ],
   },
   company: {
     title: "Company",
     links: [
       { label: "About Us", href: "/about-us" },
-      { label: "Careers", href: "/" },
-      { label: "Blog", href: "/" },
+      { label: "Careers", href: "/contact" },
+      { label: "Blog", href: "/contact" },
       { label: "Contact Us", href: "/contact" },
     ],
   },

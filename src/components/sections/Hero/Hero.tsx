@@ -1,10 +1,9 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 
 import {
   buttonHover,
   buttonHoverSecondary,
   cardHover,
-  decorativeFloat,
   heroFloatCard,
   heroItem,
   heroMedia,
@@ -14,13 +13,12 @@ import {
 
 import { introConfig } from "@/components/intro";
 import { Container } from "@/components/ui/Container";
-import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui";
 
-type DecorativeSquare = {
-  className: string;
-  float?: boolean;
-};
+// type DecorativeSquare = {
+//   className: string;
+//   float?: boolean;
+// };
 
 type HeroStats = {
   label: string;
@@ -51,87 +49,87 @@ type HeroProps = {
   trendIcon?: string;
 };
 
-const leftSquares: DecorativeSquare[] = [
-  {
-    className: "left-[-20px] top-[47px] size-[58px]",
-    float: true,
-  },
-  {
-    className: "left-[-50px] top-[509px] size-[58px]",
-  },
-  {
-    className: "left-[41px] top-[733px] size-[58px]",
-    float: true,
-  },
-  {
-    className: "left-[207px] top-[451px] size-[58px]",
-  },
-  {
-    className: "left-[151px] top-[567px] h-9 w-[38px]",
-  },
-  {
-    className: "left-[76px] top-[363px] h-9 w-[38px]",
-    float: true,
-  },
-  {
-    className: "left-[258px] top-[-9px] h-[18px] w-[19px]",
-  },
-];
+// const leftSquares: DecorativeSquare[] = [
+//   {
+//     className: "left-[-20px] top-[47px] size-[58px]",
+//     float: true,
+//   },
+//   {
+//     className: "left-[-50px] top-[509px] size-[58px]",
+//   },
+//   {
+//     className: "left-[41px] top-[733px] size-[58px]",
+//     float: true,
+//   },
+//   {
+//     className: "left-[207px] top-[451px] size-[58px]",
+//   },
+//   {
+//     className: "left-[151px] top-[567px] h-9 w-[38px]",
+//   },
+//   {
+//     className: "left-[76px] top-[363px] h-9 w-[38px]",
+//     float: true,
+//   },
+//   {
+//     className: "left-[258px] top-[-9px] h-[18px] w-[19px]",
+//   },
+// ];
 
-const rightSquares: DecorativeSquare[] = [
-  {
-    className: "right-[-58px] top-[677px] size-[58px] rotate-180",
-    float: true,
-  },
-  {
-    className: "right-[-27px] top-[215px] size-[58px] rotate-180",
-    float: true,
-  },
-  {
-    className: "right-[64px] top-[-9px] size-[58px] rotate-180",
-  },
-  {
-    className: "right-[230px] top-[273px] size-[58px] rotate-180",
-  },
-  {
-    className: "right-[174px] top-[179px] h-9 w-[38px] rotate-180",
-  },
-  {
-    className: "right-[34px] top-[85px] h-9 w-[38px] rotate-180",
-  },
-];
+// const rightSquares: DecorativeSquare[] = [
+//   {
+//     className: "right-[-58px] top-[677px] size-[58px] rotate-180",
+//     float: true,
+//   },
+//   {
+//     className: "right-[-27px] top-[215px] size-[58px] rotate-180",
+//     float: true,
+//   },
+//   {
+//     className: "right-[64px] top-[-9px] size-[58px] rotate-180",
+//   },
+//   {
+//     className: "right-[230px] top-[273px] size-[58px] rotate-180",
+//   },
+//   {
+//     className: "right-[174px] top-[179px] h-9 w-[38px] rotate-180",
+//   },
+//   {
+//     className: "right-[34px] top-[85px] h-9 w-[38px] rotate-180",
+//   },
+// ];
 
-function DecorativeSquares() {
-  const prefersReducedMotion = useReducedMotion();
+// function DecorativeSquares() {
+//   const prefersReducedMotion = useReducedMotion();
 
-  return (
-    <div
-      className="pointer-events-none absolute inset-0 z-[1] hidden overflow-hidden laptop:block"
-      aria-hidden
-    >
-      {[...leftSquares, ...rightSquares].map((square, index) => {
-        const className = cn(
-          "absolute bg-white/10 opacity-60",
-          square.className,
-        );
+//   return (
+//     <div
+//       className="pointer-events-none absolute inset-0 z-[1] hidden overflow-hidden laptop:block"
+//       aria-hidden
+//     >
+//       {[...leftSquares, ...rightSquares].map((square, index) => {
+//         const className = cn(
+//           "absolute bg-white/10 opacity-60",
+//           square.className,
+//         );
 
-        if (square.float && !prefersReducedMotion) {
-          return (
-            <motion.span
-              key={index}
-              className={className}
-              variants={decorativeFloat}
-              initial="initial"
-              animate="animate"
-            />
-          );
-        }
+//         if (square.float && !prefersReducedMotion) {
+//           return (
+//             <motion.span
+//               key={index}
+//               className={className}
+//               variants={decorativeFloat}
+//               initial="initial"
+//               animate="animate"
+//             />
+//           );
+//         }
 
-        return <span key={index} className={className} />;
-      })}
-    </div>
-  );
-}
+//         return <span key={index} className={className} />;
+//       })}
+//     </div>
+//   );
+// }
 
 function PropertyThumbnails({ heroImage }: { heroImage: string }) {
   return (
@@ -200,7 +198,7 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
       />
 
       {/* Decorative elements */}
-      <DecorativeSquares />
+      {/* <DecorativeSquares /> */}
 
       {/* Intro animation anchor */}
       <div
@@ -272,7 +270,7 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
                     <Button
                       variant="primary"
                       size="md"
-                      href="#contact"
+                      href="/contact"
                       className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[7px] bg-[#0766e8] px-7 text-sm font-medium text-white shadow-lg transition-colors hover:bg-[#005bd1] sm:w-auto"
                     >
                       {heroContent.primaryCta}
@@ -291,7 +289,7 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
                     <Button
                       variant="secondary"
                       size="md"
-                      href="#contact"
+                      href="/contact"
                       className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[7px] border border-white/25 bg-black/20 px-7 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/10 sm:w-auto"
                     >
                       {heroContent.secondaryCta}
@@ -323,7 +321,7 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
             {/* Total Properties card */}
             {hasStatsCard && heroContent.stats?.properties && (
               <motion.div
-                className="relative z-[4] mt-8 w-full min-w-0 xl:absolute xl:left-[calc(100%+40px)] xl:top-[calc(100%-44px)] xl:mt-0 xl:w-[390px]"
+                className="relative z-[4] mt-8 w-full min-w-0 xl:absolute xl:left-[calc(100%+40px)] xl:top-[calc(100%-44px)] xl:mt-0 xl:w-[480px] 2xl:w-[520px]"
                 variants={heroFloatCard}
                 initial="hidden"
                 animate="visible"
@@ -344,11 +342,11 @@ export function Hero({ heroContent, heroImage, trendIcon }: HeroProps) {
                   >
                     {/* Card text */}
                     <div className="min-w-0 flex-1 border-r border-white/20 pr-3 sm:pr-4 xl:pr-6">
-                      <p className="font-[family-name:var(--font-body)] text-base font-medium text-white">
+                      <p className="font-[family-name:var(--font-body)] text-base font-medium text-white sm:text-lg xl:text-[24px]">
                         {heroContent.stats.properties.label}
                       </p>
 
-                      <p className="mt-2 max-w-[170px] font-[family-name:var(--font-body)] text-[11px] leading-[15px] text-white/85">
+                      <p className="mt-2 max-w-[170px] font-[family-name:var(--font-body)] text-sm font-medium leading-[18px] text-white/85 sm:max-w-[200px] sm:text-[15px] sm:leading-[20px] xl:max-w-[240px] xl:text-[16px] xl:leading-[22px]">
                         {heroContent.stats.properties.description}
                       </p>
                     </div>
