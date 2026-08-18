@@ -25,8 +25,9 @@ function IndustryCardComponent({
       className={cn(
         "relative flex min-w-0 items-center rounded-[var(--radius-sm)] border border-white/10 bg-[#0019450A] px-6 py-7 text-white transform-gpu tablet:min-h-[106px] tablet:px-5 tablet:py-5 laptop:min-h-[106px] laptop:px-5 laptop:py-5",
 
-        // Mobile only
-        "max-[767px]:flex-col max-[767px]:items-stretch max-[767px]:gap-5 max-[767px]:px-4 max-[767px]:py-5 max-[767px]:pb-14",
+        // 768px - 1024px + Mobile
+        "max-[1024px]:flex-col max-[1024px]:items-stretch max-[1024px]:gap-5 max-[1024px]:px-4 max-[1024px]:py-5 max-[1024px]:pb-14",
+
         className,
       )}
       variants={cardHover}
@@ -39,15 +40,15 @@ function IndustryCardComponent({
           "relative z-10 flex max-w-full flex-col gap-2 laptop:max-w-[52%]",
           imageOnLeft ? "laptop:ml-[44%]" : "",
 
-          // Mobile only
-          "max-[767px]:order-2 max-[767px]:ml-0 max-[767px]:max-w-full",
+          // 768px - 1024px + Mobile
+          "max-[1024px]:order-2 max-[1024px]:ml-0 max-[1024px]:max-w-full",
         )}
       >
-        <h3 className="font-[family-name:var(--font-heading)] text-3xl font-normal leading-7 text-white! tablet:text-2xl max-[767px]:text-lg max-[767px]:leading-6">
+        <h3 className="font-[family-name:var(--font-heading)] text-2xl font-normal leading-7 text-white! tablet:text-xl laptop:text-[22px] max-[1024px]:text-lg max-[1024px]:leading-6">
           {title}
         </h3>
 
-        <p className="font-[family-name:var(--font-body)] text-xl font-normal leading-5 text-white/80 tablet:text-lg max-[767px]:text-sm max-[767px]:leading-5">
+        <p className="font-[family-name:var(--font-body)] text-lg font-normal leading-5 text-white/80 tablet:text-base laptop:text-[17px] max-[1024px]:text-sm max-[1024px]:leading-5">
           {description}
         </p>
       </div>
@@ -61,17 +62,22 @@ function IndustryCardComponent({
           "relative order-first mb-5 h-40 w-full rounded-[24px] object-cover shadow-[0_10px_24px_rgba(0,0,0,0.16)] tablet:absolute tablet:top-1/2 tablet:mb-0 tablet:h-[146px] tablet:w-[286px] tablet:-translate-y-1/2 laptop:w-[286px]",
           imageOnLeft ? "tablet:left-[10%]" : "tablet:right-[10%]",
 
-          // Mobile only
-          "max-[767px]:order-1 max-[767px]:static max-[767px]:mb-0 max-[767px]:h-[180px] max-[767px]:w-full max-[767px]:translate-y-0 max-[767px]:object-cover",
+          // 768px - 1024px + Mobile
+          "max-[1024px]:order-1 max-[1024px]:!static max-[1024px]:!mb-0 max-[1024px]:!h-[180px] max-[1024px]:!w-full max-[1024px]:!translate-y-0 max-[1024px]:!left-auto max-[1024px]:!right-auto max-[1024px]:object-cover",
         )}
       />
 
       <span
         className={cn(
-          "absolute -bottom-5 z-20 inline-flex size-15 items-center justify-center rounded-full bg-[var(--color-action-blue)] font-[family-name:var(--font-heading)] text-5xl font-bold leading-none text-white tablet:bottom-auto tablet:top-1/2 tablet:size-17 tablet:-translate-y-1/2",
+          "absolute -bottom-5 z-20 inline-flex size-14 items-center justify-center rounded-full bg-[var(--color-action-blue)] font-[family-name:var(--font-heading)] text-4xl font-bold leading-none text-white",
+          "tablet:bottom-auto tablet:top-1/2 tablet:size-14 tablet:-translate-y-1/2 tablet:text-4xl",
+          "laptop:size-15 laptop:text-[38px]",
+          "desktop:size-16 desktop:text-[40px]",
+
           imageOnLeft ? "right-4 tablet:-left-5" : "right-4 tablet:-right-5",
 
-          "max-[767px]:right-4 max-[767px]:bottom-3 max-[767px]:top-auto max-[767px]:left-auto max-[767px]:size-10 max-[767px]:text-2xl max-[767px]:translate-y-0",
+          // 768px - 1024px + Mobile
+          "max-[1024px]:!right-4 max-[1024px]:!bottom-3 max-[1024px]:!top-auto max-[1024px]:!left-auto max-[1024px]:!translate-y-0",
         )}
         aria-label={`Solution ${index}`}
       >

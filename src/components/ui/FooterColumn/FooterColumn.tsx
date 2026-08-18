@@ -31,7 +31,7 @@ function FooterColumnComponent({
             <li key={link.label}>
               <a
                 href={link.href}
-                className="font-[family-name:var(--font-body)] font-normal leading-5 text-white underline decoration-transparent underline-offset-2 transition-[color,text-decoration-color] duration-[var(--motion-fast)] hover:text-[var(--color-white)] hover:decoration-[var(--color-white)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-mint)]"
+                className="font-[family-name:var(--font-body)] font-normal leading-5 text-white  duration-[var(--motion-fast)] hover:text-[var(--color-white)] hover:decoration-[var(--color-white)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-mint)]"
               >
                 {link.label}
               </a>

@@ -36,7 +36,7 @@ function RealEstateSimplifiedComponent() {
           <h3
             className={[
               "font-[family-name:var(--font-heading)]",
-              "text-[28px] tablet:text-[32px] max-[767px]:text-[24px]",
+              "text-[24px] tablet:text-[28px] desktop:text-[32px]",
               "font-normal",
               "leading-[1.2]",
               "tracking-[-0.01em]",
@@ -52,9 +52,9 @@ function RealEstateSimplifiedComponent() {
                 key={index}
                 className={[
                   "font-[family-name:var(--font-body)]",
-                  "text-xl tablet:text-lg max-[767px]:text-base",
+                  "text-base tablet:text-[15px] desktop:text-base",
                   "font-normal",
-                  "leading-[26px] tablet:leading-[28px]",
+                  "leading-[26px] tablet:leading-[24px] desktop:leading-[26px]",
                   "tracking-[-0.01em]",
                   "text-[var(--color-body)]",
                 ].join(" ")}

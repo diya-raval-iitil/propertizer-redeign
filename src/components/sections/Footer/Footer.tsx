@@ -10,14 +10,14 @@ import { FooterBottom } from "@/components/sections/Footer/FooterBottom";
 function FooterComponent() {
   return (
     <motion.footer
-      className="bg-[var(--color-primary-navy)] pt-10"
+      className="bg-[var(--color-primary-navy)] pt-14 rounded-t-xl mt-4 md:mt-6 lg:mt-8"
       aria-label="Site footer"
       variants={fadeUp}
       {...scrollRevealProps}
     >
       <Container>
         <motion.div
-          className="grid grid-cols-1 gap-10 tablet:grid-cols-2 desktop:grid-cols-3 desktop:gap-12 pb-4"
+          className="grid grid-cols-1 gap-10 tablet:grid-cols-2 desktop:grid-cols-3 desktop:gap-12 pb-8"
           variants={staggerContainer}
           {...scrollRevealProps}
         >

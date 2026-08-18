@@ -62,7 +62,7 @@
 
   /* Layout */
   --container-max: 86.25rem;
-  --page-gutter: var(--space-7);
+  --page-gutter: var(--space-10);
 
   /* Z-index */
   --z-sticky: 20;

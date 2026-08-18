@@ -68,16 +68,16 @@ export function Navbar() {
   return (
     <motion.header
       className={cn(
-        "fixed inset-x-0 top-0 z-[var(--z-sticky)] h-[82px] border-b transition-all duration-300",
+        "fixed inset-x-0 top-0 max-w-[1500px] z-[var(--z-sticky)] h-[100px] border-b border-[#1010101A] transition-all bg-black/[0.01] duration-300  sm:px-4 laptop:px-5",
         scrolled
-          ? "border-white/10 bg-[#102d46]/75 shadow-lg backdrop-blur-md"
-          : "border-white/10 bg-[#102d46]/45 backdrop-blur-[5px]",
+          ? "bg-[#102d46]/80  backdrop-blur-[110px] h-[82px]"
+          : "pt-6 pb-3",
       )}
       variants={navbarReveal}
       initial="hidden"
       animate="visible"
     >
-      <Container className="flex h-full items-center justify-between">
+      <Container className="flex h-full items-center justify-between px-5 laptop:px-6">
         {/* Logo */}
         <a href="/" aria-label="Propertizor home" className="shrink-0">
           <img
@@ -90,7 +90,7 @@ export function Navbar() {
 
         {/* Desktop Navigation */}
         <nav
-          className="hidden items-center gap-11 laptop:flex"
+          className="hidden items-center gap-9 laptop:flex "
           aria-label="Primary"
         >
           {navLinks.map((link) => (
@@ -99,10 +99,10 @@ export function Navbar() {
               to={link.href}
               className={({ isActive }) =>
                 cn(
-                  "relative pb-2 pt-1 font-[family-name:var(--font-navigation)] text-lg tracking-normal transition-colors duration-200",
+                  "relative pb-2 pt-1 font-[family-name:var(--font-navigation)] text-[15px] tracking-[0.01em] transition-colors duration-200",
                   isActive
                     ? "text-white font-semibold"
-                    : "text-white/65 hover:text-white font-normal",
+                    : "text-white/70 hover:text-white font-normal",
                 )
               }
             >
@@ -126,7 +126,7 @@ export function Navbar() {
               variant="primary"
               // onClick={openModal}
               href="/contact"
-              className="cursor-pointer rounded-[10px] bg-[#061d49] px-7 py-3 font-medium text-white shadow-lg transition-colors hover:bg-[#09275d]"
+              className="cursor-pointer rounded-[12px] border border-white/10 bg-[#0f2d4a] px-6 py-2.5 text-[15px] font-medium text-white shadow-[0_10px_20px_rgba(7,22,42,0.25)] transition-colors hover:bg-[#143d63]"
             >
               {navCtas.getStarted}
             </Button>

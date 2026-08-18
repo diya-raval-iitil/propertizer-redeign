@@ -10,6 +10,7 @@ import { Container } from "@/components/ui/Container";
 import { FeatureCard } from "@/components/ui/FeatureCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buyersPropertyContent } from "@/content";
+import { Button } from "@/components/ui";
 
 type BuyersPropertyProps = {
   eyebrow?: string;
@@ -49,7 +50,7 @@ function BuyersPropertyComponent({
           ? "desktop:grid-cols-3"
           : featureCount === 4
             ? "desktop:grid-cols-4"
-            : "desktop:grid-cols-5";
+            : "desktop:grid-cols-4";
   return (
     <section
       id="property_type"
@@ -66,12 +67,14 @@ function BuyersPropertyComponent({
             description={showButton ? undefined : description}
             button={
               showButton ? (
-                <a
+                <Button
+                  variant="primary"
+                  size="md"
                   href={buttonHref}
-                  className="inline-flex items-center justify-center rounded-lg bg-[var(--color-primary-navy)] px-5 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[12px] border border-white/25 bg-[#0766e8]  text-[16px] font-medium text-white shadow-lg transition-colors hover:bg-[#005bd1] sm:w-auto"
                 >
                   {buttonLabel}
-                </a>
+                </Button>
               ) : undefined
             }
             tone={isDarkBackground ? "dark" : "light"}

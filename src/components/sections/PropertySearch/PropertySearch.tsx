@@ -56,12 +56,12 @@ function PropertySearchComponent({
               id="property-search-heading"
               className={cn(
                 "font-[family-name:var(--font-heading)]",
-                "text-[36px] font-normal leading-[1.2]",
+                "text-[24px] font-normal leading-[1.2]",
                 "tracking-[-0.02em]",
                 "text-[var(--color-dark-gray)]",
-                "tablet:text-[32px]",
-                "desktop:text-[56px]",
-                "max-[767px]:text-[30px]",
+                "tablet:text-[26px]",
+                "desktop:text-[38px]",
+                "max-[767px]:text-[24px]",
               )}
             >
               {title}
@@ -71,10 +71,10 @@ function PropertySearchComponent({
               className={cn(
                 "mt-4",
                 "font-[family-name:var(--font-body)]",
-                "text-2xl leading-[1.6]",
+                "text-lg leading-[1.6]",
                 "text-[var(--color-body)]",
-                "tablet:text-xl",
-                "max-[767px]:text-lg",
+                "tablet:text-base",
+                "max-[767px]:text-[15px]",
               )}
             >
               {description}
@@ -85,7 +85,7 @@ function PropertySearchComponent({
                 variant="primary"
                 size="md"
                 href={href}
-                className="mt-7 inline-flex min-h-[44px] w-full items-center justify-center rounded-[7px] bg-[#0056D5] text-[18px] font-medium text-white shadow-lg transition-colors hover:bg-[#005bd1] sm:w-auto"
+                className="mt-7 inline-flex min-h-[44px] w-full items-center justify-center rounded-[7px] bg-[#0056D5] text-[15px] font-medium text-white shadow-lg transition-colors hover:bg-[#005bd1] sm:w-auto"
               >
                 {buttonLabel}
               </Button>

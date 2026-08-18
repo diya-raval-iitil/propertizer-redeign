@@ -11,6 +11,7 @@ import { Container } from "@/components/ui/Container";
 import { RoleCard } from "@/components/ui/RoleCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
+import { Button } from "../Button";
 
 export type ContentSplitSectionItem = {
   readonly id: string;
@@ -82,36 +83,37 @@ function ContentSplitSectionComponent({
           {...scrollRevealProps}
         >
           <div className="max-w-[520px]">
-            {eyebrow && (
-              <p
-                className={cn(
-                  "mb-3 font-[family-name:var(--font-body)] text-xs font-medium uppercase tracking-wide",
-                  isDark ? "text-white" : "text-[var(--color-body)]",
-                )}
-              >
-                {eyebrow}
-              </p>
-            )}
-
             <SectionHeading
               titleId={titleId}
               title={title}
+              eyebrow={eyebrow}
               tone={isDark ? "dark" : "light"}
             />
           </div>
 
           {cta && (
-            <a
-              href={cta.href}
-              className={cn(
-                "shrink-0 rounded-[6px] px-5 py-3 font-[family-name:var(--font-body)] text-xs font-medium transition-opacity hover:opacity-90",
-                isDark
+            // <a
+            //   href={cta.href}
+            //   className={cn(
+            //     "shrink-0 rounded-[6px] px-5 py-3 font-[family-name:var(--font-body)] text-xs font-medium transition-opacity hover:opacity-90",
+            //     isDark
+            //       ? "bg-[#0066E8] text-white"
+            //       : "bg-[var(--color-primary-blue)] text-white",
+            //   )}
+            // >
+            //   {cta.label}
+            // </a>
+            <Button
+                                                      variant="primary"
+                                                      size="md"
+                                                      href={cta.href}
+                                                      className={cn("inline-flex min-h-[44px] w-full items-center justify-center rounded-[12px] border border-white/25 bg-[#0766e8]  text-[16px] font-medium text-white shadow-lg transition-colors hover:bg-[#005bd1] sm:w-auto",
+                                                        isDark
                   ? "bg-[#0066E8] text-white"
-                  : "bg-[var(--color-primary-blue)] text-white",
-              )}
-            >
-              {cta.label}
-            </a>
+                  : "bg-[var(--color-primary-blue)] text-white",)}
+                                                    >
+                                                      {cta.label}
+                                                    </Button>
           )}
         </motion.div>
 
@@ -125,7 +127,7 @@ function ContentSplitSectionComponent({
             {regularItems.map((item) => (
               <motion.li key={item.id} variants={staggerItem}>
                 <RoleCard
-                eyebrow={item.eyebrow}
+                  eyebrow={item.eyebrow}
                   title={item.title}
                   description={item.description}
                   variant={variant}
@@ -151,6 +153,7 @@ function ContentSplitSectionComponent({
               decoding="async"
               className={cn(
                 "mx-auto h-auto w-full object-contain",
+                "max-[1024px]:w-[60%]",
                 imageClassName,
               )}
             />

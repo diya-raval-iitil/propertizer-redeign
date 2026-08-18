@@ -41,15 +41,15 @@ function DashboardShowcaseComponent() {
                 variants={fadeUp}
                 {...scrollRevealProps}
               >
-                <p className="font-[family-name:var(--font-heading)] text-[clamp(3rem,4vw,4.4rem)] font-medium leading-none tracking-[-0.055em] text-[var(--color-dark-gray)] tablet:text-[clamp(2.8rem,5vw,4rem)] max-[767px]:text-[clamp(2.4rem,10vw,3.2rem)]">
+                <p className="font-[family-name:var(--font-heading)] text-[clamp(2.5rem,3.5vw,3.8rem)] font-medium leading-none tracking-[-0.055em] text-[var(--color-dark-gray)] tablet:text-[clamp(2.4rem,4.5vw,3.5rem)] max-[767px]:text-[clamp(2.2rem,9vw,3rem)]">
                   {stat.value}
                 </p>
 
-                <h3 className="mt-7 font-[family-name:var(--font-heading)] text-[clamp(1rem,1.5vw,1.5rem)] font-medium leading-6 text-[#232323] max-[767px]:text-lg max-[767px]:leading-5">
+                <h3 className="mt-7 font-[family-name:var(--font-heading)] text-[clamp(0.95rem,1.4vw,1.3rem)] font-medium leading-6 text-[#232323] max-[767px]:text-base max-[767px]:leading-5">
                   {stat.label}
                 </h3>
 
-                <p className="mt-2 font-[family-name:var(--font-body)] text-[20px] leading-[1.65] text-[var(--color-dark-gray)] tablet:text-lg max-[767px]:text-base max-[767px]:leading-6">
+                <p className="mt-2 font-[family-name:var(--font-body)] text-[18px] leading-[1.6] text-[var(--color-dark-gray)] tablet:text-base max-[767px]:text-[15px] max-[767px]:leading-6">
                   {stat.description}
                 </p>
               </motion.article>

@@ -52,15 +52,15 @@ function BlogCardComponent({
       </a>
 
       <div className="flex flex-col gap-3 rounded-3xl p-7 pt-3">
-        <BlogCategory className="text-sm font-normal text-black mobile:text-[15px] tablet:text-base laptop:text-[18px]">
+        <BlogCategory className="text-xs font-normal text-black mobile:text-sm tablet:text-[15px] laptop:text-base">
           {category}
         </BlogCategory>
 
-        <h3 className="font-[family-name:var(--font-heading)] text-base font-normal leading-5 text-black mobile:text-[17px] mobile:leading-5 tablet:text-lg laptop:text-xl laptop:leading-6">
+        <h3 className="font-[family-name:var(--font-heading)] text-[15px] font-normal leading-5 text-black mobile:text-base mobile:leading-5 tablet:text-[17px] laptop:text-lg laptop:leading-6">
           {title}
         </h3>
 
-        <p className="font-[family-name:var(--font-body)] text-sm font-normal leading-5 text-black mobile:text-[15px] tablet:text-base laptop:text-[18px]">
+        <p className="font-[family-name:var(--font-body)] text-[13px] font-normal leading-5 text-black mobile:text-sm tablet:text-[15px] laptop:text-base">
           {excerpt}
         </p>
 

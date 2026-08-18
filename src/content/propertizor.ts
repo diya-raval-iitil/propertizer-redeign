@@ -537,7 +537,7 @@ export const roleBenefitsContent = {
       title: "Property Sellers",
       description:
         "List with confidence, reach serious seekers faster, and keep every inquiry organized until the right offer lands.",
-      href: "#/contact",
+      href: "/contact",
       iconTone: "lavender" as const,
       featured: false,
     },
@@ -546,7 +546,7 @@ export const roleBenefitsContent = {
       title: "Property Seekers",
       description:
         "Skip outdated listings. Get matched to verified homes that fit your budget, locality, and lifestyle—without endless scrolling.",
-      href: "#/contact",
+      href: "/contact",
       iconTone: "lavenderAlt" as const,
       featured: false,
     },
@@ -555,7 +555,7 @@ export const roleBenefitsContent = {
       title: "Real Estate Agents",
       description:
         "Manage clients and inventory in one place, close loops faster, and give both sides a transparent path from showing to signature.",
-      href: "#/contact",
+      href: "/contact",
       iconTone: "mint" as const,
       featured: false,
     },
@@ -571,7 +571,7 @@ export const businessSpacesContent = {
       title: "Office Spaces",
       description:
         "List office spaces with confidence, connect with serious prospects faster, and manage every inquiry from first contact to final deal.",
-      href: "#/contact",
+      href: "/contact",
       iconTone: "lavender" as const,
       featured: false,
     },
@@ -580,7 +580,7 @@ export const businessSpacesContent = {
       title: "Retail Spaces",
       description:
         "Find verified retail spaces that match your budget, location, and business needs without wasting time on outdated listings.",
-      href: "#/contact",
+      href: "/contact",
       iconTone: "lavenderAlt" as const,
       featured: false,
     },
@@ -589,7 +589,7 @@ export const businessSpacesContent = {
       title: "Warehouses",
       description:
         "Discover warehouses that fit your operational needs, manage inquiries efficiently, and move from property search to deal closure faster.",
-      href: "#/contact",
+      href: "/contact",
       iconTone: "mint" as const,
       featured: false,
     },
@@ -610,7 +610,7 @@ export const sellersPropertyContent = {
 
   cta: {
     label: "Register Your Interest",
-    href: "#/contact",
+    href: "/contact",
   },
 
   roles: [

@@ -50,7 +50,7 @@ function FeatureCardComponent({
           className={cn(
             "max-w-[250px]",
             "font-[family-name:var(--font-heading)]",
-            "text-[24px] mobile:text-[26px] tablet:text-[28px] laptop:text-[32px] desktop:text-[32px]",
+            "text-[22px] mobile:text-[24px] tablet:text-[26px] laptop:text-[26px] desktop:text-[26px]",
             "font-normal",
             "leading-[1.2]",
             "tracking-[-0.01em]",
@@ -66,10 +66,8 @@ function FeatureCardComponent({
             "mt-6",
             "max-w-[255px]",
             "font-[family-name:var(--font-body)]",
-            "text-[16px] mobile:text-[17px] tablet:text-[18px] laptop:text-[20px]",
+            "text-[15px] mobile:text-[16px] tablet:text-[14px] laptop:text-[16px] desktop:text-[16px]",
             "font-normal",
-            "leading-[28px]",
-            "tracking-[-0.01em]",
             "text-[var(--color-body)]",
             descripitonClassName,
           )}

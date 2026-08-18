@@ -27,7 +27,7 @@ function RoleCardComponent({
   return (
     <motion.article
       className={cn(
-        "flex flex-col gap-2 rounded-[var(--radius-sm)] border p-10 will-change-transform",
+        "flex flex-col gap-2 rounded-[var(--radius-sm)] border-[#2323231A] p-6 will-change-transform",
 
         isDark
           ? "border-[#17376B] bg-[#09285B]"
@@ -51,7 +51,7 @@ function RoleCardComponent({
         <p
           className={cn(
             "desktop:col-span-full uppercase",
-            "text-eyebrow text-2xl tablet:text-xl max-[767px]:text-lg",
+            "text-eyebrow text-xl tablet:text-lg max-[767px]:text-base",
             isDark ? "text-[var(--color-white)]!" : "text-black",
           )}
         >
@@ -59,10 +59,10 @@ function RoleCardComponent({
         </p>
       ) : null}
 
-      <motion.div className="flex flex-col gap-6">
+      <motion.div className="flex flex-col gap-4">
         <h3
           className={cn(
-            "font-[family-name:var(--font-heading)] text-3xl font-normal leading-6 tablet:text-2xl max-[767px]:text-xl",
+            "font-[family-name:var(--font-heading)] text-[28px] font-normal leading-6 tablet:text-[26px] max-[767px]:text-2xl leading-[1.2] tracking-[-0.01em]",
             isDark
               ? "text-[var(--color-white)]!"
               : "text-[var(--color-dark-gray)]",
@@ -74,7 +74,8 @@ function RoleCardComponent({
         {description && (
           <p
             className={cn(
-              "font-[family-name:var(--font-body)] text-xl font-normal leading-5 tablet:text-lg max-[767px]:text-base",
+              "font-[family-name:var(--font-body)] text-xl font-normal leading-5 tablet:text-[14px] max-[767px]:text-base",
+
               isDark ? "text-[#D7E2F4]" : "text-[var(--color-body)]",
             )}
           >

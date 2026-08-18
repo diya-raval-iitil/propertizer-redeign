@@ -78,19 +78,19 @@ function StepBlockComponent({
     >
       {/* Blue filled circle with step number */}
       <div
-        className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-[var(--color-action-blue)] px-8 py-8 text-[30px] font-normal leading-none text-white shadow-md mobile:text-[32px] tablet:text-4xl laptop:text-5xl"
+        className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-[var(--color-action-blue)] px-8 py-8 text-[26px] font-normal leading-none text-white shadow-md mobile:text-[28px] tablet:text-[30px] laptop:text-[34px]"
         aria-label={`Step ${number}`}
       >
         {number}
       </div>
 
       {/* Title */}
-      <h3 className="pt-2 font-[family-name:var(--font-heading)] text-[1.5rem] font-medium leading-7 text-[var(--color-dark-gray)] mobile:text-[1.625rem] tablet:text-[1.75rem] laptop:text-[2rem] laptop:leading-9">
+      <h3 className="pt-2 font-[family-name:var(--font-heading)] text-[1.375rem] font-medium leading-7 text-[var(--color-dark-gray)] mobile:text-[1.5rem] tablet:text-[1.625rem] laptop:text-[1.875rem] laptop:leading-9">
         {title}
       </h3>
 
       {/* Description */}
-      <p className="font-[family-name:var(--font-body)] text-base font-normal leading-[1.8] text-[var(--color-body)] mobile:text-[17px] tablet:text-lg laptop:text-xl">
+      <p className="font-[family-name:var(--font-body)] text-[15px] font-normal leading-[1.8] text-[var(--color-body)] mobile:text-base tablet:text-[17px] laptop:text-lg">
         {description}
       </p>
 
@@ -103,7 +103,7 @@ function StepBlockComponent({
         {checklist.map((item) => (
           <motion.span
             key={item}
-            className="inline-flex items-center rounded-full bg-white px-3 py-2 text-sm font-normal leading-none text-[var(--color-body)] mobile:text-[15px] tablet:text-base laptop:text-xl"
+            className="inline-flex items-center rounded-full bg-white px-3 py-2 text-sm font-normal leading-none text-[var(--color-body)] mobile:text-sm tablet:text-[15px] laptop:text-lg"
             variants={{
               hidden: { opacity: 0, y: 6 },
               visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },

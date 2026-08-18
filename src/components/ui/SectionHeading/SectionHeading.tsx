@@ -48,7 +48,7 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={cn(
-            "uppercase text-lg mobile:text-xl tablet:text-xl laptop:text-2xl desktop:col-span-full",
+            "uppercase text-sm mobile:text-sm tablet:text-lg laptop:text-base desktop:col-span-full",
             "text-eyebrow",
             isDark ? "text-[var(--color-white)]" : "text-black",
           )}
@@ -60,7 +60,7 @@ export function SectionHeading({
       <h2
         id={titleId}
         className={cn(
-          "min-w-0 capitalize text-[30px] mobile:text-[36px] tablet:text-[40px] laptop:text-[48px] desktop:text-[56px]",
+          "min-w-0 capitalize text-[22px] leading-[1.1] mobile:text-[28px] tablet:text-[32px] laptop:text-[36px] desktop:text-[36px]",
           isDark && "text-[var(--color-white)]!",
           titleClassName,
         )}
@@ -69,15 +69,13 @@ export function SectionHeading({
       </h2>
 
       {hasButton ? (
-        <div className="flex items-start desktop:justify-end">
-          {button}
-        </div>
+        <div className="flex items-start desktop:justify-end">{button}</div>
       ) : description ? (
         <p
           className={cn(
-            "min-w-0 font-normal text-lg mobile:text-xl tablet:text-xl laptop:text-2xl",
+            "min-w-0 font-normal text-[14px] mobile:text-[15px] tablet:text-[15px] laptop:text-base",
             isDark
-              ? "leading-[28.8px] text-[var(--color-white)]"
+              ? "leading-[24px] text-[var(--color-white)]"
               : "leading-6 text-[var(--color-body)]",
             descriptionClassName,
           )}
